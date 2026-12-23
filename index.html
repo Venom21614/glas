@@ -123,6 +123,15 @@ main[data-zeit=nacht].gesehen #status{background:#fff3df;color:var(--ink);box-sh
 .schnarcht{opacity:0;fill:var(--text);font-family:Caveat,"Segoe Print",cursive;font-weight:600;animation:schnarchen 4.5s linear infinite}
 .wach .schnarcht,.nix .schnarcht{visibility:hidden}
 @keyframes schnarchen{0%{opacity:0;transform:translate(0,0)}25%,60%{opacity:.9}100%{opacity:0;transform:translate(12px,-34px)}}
+/* Silvester: Raketen steigen auf und platzen, Nacho schaut hoch, hechelt und wedelt (.feuer) */
+.rakete{animation:aufsteigen .95s cubic-bezier(.2,.6,.4,1) both}
+@keyframes aufsteigen{0%{opacity:0;transform:translate(var(--dx),var(--dy))}15%,88%{opacity:1}100%{opacity:0;transform:none}}
+.knall{animation:platzen 2.1s .9s both}
+@keyframes platzen{0%{opacity:0;transform:scale(.05);animation-timing-function:cubic-bezier(.1,.7,.3,1)}5%{opacity:1}50%{opacity:1;transform:scale(1);animation-timing-function:ease-in}100%{opacity:0;transform:translate(0,14px) scale(1.06)}}
+.feuer:not(.zieht) #nrute{animation:freuen .17s ease-in-out infinite alternate}
+.wach.feuer:not(.zieht) #nneig{animation:none;transform:translate(0,-3px) rotate(var(--blick,8deg));transition:transform .5s}
+.feuer:not(.zieht) .auge circle{transform:translate(1.8px,-2.4px)}
+.feuer:not(.zieht) #schnapp{opacity:1}
 main[data-zeit=abend] .tagtier,main[data-zeit=nacht] .tagtier{display:none}
 main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 </style>
@@ -153,6 +162,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <path d="M34 372Q130 330 230 364T356 346V432H34Z" style="fill:var(--b2)"/>
 <rect x="34" y="26" width="322" height="406" fill="#1a1a4a" style="opacity:var(--dunkel)"/>
 <g fill="#fff8dc" style="opacity:var(--stern)"><path d="M322 78A27 27 0 1 0 336 126A22 22 0 1 1 322 78Z"/><g id="sterne"></g></g>
+<g id="feuer"></g>
 <g id="wetter"></g>
 </g>
 <path d="M195 26V432M34 138H356" stroke="#fff6e8" stroke-width="9"/>
@@ -496,8 +506,8 @@ $('notliste').append(...NOTFALL.map((z,k)=>{const l=document.createElement('li')
   b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen',farbe(k));l.append(b);return l}));
 
 // Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist, oder solange sie gestreichelt wird
-let kraulUhr=0,herzNr=0,spielt=false;
-const nacho=()=>$('szene').classList.toggle('wach',naechster()>=0||zieht||spielt||$('d').open||kraulUhr>0);
+let kraulUhr=0,herzNr=0,spielt=false,feuerAn=false;
+const nacho=()=>{const m=$('szene').classList;m.toggle('wach',naechster()>=0||zieht||spielt||feuerAn||$('d').open||kraulUhr>0);m.toggle('feuer',feuerAn&&!spielt)};
 const kraulen=()=>{
   clearTimeout(kraulUhr);kraulUhr=setTimeout(()=>{kraulUhr=0;$('szene').classList.remove('krault');nacho()},2600);
   $('szene').classList.add('krault');nacho();herz();
@@ -574,9 +584,50 @@ const jagen=async m=>{
     await n.animate([{transform:'translate(215px,0)'},{transform:'none'}],{duration:1680,easing:'ease-in-out'}).finished;
   }finally{hin.cancel()}
 };
-const flockeKommt=()=>{if(!spielt&&!zieht&&!$('d').open&&!document.hidden&&!ruhig.matches&&$('nlauf').animate&&$('szene').dataset.jahr==='winter')spiel(jagen)};
+const flockeKommt=()=>{if(!spielt&&!feuerAn&&!zieht&&!$('d').open&&!document.hidden&&!ruhig.matches&&$('nlauf').animate&&$('szene').dataset.jahr==='winter')spiel(jagen)};
 const flockenUhr=t=>setTimeout(()=>{flockeKommt();flockenUhr(5e4+Math.random()*5e4)},t);
 flockenUhr(8000);
+
+// ----- Silvesternacht: 31.12. ab 18 Uhr bis 3 Uhr einzelne Raketen, von Mitternacht bis halb eins dicht an dicht -----
+let feuerTest=0,feuerUhr=0,raketeNr=0;
+const feuerStufe=()=>{ // 0 = keins, 1 = einzelne Raketen, 2 = Mitternacht
+  if(feuerTest)return feuerTest;
+  const n=probe?datum(plus):new Date(),tag=(n.getMonth()+1)*100+n.getDate();
+  if(probe)return tag===1231&&$('szene').dataset.zeit==='nacht'?1:0;
+  const u=n.getHours()*60+n.getMinutes();
+  return tag===1231?+(u>=1080):tag===101?(u<30?2:+(u<180)):0;
+};
+const FUNKEN=[['#ffd75e','#fff3c4'],['#ff7d8e','#ffd0c2'],['#7fe0ff','#ffffff'],['#a8f08a','#fff3a0'],['#e79bff','#ffd75e']];
+const knall=(art,r,[f,g])=>{ // Kugel, Goldregen oder Herz mit Radius r um 0,0
+  const kreis=(n,h)=>Array.from({length:n},(_,k)=>h(Math.cos(k/n*2*Math.PI),Math.sin(k/n*2*Math.PI),k/n*2*Math.PI)).join('');
+  const punkt=(x,y,p,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p}" fill="${c}"/>`;
+  return art==='herz'
+    ?kreis(22,(c,s,w)=>punkt(r*s**3,-r/16*(13*c-5*Math.cos(2*w)-2*Math.cos(3*w)-Math.cos(4*w)),2.6,'#ff6f91'))
+    :art==='regen'
+    ?`<g fill="none" stroke="#ffd06b" stroke-width="1.8" stroke-linecap="round">${kreis(14,(c,s)=>`<path d="M${(c*r*.25).toFixed(1)} ${(s*r*.25).toFixed(1)}Q${(c*r*.8).toFixed(1)} ${(s*r*.8-6).toFixed(1)} ${(c*r).toFixed(1)} ${(s*r*.8+r*.4).toFixed(1)}"/>`)}</g>`+kreis(14,(c,s)=>punkt(c*r,s*r*.8+r*.4,1.8,'#fff3c4'))
+    :`<g stroke="${f}" stroke-width="2" stroke-linecap="round">${kreis(16,(c,s)=>`<path d="M${(c*r*.55).toFixed(1)} ${(s*r*.55).toFixed(1)}L${(c*r*.84).toFixed(1)} ${(s*r*.84).toFixed(1)}"/>`)}</g>`+kreis(16,(c,s)=>punkt(c*r,s*r,2.2,g))+kreis(8,(c,s)=>punkt(c*r*.36,s*r*.36,1.8,g));
+};
+const rakete=()=>{
+  const k=raketeNr++,x=80+Math.random()*235,y=78+Math.random()*72,art=k%6===3?'herz':k%3===1?'regen':'kugel';
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('transform',`translate(${x} ${y})`);
+  g.innerHTML=`<g class="rakete" style="--dx:${Math.random()*50-25}px;--dy:${292-y}px"><path d="M0 3V20" stroke="#ffb45e" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle r="2.4" fill="#fff3c4"/></g><g class="knall">${knall(art,art==='herz'?32:30+Math.random()*20,FUNKEN[k%5])}</g>`;
+  $('feuer').append(g);setTimeout(()=>g.remove(),3100);
+  setTimeout(()=>{ // Nacho schaut hin und hüpft ab und zu vor Freude
+    const m=$('szene');if(!m.classList.contains('feuer')||zieht)return;
+    m.style.setProperty('--blick',3+(x-80)/235*11+'deg');
+    if((k%3===0||art==='herz')&&$('nhopf').animate)$('nhopf').animate([{transform:'none'},{transform:'translate(0,-13px)',easing:'ease-in'},{transform:'none'}],{duration:400,easing:'ease-out'});
+  },950);
+};
+const feuerwerk=()=>{
+  clearTimeout(feuerUhr);
+  const s=feuerStufe();
+  if(!!s!==feuerAn){feuerAn=!!s;nacho();if(!s)$('feuer').innerHTML=''}
+  if(s&&ruhig.matches){ // Bewegung reduzieren: drei stehende Lichter statt Raketen
+    if(!$('feuer').childElementCount)$('feuer').innerHTML=[[110,110,'kugel',34],[205,92,'herz',28],[288,128,'regen',34]].map(([x,y,a,r],k)=>`<g transform="translate(${x} ${y})">${knall(a,r,FUNKEN[k])}</g>`).join('');
+  }else if(s&&!document.hidden&&!$('d').open)rakete();
+  feuerUhr=setTimeout(feuerwerk,s===2?350+Math.random()*600:s?1500+Math.random()*2800:probe?1e3:15e3);
+};
 
 // Wann kommt der nächste Zettel? Nach Zetteln mit festem Tag kann eine Pause liegen.
 const wann=(h,t)=>TAG.includes(h)?'Für heute gezogen. '+(t===h+1?'Morgen wartet der nächste.':`Der nächste wartet am ${schoen(t)}.`)
@@ -676,7 +727,7 @@ const frisch=async()=>{
 document.addEventListener('visibilitychange',()=>{if(!zieht)mal();frisch()});
 setInterval(himmel,3e5);
 if(document.fonts)document.fonts.load('600 28px Caveat').catch(()=>{}); // Handschrift vorab laden, sonst springt der erste Zettel
-mal();hinweis();
+mal();hinweis();feuerwerk();
 }
 </script>
 </body>
