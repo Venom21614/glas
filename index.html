@@ -42,6 +42,11 @@ h1{font-size:clamp(34px,8vw,48px);padding:0 16px}
 #status{width:fit-content;max-width:calc(100% - 48px);text-wrap:balance;margin:10px auto 0;min-height:26px;border-radius:4px;transition:background .2s,color .2s,box-shadow .2s}
 .nix #status{background:var(--berry);color:#fff;box-shadow:0 0 0 8px var(--berry)}
 main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow:0 0 0 8px #fff3df}
+#heim{position:relative;width:min(330px,calc(100% - 48px));margin:26px auto 0;padding:20px 18px 8px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.4;text-wrap:balance;transform:rotate(-1deg);box-shadow:0 3px 5px #0004}
+#heim p+p{margin-top:6px}
+#heim svg{width:18px;height:20px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#heim button{margin:4px 4px 0;padding:8px 18px;border:0;border-radius:99px;background:none;font-size:16px;text-decoration:underline}
+#heim #heimja{background:var(--berry);color:#fff;text-decoration:none}
 #buehne{position:relative;width:min(430px,100%);margin:14px auto 0}
 #buehne svg{display:block;width:100%;height:auto;overflow:visible}
 #glas{position:absolute;left:29.5%;top:38%;width:52%;height:55%;padding:0;border:0;background:none}
@@ -89,6 +94,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <main id="szene" data-jahr="winter" data-zeit="tag">
 <h1>Dein Glas voller Momente</h1>
 <p id="status" aria-live="polite"></p>
+<div id="heim" class="klebt" hidden><p><b>Leg mich vor dem ersten Zettel auf deinen Homescreen, dann findest du mich jeden Morgen wieder.</b></p><p id="heimweg"></p><button id="heimja" hidden>Hinzufügen</button><button id="heimnein">Später</button></div>
 <div id="buehne">
 <svg viewBox="0 0 390 490" aria-hidden="true">
 <defs>
@@ -387,6 +393,23 @@ const mal=()=>{
   $('zurueck').hidden=!(leerGestartet&&frueher().length);
   if(probe)$('tag').textContent=schoen(plus);
 };
+// ----- Hinweis: Seite auf den Homescreen legen. Nur am Handy im Browser und nur vor dem ersten Zettel. -----
+const HKEY='glas-hinweis',UA=navigator.userAgent,android=/Android/.test(UA),iphone=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;
+const alsApp=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+let hinweisWeg=false,frage=null;
+if(!probe)try{hinweisWeg=!!localStorage.getItem(HKEY)}catch{}
+const hinweis=()=>{
+  $('heim').hidden=hinweisWeg||alsApp||auf.length>0||!(android||iphone||probe);
+  $('heimja').hidden=!frage;$('heimweg').hidden=!!frage;
+  $('heimweg').innerHTML=android?'Tipp im Browsermenü (⋮) auf „Zum Startbildschirm hinzufügen“.':'Tipp auf Teilen <svg viewBox="0 0 18 20" aria-hidden="true"><path d="M9 13V1M5 5L9 1 13 5M5 8H2V19H16V8H13"/></svg>, eventuell erst auf •••, und dann auf „Zum Home-Bildschirm“.';
+};
+const hinweisZu=()=>{hinweisWeg=true;if(!probe)try{localStorage.setItem(HKEY,'1')}catch{}hinweis()};
+$('heimnein').onclick=()=>{hinweisZu();$('glas').focus({preventScroll:true})};
+// Chrome auf Android meldet sich, wenn ein echter Knopf möglich ist. Er gilt nur für einen Versuch.
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;hinweis()});
+addEventListener('appinstalled',hinweisZu);
+$('heimja').onclick=async()=>{const f=frage;if(!f)return;frage=null;try{await f.prompt();if((await f.userChoice).outcome==='accepted')return hinweisZu()}catch{}hinweis()};
+
 let nixUhr;
 const nix=()=>{const m=$('szene');clearTimeout(nixUhr);m.classList.remove('nix');void m.offsetWidth;m.classList.add('nix');nixUhr=setTimeout(()=>m.classList.remove('nix'),2500)};
 $('glas').onclick=async()=>{
@@ -405,21 +428,21 @@ $('glas').onclick=async()=>{
     }catch{}
     $('flug').innerHTML='';
   }
-  zeig(i,von);mal();
+  zeig(i,von);mal();hinweis(); // Hinweis erst jetzt ausblenden, sonst springt das Glas beim Ziehen
   setTimeout(()=>$('szene').classList.remove('zieht'),500);zieht=false;
 };
-$('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();const b=$('liste').querySelector('button');if(b)b.focus({preventScroll:true})};
+$('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hinweis();const b=$('liste').querySelector('button');if(b)b.focus({preventScroll:true})};
 // Beim Schließen den Browser bitten, den Speicher nicht von sich aus zu leeren
 $('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
 $('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho()});
-if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';mal()};
+if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';hinweisWeg=false;mal();hinweis()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
 document.addEventListener('visibilitychange',()=>{if(!zieht)mal()});
 setInterval(himmel,3e5);
 if(document.fonts)document.fonts.load('600 28px Caveat').catch(()=>{}); // Handschrift vorab laden, sonst springt der erste Zettel
-mal();
+mal();hinweis();
 }
 </script>
 </body>
