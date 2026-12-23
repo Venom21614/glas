@@ -7,72 +7,152 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700&family=Young+Serif&display=swap">
 <style>
-:root{color-scheme:light;--ink:#3b1230;--berry:#7a1f45;--sky:#ffc49b;--paper:#fffaf0;--sun:#fff0b8}
+:root{color-scheme:light;--ink:#3b1230;--berry:#7a1f45;--paper:#fffaf0}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--berry);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 p{margin:0}
-button{font:700 17px Nunito,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:44px}
+button{font:700 17px Nunito,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
 .hand{font:600 28px/1.2 Caveat,"Segoe Print",cursive}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-#probe{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:6px 16px;font-size:15px}
-#probe button{background:none;border:0;text-decoration:underline;font-size:15px}
-#probe :focus-visible{outline-color:#fff}
-</style>
-
-<style>
-main{position:relative;text-align:center;padding:clamp(28px,5vw,52px) 16px 0;background:radial-gradient(circle at 50% 62%,var(--sun) 0 17%,#ffdcae 17.3% 30%,#ffd0a4 30.3% 45%,var(--sky) 45.3%);overflow:hidden}
-h1{font-size:clamp(34px,8vw,52px)}
-#status{width:fit-content;text-wrap:balance;margin:10px auto 0;min-height:26px;border-radius:4px;transition:background .2s,color .2s,box-shadow .2s}
+/* Tageszeit färbt Himmel und Zimmer, Jahreszeit die Landschaft */
+main{--h1:#8fd0ea;--h2:#e2f4ee;--wand:#ffd3a8;--text:#3b1230;--dunkel:0;--schein:.35;--licht:0;--stern:0;--sonne:0px;--sonnenfarbe:#ffe27a;
+ position:relative;text-align:center;padding:clamp(24px,5vw,44px) 0 0;background:var(--wand);color:var(--text);overflow:hidden}
+main[data-zeit=morgen]{--h1:#f7a8a0;--h2:#ffe9b8;--wand:#ffcfae;--sonne:120px;--sonnenfarbe:#fff3c4;--dunkel:.06;--schein:.5}
+main[data-zeit=abend]{--h1:#6d4a8c;--h2:#ff9e6b;--wand:#eda182;--sonne:140px;--sonnenfarbe:#ffd07a;--dunkel:.28;--schein:.8;--licht:1}
+main[data-zeit=nacht]{--h1:#141b47;--h2:#3c4a86;--wand:#4b1a3c;--text:#fff3df;--dunkel:.5;--schein:1;--licht:1;--stern:1}
+main{--b1:#8cc06f;--b2:#5f9e58;--krone:#4f9150}
+main[data-jahr=winter]{--b1:#dfeaf5;--b2:#fff}
+main[data-jahr=fruehling]{--b1:#b4d888;--b2:#86bf66;--krone:#f6b3cd}
+main[data-jahr=herbst]{--b1:#e0b257;--b2:#b98a3e;--krone:#e0702f}
+[data-s],[data-z]{display:none}
+main[data-jahr=winter] [data-s=winter],main[data-jahr=fruehling] [data-s=fruehling],main[data-jahr=sommer] [data-s=sommer],main[data-jahr=herbst] [data-s=herbst]{display:inline}
+main[data-jahr=winter] .krone{display:none}
+main[data-zeit=nacht] #sonne{display:none}
+h1{font-size:clamp(34px,8vw,48px);padding:0 16px}
+#status{width:fit-content;max-width:calc(100% - 48px);text-wrap:balance;margin:10px auto 0;min-height:26px;border-radius:4px;transition:background .2s,color .2s,box-shadow .2s}
 .nix #status{background:var(--berry);color:#fff;box-shadow:0 0 0 8px var(--berry)}
-#glas{display:block;width:min(350px,88vw);margin:6px auto 0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
-#glas svg{display:block;width:100%;height:auto}
-#glas.voll svg{animation:wackeln 4s 1s infinite;transform-origin:50% 95%}
-.nix #glas svg{animation:wackeln 4s 1;transform-origin:50% 95%}
+main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow:0 0 0 8px #fff3df}
+#buehne{position:relative;width:min(430px,100%);margin:14px auto 0}
+#buehne svg{display:block;width:100%;height:auto;overflow:visible}
+#glas{position:absolute;left:19%;top:31%;width:62%;height:62%;padding:0;border:0;background:none}
+main[data-zeit=nacht] #glas:focus-visible{outline-color:#fff3df}
+#krug,#deckel{transform-box:fill-box}
+#krug{transform-origin:50% 95%}
+.voll:not(.zieht) #krug{animation:wackeln 4s 1s infinite}
+.nix #krug{animation:wackeln 4s 1}
 @keyframes wackeln{0%,12%,100%{transform:rotate(0)}3%{transform:rotate(-2.5deg)}6%{transform:rotate(2.5deg)}9%{transform:rotate(-1.5deg)}}
-.bank{height:34px;margin:-24px -16px 0;background:#b23a5c;border-bottom:10px solid #942c4e}
+#deckel{transform-origin:100% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.zieht #deckel{transform:translate(26px,-14px) rotate(52deg)}
+.faellt{animation:fallen linear infinite}
+@keyframes fallen{from{transform:translate(0,-30px) rotate(0)}50%{transform:translate(var(--dx),200px) rotate(160deg)}to{transform:translate(0,430px) rotate(330deg)}}
+.funkelt{animation:funkeln 3.4s ease-in-out infinite}
+@keyframes funkeln{50%{opacity:.45}}
+.schwebt{animation:schweben 9s ease-in-out infinite}
+@keyframes schweben{25%{transform:translate(26px,-22px)}50%{transform:translate(52px,6px)}75%{transform:translate(18px,20px)}}
+.fluegel{animation:flattern .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes flattern{50%{transform:scaleX(.35)}}
+main[data-zeit=abend] .tagtier,main[data-zeit=nacht] .tagtier{display:none}
+main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 </style>
-<main>
+<main id="szene" data-jahr="winter" data-zeit="tag">
 <h1>Dein Glas voller Momente</h1>
 <p id="status" aria-live="polite"></p>
-<button id="glas" aria-label="Zettel aus dem Glas ziehen">
-<svg viewBox="0 0 360 400" aria-hidden="true">
-<defs><clipPath id="c"><path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z"/></clipPath></defs>
-<ellipse cx="190" cy="380" rx="150" ry="11" fill="#5e1535" opacity=".45"/>
-<path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="#fff" opacity=".38"/>
+<div id="buehne">
+<svg viewBox="0 0 390 490" aria-hidden="true">
+<defs>
+<linearGradient id="himmel" x2="0" y2="1"><stop style="stop-color:var(--h1)"/><stop offset=".75" style="stop-color:var(--h2)"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+<clipPath id="scheibe"><rect x="34" y="26" width="322" height="406"/></clipPath>
+<clipPath id="c"><path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z"/></clipPath>
+</defs>
+
+<!-- Fenster -->
+<rect x="20" y="12" width="350" height="424" rx="6" fill="#fff6e8"/>
+<g clip-path="url(#scheibe)">
+<rect x="34" y="26" width="322" height="406" fill="url(#himmel)"/>
+<g id="sonne" style="transform:translateY(var(--sonne))"><circle cx="318" cy="98" r="40" style="fill:var(--sonnenfarbe)" opacity=".28"/><circle cx="318" cy="98" r="24" style="fill:var(--sonnenfarbe)"/></g>
+<g fill="#fff" opacity=".75" class="tagtier"><path d="M66 112a11 11 0 0 1 8-19 17 17 0 0 1 32-2 12 12 0 0 1 10 21Z"/><path d="M214 86a8 8 0 0 1 6-14 12 12 0 0 1 23-1 9 9 0 0 1 7 15Z"/></g>
+<path d="M34 312Q100 262 190 300T356 276V432H34Z" style="fill:var(--b1)"/>
+<!-- Baum -->
+<path d="M66 400Q74 330 70 262L46 226M70 276L98 232M70 258L74 206M56 241L42 240M88 247L106 246" fill="none" stroke="#6d4536" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-s="winter" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M44 222L58 237M100 228L88 241M76 203L74 220"/></g>
+<g class="krone" style="fill:var(--krone)"><circle cx="50" cy="226" r="30"/><circle cx="96" cy="228" r="28"/><circle cx="73" cy="196" r="34"/><g fill="#fff" opacity=".22"><circle cx="62" cy="186" r="11"/><circle cx="94" cy="214" r="8"/><circle cx="44" cy="216" r="7"/></g></g>
+<path d="M34 372Q130 330 230 364T356 346V432H34Z" style="fill:var(--b2)"/>
+<rect x="34" y="26" width="322" height="406" fill="#1a1a4a" style="opacity:var(--dunkel)"/>
+<g fill="#fff8dc" style="opacity:var(--stern)"><path d="M322 78A27 27 0 1 0 336 126A22 22 0 1 1 322 78Z"/><g id="sterne"></g></g>
+<g id="wetter"></g>
+</g>
+<path d="M195 26V432M34 138H356" stroke="#fff6e8" stroke-width="9"/>
+<path d="M34 432V26H356" fill="none" stroke="#3b1230" stroke-opacity=".14" stroke-width="3"/>
+<g id="kette"></g>
+
+<!-- Fensterbank -->
+<rect x="-2000" y="430" width="4400" height="44" fill="#b23a5c"/><rect x="-2000" y="430" width="4400" height="4" fill="#cf5a78"/><rect x="-2000" y="474" width="4400" height="18" fill="#942c4e"/>
+
+<circle cx="195" cy="330" r="190" fill="url(#warm)" style="opacity:var(--schein)"/>
+
+<!-- Deko je Jahreszeit -->
+<ellipse cx="342" cy="462" rx="28" ry="5" fill="#5e1535" opacity=".45"/>
+<g data-s="winter"><path d="M342 346L324 380H332L318 404H328L314 430H370L356 404H366L352 380H360Z" fill="#2f6b52"/><path d="M342 346L333 363Q342 370 351 363Z" fill="#fff"/><g fill="#ffd36b"><circle cx="337" cy="388" r="3"/><circle cx="350" cy="399" r="3"/><circle cx="332" cy="415" r="3"/><circle cx="350" cy="420" r="3"/></g></g>
+<g data-s="fruehling"><path d="M342 432V376M330 432Q330 408 326 392M354 432Q354 408 358 390M342 430Q326 420 322 404M342 430Q360 420 364 408" fill="none" stroke="#4d8a4a" stroke-width="4" stroke-linecap="round"/><path d="M332 358L337 364 342 356 347 364 352 358V370Q352 380 342 380T332 370Z" fill="#e2476d"/><path d="M316 376L321 381 326 374 331 381 335 376V387Q335 396 326 396T316 387Z" fill="#ffc34d"/><path d="M349 374L354 379 358 372 363 379 367 374V385Q367 394 358 394T349 385Z" fill="#f58bb0"/></g>
+<g data-s="sommer"><path d="M342 432V372M342 418Q326 416 320 402Q338 400 342 418M342 410Q358 408 364 394Q346 392 342 410" fill="#4d8a4a" stroke="#4d8a4a" stroke-width="4" stroke-linecap="round"/><g id="blume" fill="#ffc531"></g><circle cx="342" cy="360" r="11" fill="#6d4028"/></g>
+<g data-s="winter"><use href="#topf"/></g><g data-s="fruehling"><use href="#topf"/></g><g data-s="sommer"><use href="#topf"/></g>
+<g style="display:none"><g id="topf"><path d="M322 432H362L357 462H327Z" fill="#d9774f"/><rect x="318" y="426" width="48" height="10" rx="3" fill="#e88c62"/></g></g>
+<g data-s="herbst"><path d="M342 424Q340 410 350 406" fill="none" stroke="#5d7a3a" stroke-width="6" stroke-linecap="round"/><ellipse cx="327" cy="442" rx="15" ry="20" fill="#e07a24"/><ellipse cx="357" cy="442" rx="15" ry="20" fill="#e07a24"/><ellipse cx="342" cy="442" rx="15" ry="22" fill="#f59238"/></g>
+
+<!-- Glas -->
+<g transform="translate(40 130) scale(.86)">
+<ellipse cx="184" cy="380" rx="146" ry="10" fill="#5e1535" opacity=".5"/>
+<g id="krug">
+<path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="#fff" opacity=".34"/>
 <g id="zettel" clip-path="url(#c)"></g>
+<g id="flug"></g>
 <path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="none" stroke="#fff" stroke-width="6"/>
 <path d="M72 172V322" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".75"/>
 <path d="M290 190V300" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
-<rect x="78" y="84" width="204" height="30" rx="9" fill="#fff" opacity=".85"/>
-<rect x="70" y="40" width="220" height="48" rx="10" fill="#c93b5f"/><path d="M70 72H290V78Q290 88 280 88H80Q70 88 70 78Z" fill="#a32a4c"/>
-<g stroke="#a32a4c" stroke-width="3">
-<path d="M95 46V70M120 46V70M145 46V70M170 46V70M195 46V70M220 46V70M245 46V70M270 46V70"/></g>
+<rect x="78" y="84" width="204" height="30" rx="9" fill="#fff" opacity=".8"/>
+<g id="deckel"><rect x="70" y="40" width="220" height="48" rx="10" fill="#c93b5f"/><path d="M70 72H290V78Q290 88 280 88H80Q70 88 70 78Z" fill="#a32a4c"/><path d="M95 46V70M120 46V70M145 46V70M170 46V70M195 46V70M220 46V70M245 46V70M270 46V70" stroke="#a32a4c" stroke-width="3"/></g>
 <rect x="76" y="93" width="208" height="13" fill="#7a1f45"/>
 <path d="M180 99Q140 66 128 92T180 99Q220 66 232 92T180 99" fill="#7a1f45"/><path d="M178 102L156 146 170 140 176 150 186 104ZM182 102L204 142 190 138 186 149 178 104Z" fill="#7a1f45"/>
 <circle cx="180" cy="99" r="9" fill="#5e1535"/>
+</g></g>
 </svg>
-</button>
-<div class="bank"></div>
+<button id="glas" aria-label="Zettel aus dem Glas ziehen"></button>
+</div>
 </main>
 
 <style>
 section{color:#fff;padding:36px max(5vw,16px) 64px;max-width:1100px;margin:auto}
 h2{font-size:28px}
-#leer{margin-top:10px}
 #not{padding-bottom:0}
 #not p{margin-top:10px}
-#notliste{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-#notliste button{text-align:left;border:2px dashed #ffc49b;border-radius:4px;background:none;color:#fff;padding:9px 14px}
-#liste{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
-#liste button{width:100%;height:100%;text-align:left;border:0;border-radius:4px;padding:16px 18px;color:var(--ink)}
-#liste small{display:block;font:400 14px Nunito,sans-serif;margin-bottom:2px}
+#notliste{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:18px 16px}
+#notliste li{transform:rotate(var(--w))}
+@media (max-width:520px){#notliste li:last-child:nth-child(odd){grid-column:1/-1}}
+.umschlag{position:relative;display:block;width:100%;height:100%;min-height:148px;padding:86px 12px 14px;border:0;border-radius:5px;background:var(--f);color:var(--ink);font-size:16px;line-height:1.25;overflow-wrap:break-word;text-wrap:balance;box-shadow:0 5px 0 #0003;overflow:hidden;transition:transform .15s}
+.umschlag:active{transform:scale(.96)}
+.umschlag .klappe{position:absolute;inset:0 0 auto;width:100%;height:56px}
+.siegel{position:absolute;left:50%;top:27px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:var(--berry);box-shadow:inset 0 0 0 3px #a8375f,0 2px 0 #0003;display:grid;place-items:center}
+.siegel svg{width:30px;height:30px;fill:none;stroke:#fff3df;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.siegel .voll{fill:#fff3df;stroke:none}
+/* Pinnwand */
+#wand{margin-top:20px;padding:26px 16px 30px;border:10px solid #8f5a3a;border-radius:8px;background:#d8a473 radial-gradient(#b47d4d 1.2px,#0000 1.6px) 0 0/17px 19px;box-shadow:inset 0 3px 8px #0005,0 6px 0 #0003}
+#wand{background-image:radial-gradient(#b9844f 1.2px,#0000 1.7px),radial-gradient(#e9bf90 1.2px,#0000 1.7px);background-size:17px 19px,23px 29px}
+#leer{max-width:290px;margin:auto;padding:20px 18px;background:var(--paper);color:var(--ink);text-align:center;transform:rotate(-1.5deg);position:relative;box-shadow:0 3px 5px #0004}
+#liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(125px,100%),1fr));gap:28px 16px}
+#liste li{position:relative;transform:rotate(var(--w))}
+#liste button{width:100%;height:100%;min-height:112px;text-align:left;border:0;border-radius:2px;padding:22px 12px 14px;background:var(--f);color:var(--ink);font:600 25px/1.05 Caveat,"Segoe Print",cursive;overflow-wrap:break-word;box-shadow:0 3px 5px #0004}
+#liste small{display:block;font:400 14px/1.3 Nunito,system-ui,sans-serif;margin-bottom:6px}
+.nadel::before{content:"";position:absolute;z-index:1;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9db4 0 18%,#c93b5f 40%);box-shadow:2px 5px 3px #0005;pointer-events:none}
+.klebt::before{content:"";position:absolute;z-index:1;left:50%;top:-10px;width:66px;height:21px;margin-left:-33px;transform:rotate(-4deg);background:#fff8e0b8;box-shadow:0 1px 2px #0003;pointer-events:none}
 section :focus-visible{outline-color:#fff}
+#wand :focus-visible{outline-color:var(--ink)}
 </style>
 <section id="not">
 <h2>Für Notfälle</h2>
@@ -81,23 +161,32 @@ section :focus-visible{outline-color:#fff}
 </section>
 <section>
 <h2>Schon gezogen</h2>
-<p id="leer">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
+<div id="wand">
+<p id="leer" class="nadel">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
 <ul id="liste"></ul>
+</div>
 </section>
 
 <style>
-dialog{border:0;padding:0;background:none;width:min(440px,calc(100vw - 32px));color:var(--ink);overflow:visible}
-dialog::backdrop{background:#3b1230cc}
-.blatt{background:var(--paper);padding:30px 26px 24px;border-radius:4px;box-shadow:0 10px 0 #0003;background-image:linear-gradient(#0000 49.8%,#3b123018 50%,#0000 50.4%)}
-dialog[open] .blatt{animation:auf .5s cubic-bezier(.2,.9,.3,1.1);transform-origin:50% 0}
-@keyframes auf{from{transform:scaleY(.1) rotate(-4deg);opacity:.4}}
-#nd{font-size:15px}
-#nt{font-size:27px;margin:4px 0 16px}
-#ntext{white-space:pre-line}
-#zu{margin-top:24px;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:10px 24px}
+dialog{border:0;padding:0;background:none;width:min(440px,calc(100vw - 32px));max-height:none;color:var(--ink);overflow:visible}
+dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
+@keyframes dunkler{from{opacity:0}}
+.blatt{background:var(--paper);padding:30px 26px 24px;border-radius:4px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background-image:linear-gradient(#0000 calc(33.33% - 1px),#3b12301c 33.33%,#0000 calc(33.33% + 1px),#0000 calc(66.66% - 1px),#3b12301c 66.66%,#0000 calc(66.66% + 1px))}
+.faltet>.blatt{opacity:0;pointer-events:none}
+.nd{font-size:15px}
+.nt{font-size:27px;margin:4px 0 16px}
+.ntext{white-space:pre-line}
+.zu{margin-top:24px;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:10px 24px}
+/* Der Zettel während er fliegt und sich auffaltet */
+#falt{position:absolute;inset:0;pointer-events:none}
+#falt>*{position:absolute;left:0;width:100%;height:33.34%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.innen,.aussen{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.innen .blatt{position:absolute;left:0;width:100%;max-height:none;overflow:hidden}
+.aussen{background:var(--f);border-radius:4px}
+.aussen svg{display:block;width:100%;height:100%}
 </style>
 <dialog id="d" aria-labelledby="nt"><div class="blatt">
-<p id="nd"></p><h2 id="nt"></h2><p id="ntext" class="hand"></p><button id="zu">Zettel behalten</button>
+<p id="nd" class="nd"></p><h2 id="nt" class="nt"></h2><p id="ntext" class="ntext hand"></p><button id="zu" class="zu">Zettel behalten</button>
 </div></dialog>
 
 <script>
@@ -116,45 +205,140 @@ const ZETTEL=[
 ];
 // ===== NOTFALLZETTEL: immer verfügbar, ohne Datum, beliebig oft zu öffnen. =====
 const NOTFALL=[
-{titel:'… du gerade still bist',text:'Ich merke das. Und dann versuche ich, dich zum Lachen zu bringen. Also:\n\n„Jonas, du hast mein Handy jelöscht.“\n\nFalls das nicht reicht, schicke ich Nacho.'},
-{titel:'… nur noch Nacho hilft',text:'Spielen, Clown sein, mit dem Schwanz wedeln und sich freuen: Sie kann das einfach besser als ich. Beim Clown bin ich nah dran, am Wedeln arbeite ich noch.\n\nGeh zu ihr, Mamti.'},
-{titel:'… dir alles zu viel ist',text:'Du hast zwei Umzüge mitgemacht, ohne zu meckern. Du hast also noch einiges gut. Fang an, ich höre zu.'},
-{titel:'… du morgens mal keine gute Laune hast',text:'Dann muss heute wohl ich übernehmen. Ich gebe mein Bestes. Erwarte vor dem Mittag bitte keine Wunder.'},
-{titel:'… ich muffelig bin',text:'Es liegt nicht an dir. Es liegt am Morgen.'},
-{titel:'… dir gerade etwas runtergefallen ist',text:'Ich habe nichts gesehen. Und falls doch: Ich mag dich genau so.'},
-{titel:'… es richtig schlimm ist',text:'Wir haben schon so viel geschafft. Und egal, was hier passiert: Wir schaffen das auch.'}
+{bild:'blase',titel:'… du gerade still bist',text:'Ich merke das. Und dann versuche ich, dich zum Lachen zu bringen. Also:\n\n„Jonas, du hast mein Handy jelöscht.“\n\nFalls das nicht reicht, schicke ich Nacho.'},
+{bild:'pfote',titel:'… nur noch Nacho hilft',text:'Spielen, Clown sein, mit dem Schwanz wedeln und sich freuen: Sie kann das einfach besser als ich. Beim Clown bin ich nah dran, am Wedeln arbeite ich noch.\n\nGeh zu ihr, Mamti.'},
+{bild:'kisten',titel:'… dir alles zu viel ist',text:'Du hast zwei Umzüge mitgemacht, ohne zu meckern. Du hast also noch einiges gut. Fang an, ich höre zu.'},
+{bild:'sonne',titel:'… du morgens mal keine gute Laune hast',text:'Dann muss heute wohl ich übernehmen. Ich gebe mein Bestes. Erwarte vor dem Mittag bitte keine Wunder.'},
+{bild:'wolke',titel:'… ich muffelig bin',text:'Es liegt nicht an dir. Es liegt am Morgen.'},
+{bild:'tasse',titel:'… dir gerade etwas runtergefallen ist',text:'Ich habe nichts gesehen. Und falls doch: Ich mag dich genau so.'},
+{bild:'herz',titel:'… es richtig schlimm ist',text:'Wir haben schon so viel geschafft. Und egal, was hier passiert: Wir schaffen das auch.'}
 ];
 // =================================================================================================
 const $=i=>document.getElementById(i),F=['#ffe08a','#ff9f8f','#fffaf0','#f7b6cf','#ffc36b'];
-const probe=!!$('probe'),KEY='glas-gezogen';
-let plus=0,auf=[];
+const SCHIEF=[-2,1.6,-1,2.4,-1.8,1.1,-.6];
+// Symbole auf den Siegeln der Notfallzettel (bild:'...')
+const BILD={
+blase:'<path d="M5 5H23Q26 5 26 8V17Q26 20 23 20H14L8 25V20H5Q2 20 2 17V8Q2 5 5 5Z"/><g class="voll"><circle cx="9" cy="12.500" r="1.700"/><circle cx="14" cy="12.500" r="1.700"/><circle cx="19" cy="12.500" r="1.700"/></g>',
+pfote:'<g class="voll"><ellipse cx="5.500" cy="13" rx="2.600" ry="3.500"/><ellipse cx="10.700" cy="7.500" rx="2.700" ry="3.800"/><ellipse cx="17.300" cy="7.500" rx="2.700" ry="3.800"/><ellipse cx="22.500" cy="13" rx="2.600" ry="3.500"/><path d="M14 13.500C18 13.500 21.500 18 21.500 21.500 21.500 25.500 17 24.500 14 24.500S6.500 25.500 6.500 21.500C6.500 18 10 13.500 14 13.500Z"/></g>',
+kisten:'<path d="M3 15H14V25H3ZM14 15H25V25H14ZM8 4H20V15H8ZM14 4V8M8.500 15V18M19.500 15V18"/>',
+sonne:'<path d="M7 20A7 7 0 0 1 21 20M2 20H26M14 5V9M4 10L7 12.500M24 10L21 12.500M8 24.500H20"/>',
+wolke:'<path d="M8 17A5 5 0 0 1 8 8 7 7 0 0 1 21 8.500 4.500 4.500 0 0 1 21 17ZM9 21L8 25M15 21L14 25M21 21L20 25"/>',
+tasse:'<path d="M4 8H20V17Q20 23 14 23H10Q4 23 4 17ZM20 11H22Q25 11 25 14T22 17H20M11 8L14 12 10 15 13 19"/>',
+herz:'<path class="voll" d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/>'};
+const probe=!!$('probe'),KEY='glas-gezogen',ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+let plus=0,auf=[],zieht=false,wahlJahr='',wahlZeit='';
 if(!probe)try{auf=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const datum=i=>new Date(START[0],START[1]-1,START[2]+i);
 const schoen=i=>datum(i).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
 const heute=()=>{if(probe)return plus;const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(START[0],START[1]-1,START[2]))/864e5)};
 const naechster=()=>ZETTEL.findIndex((z,i)=>i<=heute()&&!auf.includes(z.id));
-const oeffne=(oben,z,knopf)=>{$('nd').textContent=oben;$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;$('d').showModal()};
-const zeig=i=>oeffne(schoen(i),ZETTEL[i],'Zettel behalten');
-$('notliste').append(...NOTFALL.map(z=>{const l=document.createElement('li'),b=document.createElement('button');b.textContent=z.titel;b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen');l.append(b);return l}));
+
+// ----- Fenster: Jahreszeit und Tageszeit richten sich nach Datum und Uhrzeit des Handys -----
+const JAHR=['winter','fruehling','sommer','herbst'],ZEIT=['morgen','tag','abend','nacht'];
+const SONNE={winter:[8,16.5],fruehling:[6.5,19.5],sommer:[5.5,21],herbst:[7.5,18.5]}; // Auf- und Untergang, ungefähr
+const zufall=(k,n)=>{const x=Math.sin(k*127.1+n*311.7)*43758.5453;return x-Math.floor(x)};
+const himmel=()=>{
+  const n=new Date(),m=(probe?datum(plus):n).getMonth(),u=n.getHours()+n.getMinutes()/60,s=$('szene');
+  const j=wahlJahr||JAHR[(m+1)%12/3|0],[a,b]=SONNE[j];
+  s.dataset.zeit=wahlZeit||(u<a-.75||u>=b+1?'nacht':u<a+2.5?'morgen':u<b-1?'tag':'abend');
+  if($('wetter').dataset.j===j)return;
+  s.dataset.jahr=j;$('wetter').dataset.j=j;
+  const form={winter:k=>`<circle r="${1.8+zufall(k,3)*2.2}" fill="#fff"/>`,fruehling:()=>'<ellipse rx="5" ry="3" fill="#fbc4d8"/>',herbst:k=>`<path d="M-7 0Q0 -7 7 0Q0 7 -7 0Z" fill="${['#e0702f','#f0a83c','#b8482c'][k%3]}"/>`}[j];
+  $('wetter').innerHTML=form?Array.from({length:j==='winter'?30:11},(_,k)=>{const t=j==='winter'?8+zufall(k,1)*7:11+zufall(k,1)*8;
+    return `<g transform="translate(${38+zufall(k,0)*314} 26)"><g class="faellt" style="--dx:${zufall(k,2)*50-25}px;animation-duration:${t}s;animation-delay:-${zufall(k,4)*t}s">${form(k)}</g></g>`}).join('')
+   :[[70,150],[262,180],[318,250],[110,95],[225,110],[56,320]].map(([x,y],k)=>`<g transform="translate(${x} ${y})"><g class="schwebt" style="animation-delay:-${k*1.7}s">`+(k<2?`<g class="tagtier"><g class="fluegel" fill="${['#ff8f6b','#fff'][k]}"><ellipse cx="-5" cy="-3" rx="5.500" ry="6"/><ellipse cx="5" cy="-3" rx="5.500" ry="6"/><ellipse cx="-4" cy="5" rx="4" ry="4"/><ellipse cx="4" cy="5" rx="4" ry="4"/></g><path d="M0 -7V8" stroke="#3b1230" stroke-width="2" stroke-linecap="round"/></g>`:'')+`<g class="nachttier"><g class="funkelt" style="animation-delay:-${k*.6}s"><circle r="8" fill="#ffe777" opacity=".3"/><circle r="2.600" fill="#fff3a0"/></g></g></g></g>`).join('');
+};
+$('sterne').innerHTML=Array.from({length:26},(_,k)=>`<circle cx="${40+zufall(k,7)*308}" cy="${34+zufall(k,8)*215}" r="${.8+zufall(k,9)*1.1}"${k%4?'':' class="funkelt"'}/>`).join('');
+$('blume').innerHTML=Array.from({length:12},(_,k)=>`<ellipse cx="342" cy="344" rx="5" ry="10" transform="rotate(${k*30} 342 360)"/>`).join('');
+{ // Lichterkette, leuchtet abends und nachts
+  const b=[[14,14,105,72,195,24],[195,24,285,72,376,14]],p=(a,t)=>{const s=1-t;return[s*s*a[0]+2*s*t*a[2]+t*t*a[4],s*s*a[1]+2*s*t*a[3]+t*t*a[5]]};
+  $('kette').innerHTML='<path d="M14 14Q105 72 195 24Q285 72 376 14" fill="none" stroke="#5e3b46" stroke-width="2.500"/>'+b.flatMap((a,h)=>[.1,.3,.5,.7,.9].map((t,k)=>{const[x,y]=p(a,t),f=['#ffd36b','#ff8f8f','#ffe9b0','#f79ac0','#ffb14d'][(k+h*2)%5];
+    return `<g transform="translate(${x} ${y})"><g style="opacity:var(--licht)"><circle class="funkelt" style="animation-delay:-${(k*1.3+h)%3.4}s" cy="10" r="24" fill="url(#warm)"/></g><rect x="-3" y="-1" width="6" height="6" rx="1" fill="#5e3b46"/><path d="M-4 5H4Q8 12 0 19Q-8 12 -4 5Z" fill="${f}"/></g>`})).join('');
+}
+
+// ----- Zettel im Glas, Zettel öffnen -----
+const UMSCHLAG='<path d="M-37 -22L0 6 37 -22V-25H-37Z" fill="#3b1230" opacity=".13"/><path d="M-37 25H37V19H-37Z" fill="#3b1230" opacity=".1"/>';
+const papier=(f,t)=>`<g transform="${t}"><rect x="-37" y="-25" width="74" height="50" rx="3" fill="${f}"/>${UMSCHLAG}</g>`;
+const RUECKEN=`<svg viewBox="-37 -25 74 50" preserveAspectRatio="none">${UMSCHLAG}</svg>`;
+const platz=k=>{const v=k%24,r=v/3|0;return[98+(v%3)*80+(r%2?14:-6),342-r*(k<12?56:28),[-14,9,-5,17,-20,12,6][k%7]]};
+const farbe=i=>F[i%5];
+const el=(k,h='')=>{const e=document.createElement('div');e.className=k;e.innerHTML=h;return e};
+const lauf=(e,k,o)=>e.animate(k,{fill:'both',...o}).finished;
+
+const oeffne=async(oben,z,knopf,f,von)=>{
+  const d=$('d'),blatt=d.firstElementChild;
+  $('nd').textContent=oben;$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;
+  if(ruhig.matches||!d.animate){d.showModal();blatt.scrollTop=0;return}
+  d.classList.add('faltet');d.showModal();blatt.scrollTop=0;
+  try{
+    const h=blatt.offsetHeight,falt=document.createElement('div');falt.id='falt';falt.setAttribute('aria-hidden','true');falt.inert=true;falt.style.setProperty('--f',f);
+    const [o,m,u]=[0,1,2].map(n=>{const t=el('teil'),i=el('innen'),b=blatt.cloneNode(true);
+      b.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));b.style.height=h+'px';b.style.top=-n*h/3+'px';
+      i.append(b);t.append(i);t.style.top=n*33.33+'%';
+      if(n!==1){const a=el('aussen',n?'':RUECKEN);a.style.transform='rotateX(180deg)';t.append(a)}
+      return t});
+    o.style.transformOrigin='50% 100%';u.style.transformOrigin='50% 0';o.style.zIndex=3;u.style.zIndex=2;
+    falt.append(m,u,o);d.append(falt);
+    const zuO='perspective(1100px) rotateX(-180deg)',zuU='perspective(1100px) rotateX(180deg)',offen='perspective(1100px) rotateX(0deg)';
+    o.style.transform=zuO;u.style.transform=zuU;
+    if(von){ // vom Glas in die Bildmitte fliegen und sich dabei einmal drehen
+      const r=falt.getBoundingClientRect(),dx=von.left+von.width/2-r.left-r.width/2,dy=von.top+von.height/2-r.top-r.height/2,s=von.width/r.width;
+      await lauf(falt,[{transform:`translate(${dx}px,${dy}px) scale(${s}) rotate(0deg)`},{transform:`translate(${dx*.5+34}px,${dy-50}px) scale(${s+(1-s)*.35}) rotate(170deg)`,offset:.45},{transform:'translate(0,0) scale(1) rotate(360deg)'}],{duration:850,easing:'ease-in-out'});
+    }else await lauf(falt,[{transform:'scale(.5) rotate(-8deg)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});
+    await lauf(o,[{transform:zuO},{transform:offen}],{duration:420,easing:'ease-in-out'});
+    await lauf(u,[{transform:zuU},{transform:offen}],{duration:420,easing:'ease-in-out'});
+  }catch{}
+  if($('falt'))$('falt').remove();d.classList.remove('faltet');
+};
+const zeig=(i,von)=>oeffne(schoen(i),ZETTEL[i],'Zettel behalten',farbe(i),von);
+
+$('notliste').append(...NOTFALL.map((z,k)=>{const l=document.createElement('li'),b=document.createElement('button');
+  b.className='umschlag';b.innerHTML=`<svg class="klappe" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 54 100 0Z" fill="#3b1230" opacity=".13"/></svg><span class="siegel" aria-hidden="true"><svg viewBox="0 0 28 29">${BILD[z.bild]||BILD.herz}</svg></span>`;
+  b.append(z.titel);l.style.setProperty('--w',SCHIEF[k%7]*.7+'deg');b.style.setProperty('--f',farbe(k));
+  b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen',farbe(k));l.append(b);return l}));
+
 const mal=()=>{
-  const h=heute(),n=naechster(),rest=ZETTEL.filter(z=>!auf.includes(z.id)).length;
-  $('status').textContent=n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
-  $('glas').classList.toggle('voll',n>=0);
-  $('zettel').innerHTML=Array.from({length:rest},(_,k)=>{const r=k/3|0,x=98+(k%3)*80+(r%2?14:-6),y=342-r*56,w=[-14,9,-5,17,-20,12,6][k%7];
-    return `<g transform="translate(${x} ${y}) rotate(${w})"><rect x="-37" y="-25" width="74" height="50" rx="3" fill="${F[k%5]}"/><path d="M-37 -22L0 6 37 -22V-25H-37Z" fill="#3b1230" opacity=".13"/><path d="M-37 25H37V19H-37Z" fill="#3b1230" opacity=".1"/></g>`}).join('');
+  himmel();
+  const h=heute(),n=naechster(),rest=ZETTEL.map((z,i)=>i).filter(i=>!auf.includes(ZETTEL[i].id)).reverse();
+  $('status').textContent=n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest.length?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
+  $('szene').classList.toggle('voll',n>=0);
+  $('zettel').innerHTML=rest.map((i,k)=>{const[x,y,w]=platz(k);return papier(farbe(i),`translate(${x} ${y}) rotate(${w})`)}).join('');
   $('liste').replaceChildren(...ZETTEL.map((z,i)=>[z,i]).filter(([z])=>auf.includes(z.id)).reverse().map(([z,i])=>{
     const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');
-    s.textContent=schoen(i);b.append(s,z.titel);b.style.background=F[i%5];b.onclick=()=>zeig(i);l.append(b);return l}));
+    l.className=i%2?'klebt':'nadel';l.style.setProperty('--w',SCHIEF[i%7]+'deg');b.style.setProperty('--f',farbe(i));
+    s.textContent=datum(i).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l}));
   $('leer').hidden=auf.length>0;
   if(probe)$('tag').textContent=schoen(plus);
 };
 let nixUhr;
-const nix=()=>{const m=$('glas').parentElement;clearTimeout(nixUhr);m.classList.remove('nix');void m.offsetWidth;m.classList.add('nix');nixUhr=setTimeout(()=>m.classList.remove('nix'),2500)};
-$('glas').onclick=()=>{const i=naechster();if(i<0)return nix();auf.push(ZETTEL[i].id);if(!probe)try{localStorage.setItem(KEY,JSON.stringify(auf))}catch{}zeig(i);mal()};
+const nix=()=>{const m=$('szene');clearTimeout(nixUhr);m.classList.remove('nix');void m.offsetWidth;m.classList.add('nix');nixUhr=setTimeout(()=>m.classList.remove('nix'),2500)};
+$('glas').onclick=async()=>{
+  if(zieht)return;
+  const i=naechster();if(i<0)return nix();
+  const k=ZETTEL.filter(z=>!auf.includes(z.id)).length-1,[x,y,w]=platz(k);
+  auf.push(ZETTEL[i].id);if(!probe)try{localStorage.setItem(KEY,JSON.stringify(auf))}catch{}
+  let von;
+  if(!ruhig.matches&&$('flug').animate){
+    zieht=true;$('szene').classList.add('zieht');
+    try{ // Deckel auf, Zettel steigt aus dem Glas
+      $('flug').innerHTML=papier(farbe(i),'');mal();
+      const p=$('flug').firstElementChild;
+      await lauf(p,[{transform:`translate(${x}px,${y}px) rotate(${w}deg)`},{transform:`translate(180px,${Math.min(y,190)}px) rotate(${-w}deg)`,offset:.45},{transform:'translate(180px,10px) rotate(0deg)'}],{duration:800,delay:260,easing:'ease-in-out'});
+      von=p.getBoundingClientRect();
+    }catch{}
+    $('flug').innerHTML='';
+  }
+  zeig(i,von);mal();
+  setTimeout(()=>$('szene').classList.remove('zieht'),500);zieht=false;
+};
 $('zu').onclick=()=>$('d').close();
-$('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
-if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];mal()}}
-document.addEventListener('visibilitychange',mal);
+$('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
+$('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet')});
+if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';mal()};
+  const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
+  $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
+document.addEventListener('visibilitychange',()=>{if(!zieht)mal()});
+setInterval(himmel,3e5);
 mal();
 }
 </script>
