@@ -65,11 +65,20 @@ h1{font-size:clamp(34px,8vw,52px)}
 section{color:#fff;padding:36px max(5vw,16px) 64px;max-width:1100px;margin:auto}
 h2{font-size:28px}
 #leer{margin-top:10px}
+#not{padding-bottom:0}
+#not p{margin-top:10px}
+#notliste{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+#notliste button{text-align:left;border:2px dashed #ffc49b;border-radius:4px;background:none;color:#fff;padding:9px 14px}
 #liste{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
 #liste button{width:100%;height:100%;text-align:left;border:0;border-radius:4px;padding:16px 18px;color:var(--ink)}
 #liste small{display:block;font:400 14px Nunito,sans-serif;margin-bottom:2px}
 section :focus-visible{outline-color:#fff}
 </style>
+<section id="not">
+<h2>Für Notfälle</h2>
+<p>Diese Zettel darfst du jederzeit öffnen, so oft du willst. Öffnen, wenn …</p>
+<ul id="notliste"></ul>
+</section>
 <section>
 <h2>Schon gezogen</h2>
 <p id="leer">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
@@ -105,6 +114,16 @@ const ZETTEL=[
 {id:'z7',titel:'Bitte nicht abgewöhnen',text:'Du bist im Alltag manchmal ein bisschen tollpatschig. Offiziell sage ich dazu nichts. Heimlich mag ich das.'},
 {id:'z8',titel:'Zu Silvester',text:'Egal, was das neue Jahr bringt: Ich weiß, neben wem ich morgens schlechte Laune haben will.'}
 ];
+// ===== NOTFALLZETTEL: immer verfügbar, ohne Datum, beliebig oft zu öffnen. =====
+const NOTFALL=[
+{titel:'… du gerade still bist',text:'Ich merke das. Und dann versuche ich, dich zum Lachen zu bringen. Also:\n\n„Jonas, du hast mein Handy jelöscht.“\n\nFalls das nicht reicht, schicke ich Nacho.'},
+{titel:'… nur noch Nacho hilft',text:'Spielen, Clown sein, mit dem Schwanz wedeln und sich freuen: Sie kann das einfach besser als ich. Beim Clown bin ich nah dran, am Wedeln arbeite ich noch.\n\nGeh zu ihr, Mamti.'},
+{titel:'… dir alles zu viel ist',text:'Du hast zwei Umzüge mitgemacht, ohne zu meckern. Du hast also noch einiges gut. Fang an, ich höre zu.'},
+{titel:'… du morgens mal keine gute Laune hast',text:'Dann muss heute wohl ich übernehmen. Ich gebe mein Bestes. Erwarte vor dem Mittag bitte keine Wunder.'},
+{titel:'… ich muffelig bin',text:'Es liegt nicht an dir. Es liegt am Morgen.'},
+{titel:'… dir gerade etwas runtergefallen ist',text:'Ich habe nichts gesehen. Und falls doch: Ich mag dich genau so.'},
+{titel:'… es richtig schlimm ist',text:'Wir haben schon so viel geschafft. Und egal, was hier passiert: Wir schaffen das auch.'}
+];
 // =================================================================================================
 const $=i=>document.getElementById(i),F=['#ffe08a','#ff9f8f','#fffaf0','#f7b6cf','#ffc36b'];
 const probe=!!$('probe'),KEY='glas-gezogen';
@@ -114,7 +133,9 @@ const datum=i=>new Date(START[0],START[1]-1,START[2]+i);
 const schoen=i=>datum(i).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
 const heute=()=>{if(probe)return plus;const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(START[0],START[1]-1,START[2]))/864e5)};
 const naechster=()=>ZETTEL.findIndex((z,i)=>i<=heute()&&!auf.includes(z.id));
-const zeig=i=>{const z=ZETTEL[i];$('nd').textContent=schoen(i);$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('d').showModal()};
+const oeffne=(oben,z,knopf)=>{$('nd').textContent=oben;$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;$('d').showModal()};
+const zeig=i=>oeffne(schoen(i),ZETTEL[i],'Zettel behalten');
+$('notliste').append(...NOTFALL.map(z=>{const l=document.createElement('li'),b=document.createElement('button');b.textContent=z.titel;b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen');l.append(b);return l}));
 const mal=()=>{
   const h=heute(),n=naechster(),rest=ZETTEL.filter(z=>!auf.includes(z.id)).length;
   $('status').textContent=n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
