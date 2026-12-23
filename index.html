@@ -55,7 +55,8 @@ main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow
 #glas{position:absolute;left:29.5%;top:38%;width:52%;height:55%;padding:0;border:0;background:none}
 #streicheln{position:absolute;left:1%;top:66%;width:28%;height:31%;padding:0;border:0;background:none;touch-action:manipulation}
 #leckerli{position:absolute;left:30%;top:91%;width:17%;height:9%;padding:0;border:0;background:none;touch-action:manipulation}
-main[data-zeit=nacht] :is(#glas,#streicheln,#leckerli):focus-visible{outline-color:#fff3df}
+#ballspiel{position:absolute;left:50.5%;top:90%;width:13%;height:11%;padding:0;border:0;background:none;touch-action:manipulation}
+main[data-zeit=nacht] :is(#glas,#streicheln,#leckerli,#ballspiel):focus-visible{outline-color:#fff3df}
 #krug,#deckel{transform-box:fill-box}
 #krug{transform-origin:50% 95%}
 .voll:not(.zieht):not(.plumps) #krug{animation:wackeln 4s 1s infinite}
@@ -244,12 +245,16 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <ellipse cx="150" cy="486" rx="27" ry="3.500" fill="#5e1535" opacity=".5"/>
 <g fill="#e9b872" stroke="#a86f30" stroke-width="1.500"><g transform="translate(141 465) rotate(-38)"><path id="knochen" d="M-7 -2.500A3.600 3.600 0 1 0 -11 0A3.600 3.600 0 1 0 -7 2.500H7A3.600 3.600 0 1 0 11 0A3.600 3.600 0 1 0 7 -2.500Z"/></g><use href="#knochen" transform="translate(160 464) rotate(32)"/><use href="#knochen" transform="translate(150 466) rotate(-6)"/></g>
 <path d="M124 468H176L170 486H130Z" fill="#4f9c9c"/><rect x="121" y="466" width="58" height="6" rx="3" fill="#74bdbb"/>
+
+<!-- Kongi, Nachos Ball -->
+<g transform="translate(222 469)"><ellipse id="kongischatten" cy="17" rx="15" ry="3" fill="#5e1535" opacity=".5"/><g id="kongi"><g id="kongirollt"><g id="ball"><circle r="17" fill="#dc2430" stroke="#9c1220" stroke-width="1.500"/><path d="M-11 -7Q-7 -13 0 -13" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><text y="4.500" text-anchor="middle" textLength="28" lengthAdjust="spacingAndGlyphs" font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#fff">Kongi</text></g></g></g></g>
 <g id="wurf"></g>
 </svg>
 <p id="blase" role="status"></p>
 <button id="glas" aria-label="Zettel aus dem Glas ziehen"></button>
 <button id="streicheln" aria-label="Nacho streicheln"></button>
 <button id="leckerli" aria-label="Nacho ein Leckerli zuwerfen"></button>
+<button id="ballspiel" aria-label="Kongi werfen, Nachos roten Ball"></button>
 </div>
 </main>
 
@@ -551,14 +556,14 @@ const klauen=async i=>{ // liefert, von wo der Zettel danach losfliegt
   }finally{$('wurf').innerHTML=$('beute').innerHTML='';m.classList.remove('fang','gesehen');geklaut=-1;gibHer=null;klauText=''}
 };
 
-// ----- Nacho spielt: Leckerli fangen (Schälchen antippen) und im Winter ab und zu einer Schneeflocke nachjagen -----
-let nochEins=false;
+// ----- Nacho spielt: Leckerli fangen (Schälchen antippen), Kongi holen (Ball antippen) und im Winter ab und zu einer Schneeflocke nachjagen -----
+let nochEins=null; // was als Nächstes dran ist, wenn sie beim Spielen angetippt wird
 const spiel=async f=>{
   const m=$('szene'),schlief=!m.classList.contains('wach');
   spielt=true;nacho();
   try{if(schlief)await warte(750);await f(m)}catch{}
   $('wurf').innerHTML='';m.classList.remove('fang','kaut','jagt','staunt');spielt=false;nacho();
-  if(nochEins){nochEins=false;if(!zieht)spiel(fangen)}
+  const g=nochEins;nochEins=null;if(g&&!zieht)spiel(g);
 };
 const fangen=async m=>{
   $('wurf').innerHTML='<g><g><use href="#knochen" fill="#e9b872" stroke="#a86f30" stroke-width="1.500"/></g></g>';
@@ -573,8 +578,41 @@ $('leckerli').onclick=()=>{
   if(gibHer)return sag('Mit vollem Maul fängt sie nichts.');
   if(zieht)return;
   if(ruhig.matches||!$('wurf').animate)return kraulen();
-  if(spielt){nochEins=true;return}
+  if(spielt){nochEins=fangen;return}
   spiel(fangen);
+};
+// Kongi hüpft nach rechts weg, Nacho hinterher, trägt ihn im Maul zurück und lässt ihn an seinen Platz rollen
+const holen=async m=>{
+  const k=$('kongi'),n=$('nlauf'),h=$('nhopf'),weg='translate(239px,0)',an=[],zeigt=v=>{k.style.visibility=$('kongischatten').style.visibility=v};
+  const rolle=(punkte,von,bis,duration)=>{
+    const a=[k.animate(punkte.map(([x,y,offset],j)=>({transform:`translate(${x}px,${y}px)`,offset,easing:j===punkte.length-1||y===punkte[j+1][1]?'ease-out':y<punkte[j+1][1]?'ease-in':'ease-out'})),{duration,fill:'both'}),
+      $('kongirollt').animate([{transform:`rotate(${von}deg)`},{transform:`rotate(${bis}deg)`}],{duration,easing:'ease-out',fill:'both'})];
+    a.push($('kongischatten').animate(punkte.map(([x,,offset])=>({transform:`translate(${x}px,0)`,offset})),{duration,fill:'both'}));
+    an.push(...a);return a[0].finished};
+  const lauft=async(von,bis,grad)=>{
+    h.style.setProperty('--n',grad+'deg');m.classList.add('jagt');
+    const a=n.animate([{transform:von},{transform:bis}],{duration:1680,easing:'ease-in-out',fill:'both'});an.push(a);
+    await a.finished;m.classList.remove('jagt')};
+  try{
+    const rollt=rolle([[0,0,0],[24,-85,.25],[44,0,.5],[56,-32,.65],[66,0,.8],[78,0,1]],0,360,1500);
+    await warte(450);await lauft('none',weg,5);await rollt;
+    m.classList.add('staunt');
+    const buecken=$('nkopf').animate([{transform:'translate(0,-98px)'},{transform:'translate(0,-34px)',offset:.45},{transform:'translate(0,-34px)',offset:.55},{transform:'translate(0,-98px)'}],{duration:800,easing:'ease-in-out'});
+    await warte(400);
+    $('beute').innerHTML='<use href="#ball" transform="translate(0 34) scale(1.05)"/>';zeigt('hidden');
+    await buecken.finished;m.classList.remove('staunt');await warte(200);
+    await lauft(weg,'none',-5);await warte(250);
+    zeigt('');$('beute').innerHTML='';herz();
+    await rolle([[-161,-65,0],[-138,0,.25],[-112,-22,.42],[-88,0,.58],[0,0,1]],-360,0,1500);
+    await warte(300);
+  }finally{zeigt('');$('beute').innerHTML='';an.forEach(a=>a.cancel())}
+};
+$('ballspiel').onclick=()=>{
+  if(gibHer)return sag('Erst streicheln, dann Kongi.');
+  if(zieht)return;
+  if(ruhig.matches||!$('kongi').animate)return kraulen();
+  if(spielt){nochEins=holen;return}
+  spiel(holen);
 };
 const jagen=async m=>{
   const arme=[0,60,120].map(w=>`<path d="M0 -10V10M-3.500 -8L0 -5 3.500 -8M-3.500 8L0 5 3.500 8" transform="rotate(${w})"/>`).join('');
@@ -593,8 +631,11 @@ const jagen=async m=>{
     await n.animate([{transform:'translate(215px,0)'},{transform:'none'}],{duration:1680,easing:'ease-in-out'}).finished;
   }finally{hin.cancel()}
 };
-const flockeKommt=()=>{if(!spielt&&!feuerAn&&!zieht&&!$('d').open&&!document.hidden&&!ruhig.matches&&$('nlauf').animate&&$('szene').dataset.jahr==='winter')spiel(jagen)};
-const flockenUhr=t=>setTimeout(()=>{flockeKommt();flockenUhr(5e4+Math.random()*5e4)},t);
+// Von selbst: im Winter abwechselnd Flocke und Kongi, sonst immer Kongi
+const darf=()=>!spielt&&!feuerAn&&!zieht&&!$('d').open&&!document.hidden&&!ruhig.matches&&$('nlauf').animate,winter=()=>$('szene').dataset.jahr==='winter';
+const flockeKommt=()=>{if(darf()&&winter())spiel(jagen)};
+let kongiDran=false;
+const flockenUhr=t=>setTimeout(()=>{if(darf()){spiel(kongiDran||!winter()?holen:jagen);kongiDran=!kongiDran}flockenUhr(5e4+Math.random()*5e4)},t);
 flockenUhr(8000);
 
 // ----- Silvesternacht: 31.12. ab 18 Uhr bis 3 Uhr einzelne Raketen, von Mitternacht bis halb eins dicht an dicht -----
