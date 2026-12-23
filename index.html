@@ -658,11 +658,22 @@ $('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hi
 // Beim Schließen den Browser bitten, den Speicher nicht von sich aus zu leeren
 $('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
-$('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho();deckelDrauf()});
+$('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho();deckelDrauf();frisch()});
 if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];bewertet=false;wahlJahr=wahlZeit='';hinweisWeg=schritte=false;mal();hinweis()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
-document.addEventListener('visibilitychange',()=>{if(!zieht)mal()});
+// ----- Neuer Tag: Aus dem Hintergrund geholt, läuft sonst die alte Fassung ohne neue Zettel weiter. Ohne Netz, beim Ziehen und bei offenem Zettel nicht neu laden. -----
+const geladen=heute();
+let prueft=false;
+const frisch=async()=>{
+  const stoert=()=>probe||document.hidden||zieht||$('d').open||heute()===geladen;
+  if(prueft||stoert())return;
+  prueft=true;
+  const stopp=new AbortController(),uhr=setTimeout(()=>stopp.abort(),5000);
+  try{const a=await fetch(location.href,{cache:'reload',signal:stopp.signal});if(a.ok&&!stoert())location.reload()}catch{}
+  clearTimeout(uhr);prueft=false;
+};
+document.addEventListener('visibilitychange',()=>{if(!zieht)mal();frisch()});
 setInterval(himmel,3e5);
 if(document.fonts)document.fonts.load('600 28px Caveat').catch(()=>{}); // Handschrift vorab laden, sonst springt der erste Zettel
 mal();hinweis();
