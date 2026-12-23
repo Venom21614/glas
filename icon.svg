@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="h" x2="0" y2="1"><stop stop-color="#1d2358"/><stop offset="1" stop-color="#7d4a8c"/></linearGradient>
+<radialGradient id="w"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z"/></clipPath>
+</defs>
+<rect width="512" height="512" fill="url(#h)"/>
+<circle cx="256" cy="280" r="250" fill="url(#w)"/>
+<g transform="translate(85 57.500) scale(.95)">
+<path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="#fff" opacity=".4"/>
+<g clip-path="url(#c)">
+<g transform="translate(108 236) rotate(-16)"><rect x="-56" y="-38" width="112" height="76" rx="5" fill="#ff9f8f"/><path d="M-56 -33L0 9 56 -33V-38H-56Z" fill="#3b1230" opacity=".15"/></g>
+<g transform="translate(250 230) rotate(14)"><rect x="-56" y="-38" width="112" height="76" rx="5" fill="#f7b6cf"/><path d="M-56 -33L0 9 56 -33V-38H-56Z" fill="#3b1230" opacity=".15"/></g>
+<g transform="translate(92 334) rotate(10)"><rect x="-56" y="-38" width="112" height="76" rx="5" fill="#ffc36b"/></g>
+<g transform="translate(272 336) rotate(-12)"><rect x="-56" y="-38" width="112" height="76" rx="5" fill="#ffe08a"/></g>
+<g transform="translate(180 300) rotate(-5)"><rect x="-76" y="-52" width="152" height="104" rx="6" fill="#fffaf0"/><path d="M-76 -45L0 14 76 -45V-52H-76Z" fill="#3b1230" opacity=".13"/><path transform="translate(-42 -34) scale(3)" d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z" fill="#c93b5f"/></g>
+</g>
+<path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="none" stroke="#fff" stroke-width="10"/>
+<rect x="78" y="84" width="204" height="32" rx="9" fill="#fff"/>
+<rect x="70" y="40" width="220" height="50" rx="10" fill="#c93b5f"/><path d="M70 72H290V80Q290 90 280 90H80Q70 90 70 80Z" fill="#a32a4c"/>
+</g>
+</svg>
