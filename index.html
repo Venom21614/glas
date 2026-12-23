@@ -246,6 +246,15 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .nt{font-size:27px;margin:4px 0 16px}
 .ntext{white-space:pre-line}
 .zu{margin-top:24px;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:10px 24px}
+/* Fünf Sterne für den Fahrgast */
+.fahrt{margin-top:18px}
+.fahrt[hidden]{display:none}
+.fahrt div{display:flex;margin-left:-8px}
+.fahrt button{width:46px;height:46px;padding:6px;border:0;background:none;touch-action:manipulation}
+.fahrt svg{display:block;width:100%;height:100%;overflow:visible;fill:#0000;stroke:#8a6a4a;stroke-width:1.6;stroke-linejoin:round}
+.fahrt .an svg{fill:#ffc233;stroke:#a86a00;animation:stern .3s ease-out}
+@keyframes stern{50%{transform:scale(1.3) rotate(12deg)}}
+.dank{min-height:1.4em;font-size:16px;line-height:1.4}
 /* Der Zettel während er fliegt und sich auffaltet */
 #falt{position:absolute;inset:0;pointer-events:none}
 #falt>*{position:absolute;left:0;width:100%;height:33.34%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
@@ -255,7 +264,7 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .aussen svg{display:block;width:100%;height:100%}
 </style>
 <dialog id="d" aria-labelledby="nt"><div class="blatt">
-<p id="nd" class="nd"></p><h2 id="nt" class="nt"></h2><p id="ntext" class="ntext hand"></p><button id="zu" class="zu">Zettel behalten</button>
+<p id="nd" class="nd"></p><h2 id="nt" class="nt"></h2><p id="ntext" class="ntext hand"></p><div id="fahrt" class="fahrt" hidden><p id="fahrtfrage">Wie war dein Fahrgast?</p><div role="group" aria-labelledby="fahrtfrage"></div><p id="dank" class="dank" aria-live="polite"></p></div><button id="zu" class="zu">Zettel behalten</button>
 </div></dialog>
 
 <script>
@@ -263,7 +272,7 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 // ===== HIER STEHEN DIE ZETTEL. Der erste gehört zum START-Tag, jeder weitere zum Tag danach. =====
 const START=[2026,12,24];
 const ZETTEL=[
-{id:'z1',titel:'Wie es anfing',text:'Unser erstes Treffen: Du hast mich abgeholt, mit mir zusammen das neue Bushido-Album gekauft und mich wieder zu Hause abgesetzt. Kam mir ein bisschen vor wie Uber.\n\nFünf Sterne. Ich würde jederzeit wieder einsteigen. Frohe Weihnachten, Schusi.'},
+{id:'z1',sterne:true,titel:'Wie es anfing',text:'Unser erstes Treffen: Du hast mich abgeholt, mit mir zusammen das neue Bushido-Album gekauft und mich wieder zu Hause abgesetzt. Kam mir ein bisschen vor wie Uber.\n\nFünf Sterne. Ich würde jederzeit wieder einsteigen. Frohe Weihnachten, Schusi.'},
 {id:'z2',titel:'Was ich an dir mag',text:'Du stehst auf und hast gute Laune. Einfach so. Ich weiß bis heute nicht, wie du das machst.\n\nUnd dann schaust du erst mal, welche Laune ich habe, und stellst dich darauf ein. Das merke ich, auch wenn ich morgens nichts sage.'},
 {id:'z3',titel:'Der Heimweg',text:'Ich bin nach der Arbeit mit dem Rad nach Hause gefahren und habe mich gefreut, weil du dort auf mich gewartet hast. Da dachte ich: Das scheint mehr zu sein als nur eine Uberfahrt.'},
 {id:'z4',titel:'Beförderung',text:'Für Nacho warst du immer nur Tanti. Nach zwölf Jahren endlich der Aufstieg zu Mamti.\n\nImmerhin schon mal. Weiter so, Schusi.'},
@@ -338,9 +347,27 @@ const farbe=i=>F[i%5];
 const el=(k,h='')=>{const e=document.createElement('div');e.className=k;e.innerHTML=h;return e};
 const lauf=(e,k,o)=>e.animate(k,{fill:'both',...o}).finished;
 
+// ----- Fünf Sterne: Zettel mit sterne:true lassen sich bewerten. Weniger als fünf korrigiert der Fahrgast. -----
+const SKEY='glas-sterne',DANK='Fünf Sterne. Der Fahrgast bedankt sich.';
+let bewertet=false,sternUhr=0;
+if(!probe)try{bewertet=!!localStorage.getItem(SKEY)}catch{}
+const STERNE=[1,2,3,4,5].map(n=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n===1?'1 Stern':n+' Sterne');
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L15 8.700 22.200 9.500 16.800 14.400 18.300 21.500 12 17.900 5.700 21.500 7.200 14.400 1.800 9.500 9 8.700Z"/></svg>';
+  b.onclick=()=>bewerte(n);return b});
+$('fahrt').querySelector('div').append(...STERNE);
+const leuchte=n=>STERNE.forEach((b,k)=>{b.classList.toggle('an',k<n);b.setAttribute('aria-pressed',k===n-1)});
+const bewerte=n=>{
+  clearTimeout(sternUhr);leuchte(n);bewertet=true;if(!probe)try{localStorage.setItem(SKEY,'5')}catch{}
+  if(n===5){$('dank').textContent=DANK;return}
+  $('dank').textContent='Moment, da stimmt was nicht …';
+  const hoch=()=>{leuchte(++n);if(n<5)sternUhr=setTimeout(hoch,260);else $('dank').textContent='So. Der Fahrgast hat das korrigiert.'};
+  sternUhr=setTimeout(hoch,1100);
+};
+const fahrt=z=>{clearTimeout(sternUhr);$('fahrt').hidden=!z.sterne;leuchte(bewertet?5:0);$('dank').textContent=bewertet?DANK:''};
+
 const oeffne=async(oben,z,knopf,f,von)=>{
   const d=$('d'),blatt=d.firstElementChild;
-  $('nd').textContent=oben;$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;
+  $('nd').textContent=oben;$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;fahrt(z);
   if(ruhig.matches||!d.animate){d.showModal();blatt.scrollTop=0;return}
   d.classList.add('faltet');d.showModal();blatt.scrollTop=0;
   try{
@@ -443,7 +470,7 @@ $('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hi
 $('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
 $('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho()});
-if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';hinweisWeg=schritte=false;mal();hinweis()};
+if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];bewertet=false;wahlJahr=wahlZeit='';hinweisWeg=schritte=false;mal();hinweis()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
 document.addEventListener('visibilitychange',()=>{if(!zieht)mal()});
