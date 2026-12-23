@@ -43,10 +43,13 @@ h1{font-size:clamp(34px,8vw,48px);padding:0 16px}
 .nix #status{background:var(--berry);color:#fff;box-shadow:0 0 0 8px var(--berry)}
 main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow:0 0 0 8px #fff3df}
 #heim{position:relative;width:min(330px,calc(100% - 48px));margin:26px auto 0;padding:20px 18px 8px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.4;text-wrap:balance;transform:rotate(-1deg);box-shadow:0 3px 5px #0004}
-#heim p+p{margin-top:6px}
+#heimweg{margin-top:6px}
+#heim ol{margin:10px 0 4px;padding-left:24px;text-align:left;text-wrap:pretty}
+#heim li{margin-top:7px;padding-left:2px}
+#heim li::marker{font-weight:700}
 #heim svg{width:18px;height:20px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #heim button{margin:4px 4px 0;padding:8px 18px;border:0;border-radius:99px;background:none;font-size:16px;text-decoration:underline}
-#heim #heimja{background:var(--berry);color:#fff;text-decoration:none}
+#heim :is(#heimja,#heimwie){background:var(--berry);color:#fff;text-decoration:none}
 #buehne{position:relative;width:min(430px,100%);margin:14px auto 0}
 #buehne svg{display:block;width:100%;height:auto;overflow:visible}
 #glas{position:absolute;left:29.5%;top:38%;width:52%;height:55%;padding:0;border:0;background:none}
@@ -94,7 +97,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <main id="szene" data-jahr="winter" data-zeit="tag">
 <h1>Dein Glas voller Momente</h1>
 <p id="status" aria-live="polite"></p>
-<div id="heim" class="klebt" hidden><p><b>Leg mich vor dem ersten Zettel auf deinen Homescreen, dann findest du mich jeden Morgen wieder.</b></p><p id="heimweg"></p><button id="heimja" hidden>Hinzufügen</button><button id="heimnein">Später</button></div>
+<div id="heim" class="klebt" hidden><p><b>Leg mich vor dem ersten Zettel auf deinen Homescreen, dann findest du mich jeden Morgen wieder.</b></p><div id="heimweg"></div><button id="heimja" hidden>Hinzufügen</button><button id="heimwie" hidden>So geht’s</button><button id="heimnein">Später</button></div>
 <div id="buehne">
 <svg viewBox="0 0 390 490" aria-hidden="true">
 <defs>
@@ -396,14 +399,18 @@ const mal=()=>{
 // ----- Hinweis: Seite auf den Homescreen legen. Nur am Handy im Browser und nur vor dem ersten Zettel. -----
 const HKEY='glas-hinweis',UA=navigator.userAgent,android=/Android/.test(UA),iphone=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;
 const alsApp=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
-let hinweisWeg=false,frage=null;
+let hinweisWeg=false,frage=null,schritte=false;
+const zeichen=p=>`<svg viewBox="0 0 18 20" aria-hidden="true"><path d="${p}"/></svg>`;
+// Schritte nach Apples Benutzerhandbuch für iOS 26 und 27
+const IPHONE=`<ol><li>Tipp neben der Adresse auf ${zeichen('M1 5H17M1 10H17M1 15H11')} oder <b>•••</b>, dann auf <b>Teilen</b> ${zeichen('M9 13V1M5 5L9 1 13 5M5 8H2V19H16V8H13')}. Siehst du Teilen schon direkt, tipp gleich darauf.</li><li>Scroll in der Liste nach unten und tipp auf ${zeichen('M4 2H14Q17 2 17 5V15Q17 18 14 18H4Q1 18 1 15V5Q1 2 4 2ZM9 6V14M5 10H13')} mit <b>Home-Bildschirm</b> im Namen.</li><li><b>Als Web-App öffnen</b> anlassen und auf <b>Hinzufügen</b> tippen.</li><li>Safari verlassen und auf dem Homescreen <b>Dein Glas</b> öffnen. Dort ziehst du deinen ersten Zettel.</li></ol>`;
 if(!probe)try{hinweisWeg=!!localStorage.getItem(HKEY)}catch{}
 const hinweis=()=>{
   $('heim').hidden=hinweisWeg||alsApp||auf.length>0||!(android||iphone||probe);
-  $('heimja').hidden=!frage;$('heimweg').hidden=!!frage;
-  $('heimweg').innerHTML=android?'Tipp im Browsermenü (⋮) auf „Zum Startbildschirm hinzufügen“.':'Tipp auf Teilen <svg viewBox="0 0 18 20" aria-hidden="true"><path d="M9 13V1M5 5L9 1 13 5M5 8H2V19H16V8H13"/></svg>, eventuell erst auf •••, und dann auf „Zum Home-Bildschirm“.';
+  $('heimja').hidden=!frage;$('heimwie').hidden=android||schritte;$('heimweg').hidden=!!frage||!android&&!schritte;
+  $('heimweg').innerHTML=android?'Tipp im Browsermenü (⋮) auf „Zum Startbildschirm hinzufügen“.':IPHONE;
 };
 const hinweisZu=()=>{hinweisWeg=true;if(!probe)try{localStorage.setItem(HKEY,'1')}catch{}hinweis()};
+$('heimwie').onclick=()=>{schritte=true;hinweis()};
 $('heimnein').onclick=()=>{hinweisZu();$('glas').focus({preventScroll:true})};
 // Chrome auf Android meldet sich, wenn ein echter Knopf möglich ist. Er gilt nur für einen Versuch.
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();frage=e;hinweis()});
@@ -436,7 +443,7 @@ $('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hi
 $('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
 $('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho()});
-if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';hinweisWeg=false;mal();hinweis()};
+if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';hinweisWeg=schritte=false;mal();hinweis()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
 document.addEventListener('visibilitychange',()=>{if(!zieht)mal()});
