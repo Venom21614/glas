@@ -40,7 +40,7 @@ h1{font-size:clamp(34px,8vw,48px);padding:0 16px}
 main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow:0 0 0 8px #fff3df}
 #buehne{position:relative;width:min(430px,100%);margin:14px auto 0}
 #buehne svg{display:block;width:100%;height:auto;overflow:visible}
-#glas{position:absolute;left:19%;top:31%;width:62%;height:62%;padding:0;border:0;background:none}
+#glas{position:absolute;left:29.5%;top:38%;width:52%;height:55%;padding:0;border:0;background:none}
 main[data-zeit=nacht] #glas:focus-visible{outline-color:#fff3df}
 #krug,#deckel{transform-box:fill-box}
 #krug{transform-origin:50% 95%}
@@ -57,6 +57,22 @@ main[data-zeit=nacht] #glas:focus-visible{outline-color:#fff3df}
 @keyframes schweben{25%{transform:translate(26px,-22px)}50%{transform:translate(52px,6px)}75%{transform:translate(18px,20px)}}
 .fluegel{animation:flattern .5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes flattern{50%{transform:scaleX(.35)}}
+/* Nacho: sitzt und wedelt, solange ein Zettel wartet (.wach), sonst schläft sie */
+#nkopf{transform:translate(-8px,-31px) rotate(-5deg) scale(.86);transition:transform .7s cubic-bezier(.4,0,.3,1)}
+.wach #nkopf{transform:translate(0,-98px)}
+#nsitz,#nlieg,.auge,.lid{transition:opacity .4s}
+#nsitz,.auge,.wach #nlieg,.wach .lid,.nix .lid.blinzelt{opacity:0}
+.wach #nsitz,.wach .auge,.nix .auge.blinzelt{opacity:1}
+#nrute{transform-origin:-22px -12px}
+.wach #nrute{animation:wedeln .38s ease-in-out infinite alternate}
+@keyframes wedeln{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+.wach #nneig{animation:neigen 5s ease-in-out infinite}
+@keyframes neigen{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(8deg)}}
+#nbauch{transform-origin:0 0;animation:atmen 3.6s ease-in-out infinite}
+@keyframes atmen{50%{transform:scaleY(1.05)}}
+.schnarcht{opacity:0;fill:var(--text);font-family:Caveat,"Segoe Print",cursive;font-weight:600;animation:schnarchen 4.5s linear infinite}
+.wach .schnarcht,.nix .schnarcht{visibility:hidden}
+@keyframes schnarchen{0%{opacity:0;transform:translate(0,0)}25%,60%{opacity:.9}100%{opacity:0;transform:translate(12px,-34px)}}
 main[data-zeit=abend] .tagtier,main[data-zeit=nacht] .tagtier{display:none}
 main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 </style>
@@ -95,7 +111,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <!-- Fensterbank -->
 <rect x="-2000" y="430" width="4400" height="44" fill="#b23a5c"/><rect x="-2000" y="430" width="4400" height="4" fill="#cf5a78"/><rect x="-2000" y="474" width="4400" height="18" fill="#942c4e"/>
 
-<circle cx="195" cy="330" r="190" fill="url(#warm)" style="opacity:var(--schein)"/>
+<circle cx="205" cy="340" r="190" fill="url(#warm)" style="opacity:var(--schein)"/>
 
 <!-- Deko je Jahreszeit -->
 <ellipse cx="342" cy="462" rx="28" ry="5" fill="#5e1535" opacity=".45"/>
@@ -107,7 +123,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <g data-s="herbst"><path d="M342 424Q340 410 350 406" fill="none" stroke="#5d7a3a" stroke-width="6" stroke-linecap="round"/><ellipse cx="327" cy="442" rx="15" ry="20" fill="#e07a24"/><ellipse cx="357" cy="442" rx="15" ry="20" fill="#e07a24"/><ellipse cx="342" cy="442" rx="15" ry="22" fill="#f59238"/></g>
 
 <!-- Glas -->
-<g transform="translate(40 130) scale(.86)">
+<g transform="translate(76 160) scale(.78)">
 <ellipse cx="184" cy="380" rx="146" ry="10" fill="#5e1535" opacity=".5"/>
 <g id="krug">
 <path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="#fff" opacity=".34"/>
@@ -122,6 +138,34 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <path d="M180 99Q140 66 128 92T180 99Q220 66 232 92T180 99" fill="#7a1f45"/><path d="M178 102L156 146 170 140 176 150 186 104ZM182 102L204 142 190 138 186 149 178 104Z" fill="#7a1f45"/>
 <circle cx="180" cy="99" r="9" fill="#5e1535"/>
 </g></g>
+
+<!-- Nacho -->
+<g id="nacho" transform="translate(61 466) scale(.95)">
+<ellipse cy="1" rx="54" ry="6" fill="#5e1535" opacity=".5"/>
+<g id="nsitz" stroke="#d2b998" stroke-width="1.500" stroke-linejoin="round">
+<path id="nrute" d="M-22 -5Q-46 -2 -56 -20Q-64 -36 -57 -54Q-54 -47 -50 -52Q-49 -44 -43 -46Q-45 -38 -39 -37Q-41 -25 -22 -22Z" fill="#fbf5ea"/>
+<path d="M-24 -78Q-32 -44 -36 -22Q-42 0 -26 0H26Q42 0 36 -22Q32 -44 24 -78Z" fill="#fbf5ea"/>
+<path d="M22 -76Q33 -46 36 -24Q28 -22 25 -34Q19 -50 22 -76Z" fill="#3a2f2d" stroke="none"/>
+<path d="M-17 -40Q-19 -14 -20 -5Q-20 1 -11 1Q-2 1 -2 -5L-1 -34ZM17 -40Q19 -14 20 -5Q20 1 11 1Q2 1 2 -5L1 -34Z" fill="#fffdf8"/>
+<path d="M-14 -4V0M-8 -4V0M8 -4V0M14 -4V0M-12 -56Q-8 -48 -4 -54M3 -50Q7 -43 11 -50M-6 -42Q-2 -35 2 -42" fill="none" stroke-linecap="round"/>
+</g>
+<g id="nlieg" stroke="#d2b998" stroke-width="1.500" stroke-linejoin="round">
+<g id="nbauch"><path d="M-44 0Q-52 -48 -4 -62Q46 -66 57 -24Q62 0 48 0Z" fill="#fbf5ea"/><path d="M14 -62Q48 -58 56 -28Q46 -20 36 -32Q18 -42 14 -62Z" fill="#3a2f2d" stroke="none"/></g>
+<path d="M54 -14Q64 0 46 3Q26 6 14 1Q16 -6 24 -7Q40 -4 54 -14Z" fill="#fffdf8"/>
+<path d="M-34 -8Q-38 5 -26 5H-14Q-6 5 -8 -8ZM-4 -8Q-6 5 4 5H14Q24 5 20 -8Z" fill="#fffdf8"/>
+</g>
+<g id="nkopf"><g id="nneig">
+<path d="M0 -37Q25 -37 31 -14Q38 3 30 15Q28 24 20 27Q14 36 0 36Q-14 36 -20 27Q-28 24 -30 15Q-38 3 -31 -14Q-25 -37 0 -37Z" fill="#fbf5ea" stroke="#d2b998" stroke-width="1.500"/>
+<path d="M-6 -12Q-16 -20 -27 -9Q-33 8 -23 17Q-13 15 -8 5ZM6 -12Q16 -20 27 -9Q33 8 23 17Q13 15 8 5Z" fill="#e2b88c" opacity=".8"/>
+<path d="M-7 -34Q-6 -25 -8 -19M0 -35V-22M7 -34Q6 -25 8 -19" fill="none" stroke="#dccbb2" stroke-width="1.800" stroke-linecap="round"/>
+<path d="M0 4Q17 4 19 17Q16 32 0 32Q-16 32 -19 17Q-17 4 0 4Z" fill="#fffdf8"/>
+<g class="auge"><ellipse cx="-14" cy="-2" rx="7.500" ry="7" fill="#5b3c30"/><circle cx="-14" cy="-2" r="5.800" fill="#21130f"/><circle cx="-12" cy="-4.500" r="1.900" fill="#fff"/></g><path class="lid" d="M-21 -2Q-14 5 -7 -2" fill="none" stroke="#4a2f27" stroke-width="2.600" stroke-linecap="round"/><g class="auge blinzelt"><ellipse cx="14" cy="-2" rx="7.500" ry="7" fill="#5b3c30"/><circle cx="14" cy="-2" r="5.800" fill="#21130f"/><circle cx="16" cy="-4.500" r="1.900" fill="#fff"/></g><path class="lid blinzelt" d="M7 -2Q14 5 21 -2" fill="none" stroke="#4a2f27" stroke-width="2.600" stroke-linecap="round"/>
+<path d="M-8 8Q-7 3 0 3Q7 3 8 8Q8 15 0 17Q-8 15 -8 8Z" fill="#241917"/><path d="M-4 6.500Q-1 5 2 6" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.600" stroke-linecap="round"/>
+<path d="M0 17V21M-7 22Q-3 25 0 21Q3 25 7 22" fill="none" stroke="#5b3c30" stroke-width="1.900" stroke-linecap="round"/>
+<path d="M-13 -31Q-24 -47 -38 -38Q-61 -25 -60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-27 12 -25 -6Q-23 -20 -13 -31Z" fill="#a58c72"/><path d="M-60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-31 19 -28 8Q-34 14 -39 10Q-46 18 -51 8Q-56 12 -60 3Z" fill="#5f4d43"/><path d="M-22 -31Q-42 -24 -45 6M-30 -34Q-51 -20 -53 2M-20 -24Q-34 -12 -35 4" fill="none" stroke="#d8c3a4" stroke-width="2" stroke-linecap="round"/><g transform="scale(-1 1)"><path d="M-13 -31Q-24 -47 -38 -38Q-61 -25 -60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-27 12 -25 -6Q-23 -20 -13 -31Z" fill="#a58c72"/><path d="M-60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-31 19 -28 8Q-34 14 -39 10Q-46 18 -51 8Q-56 12 -60 3Z" fill="#5f4d43"/><path d="M-22 -31Q-42 -24 -45 6M-30 -34Q-51 -20 -53 2M-20 -24Q-34 -12 -35 4" fill="none" stroke="#d8c3a4" stroke-width="2" stroke-linecap="round"/></g>
+</g></g>
+<g font-size="24"><text class="schnarcht" x="16" y="-68">z</text><text class="schnarcht" x="26" y="-74" font-size="30" style="animation-delay:-2.2s">z</text></g>
+</g>
 </svg>
 <button id="glas" aria-label="Zettel aus dem Glas ziehen"></button>
 </div>
@@ -297,8 +341,11 @@ $('notliste').append(...NOTFALL.map((z,k)=>{const l=document.createElement('li')
   b.append(z.titel);l.style.setProperty('--w',SCHIEF[k%7]*.7+'deg');b.style.setProperty('--f',farbe(k));
   b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen',farbe(k));l.append(b);return l}));
 
+// Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist
+const nacho=()=>$('szene').classList.toggle('wach',naechster()>=0||zieht||$('d').open);
+
 const mal=()=>{
-  himmel();
+  himmel();nacho();
   const h=heute(),n=naechster(),rest=ZETTEL.map((z,i)=>i).filter(i=>!auf.includes(ZETTEL[i].id)).reverse();
   $('status').textContent=n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest.length?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
   $('szene').classList.toggle('voll',n>=0);
@@ -333,7 +380,7 @@ $('glas').onclick=async()=>{
 };
 $('zu').onclick=()=>$('d').close();
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
-$('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet')});
+$('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho()});
 if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';mal()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
