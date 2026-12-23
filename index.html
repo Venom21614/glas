@@ -330,7 +330,8 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 
 <script>
 {
-// ===== HIER STEHEN DIE ZETTEL. Der erste gehört zum START-Tag, jeder weitere zum Tag danach. =====
+// ===== HIER STEHEN DIE ZETTEL. Der erste gehört zum START-Tag, jeder weitere zum Tag nach dem Zettel darüber. =====
+// Fester Tag: am:'JJJJ-MM-TT' dazuschreiben, z. B. {id:'z9',am:'2027-02-14',titel:'…',text:'…'}. Zettel darunter ohne am zählen von dort weiter.
 const START=[2026,12,24];
 const ZETTEL=[
 {id:'z1',sterne:true,titel:'Wie es anfing',text:'Unser erstes Treffen: Du hast mich abgeholt, mit mir zusammen das neue Bushido-Album gekauft und mich wieder zu Hause abgesetzt. Kam mir ein bisschen vor wie Uber.\n\nFünf Sterne. Ich würde jederzeit wieder einsteigen. Frohe Weihnachten, Schusi.'},
@@ -370,11 +371,17 @@ if(!probe)try{auf=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 // Leerer Speicher beim Start: vielleicht gelöscht. Dann bietet die Pinnwand an, alle Zettel bis gestern wieder aufzuhängen.
 let leerGestartet=!auf.length;
 const merken=()=>{if(!probe)try{localStorage.setItem(KEY,JSON.stringify(auf))}catch{}};
-const frueher=()=>ZETTEL.filter((z,i)=>i<heute()&&!auf.includes(z.id));
-const datum=i=>new Date(START[0],START[1]-1,START[2]+i);
-const schoen=i=>datum(i).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-const heute=()=>{if(probe)return plus;const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(START[0],START[1]-1,START[2]))/864e5)};
-const naechster=()=>ZETTEL.findIndex((z,i)=>i<=heute()&&!auf.includes(z.id));
+const frueher=()=>ZETTEL.filter((z,i)=>TAG[i]<heute()&&!auf.includes(z.id));
+// Tage zählen ab START (0 = START-Tag). TAG[i] ist der Tag von ZETTEL[i], beide sind nach Tag sortiert.
+const tagNr=(j,m,d)=>Math.round((Date.UTC(j,m-1,d)-Date.UTC(START[0],START[1]-1,START[2]))/864e5);
+const TAG=[];
+{ let t=-1;
+  const mit=ZETTEL.map(z=>{const p=/^(\d{4})-(\d\d)-(\d\d)$/.exec(z.am||'');if(z.am&&!p)console.warn('Datum nicht lesbar:',z.id,z.am);t=p?tagNr(+p[1],+p[2],+p[3]):t+1;return[t,z]}).sort((a,b)=>a[0]-b[0]);
+  mit.forEach(([n,z],i)=>{TAG[i]=n;ZETTEL[i]=z}); }
+const datum=t=>new Date(START[0],START[1]-1,START[2]+t);
+const schoen=t=>datum(t).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const heute=()=>{if(probe)return plus;const n=new Date();return tagNr(n.getFullYear(),n.getMonth()+1,n.getDate())};
+const naechster=()=>ZETTEL.findIndex((z,i)=>TAG[i]<=heute()&&!auf.includes(z.id));
 
 // ----- Fenster: Jahreszeit und Tageszeit richten sich nach Datum und Uhrzeit des Handys -----
 const JAHR=['winter','fruehling','sommer','herbst'],ZEIT=['morgen','tag','abend','nacht'];
@@ -481,7 +488,7 @@ const oeffne=async(oben,z,knopf,f,von)=>{
   }catch{}
   if($('falt'))$('falt').remove();d.classList.remove('faltet');
 };
-const zeig=(i,von)=>oeffne(schoen(i),ZETTEL[i],'Zettel behalten',farbe(i),von);
+const zeig=(i,von)=>oeffne(schoen(TAG[i]),ZETTEL[i],'Zettel behalten',farbe(i),von);
 
 $('notliste').append(...NOTFALL.map((z,k)=>{const l=document.createElement('li'),b=document.createElement('button');
   b.className='umschlag';b.innerHTML=`<svg class="klappe" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L50 54 100 0Z" fill="#3b1230" opacity=".13"/></svg><span class="siegel" aria-hidden="true"><svg viewBox="0 0 28 29">${BILD[z.bild]||BILD.herz}</svg></span>`;
@@ -571,16 +578,19 @@ const flockeKommt=()=>{if(!spielt&&!zieht&&!$('d').open&&!document.hidden&&!ruhi
 const flockenUhr=t=>setTimeout(()=>{flockeKommt();flockenUhr(5e4+Math.random()*5e4)},t);
 flockenUhr(8000);
 
+// Wann kommt der nächste Zettel? Nach Zetteln mit festem Tag kann eine Pause liegen.
+const wann=(h,t)=>TAG.includes(h)?'Für heute gezogen. '+(t===h+1?'Morgen wartet der nächste.':`Der nächste wartet am ${schoen(t)}.`)
+  :t===h+1?'Morgen wartet der nächste Zettel.':`Der nächste Zettel wartet am ${schoen(t)}.`;
 const mal=()=>{
   himmel();nacho();
   const h=heute(),n=naechster(),rest=ZETTEL.map((z,i)=>i).filter(i=>!auf.includes(ZETTEL[i].id)).reverse();
-  $('status').textContent=klauText?klauText:n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest.length?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
+  $('status').textContent=klauText?klauText:n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest.length?wann(h,TAG[rest[rest.length-1]]):'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
   $('szene').classList.toggle('voll',n>=0);
   $('zettel').innerHTML=rest.map((i,k)=>{const[x,y,w]=platz(k);return papier(farbe(i),`translate(${x} ${y}) rotate(${w})`)}).join('');
   $('liste').replaceChildren(...ZETTEL.map((z,i)=>[z,i]).filter(([z,i])=>auf.includes(z.id)&&i!==geklaut).reverse().map(([z,i])=>{
     const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');
     l.className=i%2?'klebt':'nadel';l.style.setProperty('--w',SCHIEF[i%7]+'deg');b.style.setProperty('--f',farbe(i));
-    s.textContent=datum(i).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l}));
+    s.textContent=datum(TAG[i]).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l}));
   $('leer').hidden=auf.length>0;
   $('zurueck').hidden=!(leerGestartet&&frueher().length);
   if(probe)$('tag').textContent=schoen(plus);
