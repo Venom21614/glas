@@ -54,7 +54,8 @@ main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow
 #buehne svg{display:block;width:100%;height:auto;overflow:visible}
 #glas{position:absolute;left:29.5%;top:38%;width:52%;height:55%;padding:0;border:0;background:none}
 #streicheln{position:absolute;left:1%;top:66%;width:28%;height:31%;padding:0;border:0;background:none;touch-action:manipulation}
-main[data-zeit=nacht] :is(#glas,#streicheln):focus-visible{outline-color:#fff3df}
+#leckerli{position:absolute;left:30%;top:91%;width:17%;height:9%;padding:0;border:0;background:none;touch-action:manipulation}
+main[data-zeit=nacht] :is(#glas,#streicheln,#leckerli):focus-visible{outline-color:#fff3df}
 #krug,#deckel{transform-box:fill-box}
 #krug{transform-origin:50% 95%}
 .voll:not(.zieht):not(.plumps) #krug{animation:wackeln 4s 1s infinite}
@@ -99,8 +100,24 @@ main[data-zeit=nacht].gesehen #status{background:#fff3df;color:var(--ink);box-sh
 @keyframes freuen{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
 .herzchen{animation:steigen 1.7s ease-out both}
 @keyframes steigen{0%{opacity:0;transform:translate(0,14px) scale(.3)}20%{opacity:1;transform:translate(0,0) scale(1.1)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-62px) scale(.9)}}
+/* Leckerli: Nacho springt, schnappt und kaut (.fang, .kaut) */
+#schnapp{opacity:0}
+.fang #nsitz{animation:hopsen .5s .65s ease-out}
+.fang #nkopf{animation:kopfhopsen .5s .65s ease-out}
+.fang #schnapp{animation:schnappen .37s .5s}
+@keyframes schnappen{from,to{opacity:1}}
+@keyframes kauen{to{transform:translate(0,3px) rotate(2.5deg)}}
+/* Schneeflocke: Nacho hüpft hinterher (.jagt) und schielt auf ihre Nase (.staunt) */
+#nhopf{transform-origin:61px 466px}
+.jagt #nhopf{animation:huepfen .42s ease-in-out infinite}
+@keyframes huepfen{50%{transform:translate(0,-18px) rotate(var(--n,5deg))}}
+.auge circle{transition:transform .25s}
+.staunt .auge circle{transform:translate(2.5px,2px)}
+.staunt .auge.blinzelt circle{transform:translate(-2.5px,2px)}
 .wach #nneig{animation:neigen 5s ease-in-out infinite}
 @keyframes neigen{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(8deg)}}
+.wach:is(.fang,.jagt,.staunt) #nneig{animation:none}
+.wach.kaut #nneig{animation:kauen .15s ease-in-out infinite alternate}
 #nbauch{transform-origin:0 0;animation:atmen 3.6s ease-in-out infinite}
 @keyframes atmen{50%{transform:scaleY(1.05)}}
 .schnarcht{opacity:0;fill:var(--text);font-family:Caveat,"Segoe Print",cursive;font-weight:600;animation:schnarchen 4.5s linear infinite}
@@ -174,6 +191,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 </g></g>
 
 <!-- Nacho -->
+<g id="nlauf"><g id="nhopf">
 <g id="nacho" transform="translate(61 466) scale(.95)">
 <ellipse cy="1" rx="54" ry="6" fill="#5e1535" opacity=".5"/>
 <g id="nsitz" stroke="#d2b998" stroke-width="1.500" stroke-linejoin="round">
@@ -196,14 +214,24 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <g class="auge"><ellipse cx="-14" cy="-2" rx="7.500" ry="7" fill="#5b3c30"/><circle cx="-14" cy="-2" r="5.800" fill="#21130f"/><circle cx="-12" cy="-4.500" r="1.900" fill="#fff"/></g><path class="lid" d="M-21 -2Q-14 5 -7 -2" fill="none" stroke="#4a2f27" stroke-width="2.600" stroke-linecap="round"/><g class="auge blinzelt"><ellipse cx="14" cy="-2" rx="7.500" ry="7" fill="#5b3c30"/><circle cx="14" cy="-2" r="5.800" fill="#21130f"/><circle cx="16" cy="-4.500" r="1.900" fill="#fff"/></g><path class="lid blinzelt" d="M7 -2Q14 5 21 -2" fill="none" stroke="#4a2f27" stroke-width="2.600" stroke-linecap="round"/>
 <path d="M-8 8Q-7 3 0 3Q7 3 8 8Q8 15 0 17Q-8 15 -8 8Z" fill="#241917"/><path d="M-4 6.500Q-1 5 2 6" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.600" stroke-linecap="round"/>
 <path d="M0 17V21M-7 22Q-3 25 0 21Q3 25 7 22" fill="none" stroke="#5b3c30" stroke-width="1.900" stroke-linecap="round"/>
+<g id="schnapp"><path d="M-9 20Q0 24 9 20Q10 35 0 36Q-10 35 -9 20Z" fill="#6b2230"/><ellipse cy="31" rx="5" ry="4" fill="#f08a9a"/></g>
 <path d="M-13 -31Q-24 -47 -38 -38Q-61 -25 -60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-27 12 -25 -6Q-23 -20 -13 -31Z" fill="#a58c72"/><path d="M-60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-31 19 -28 8Q-34 14 -39 10Q-46 18 -51 8Q-56 12 -60 3Z" fill="#5f4d43"/><path d="M-22 -31Q-42 -24 -45 6M-30 -34Q-51 -20 -53 2M-20 -24Q-34 -12 -35 4" fill="none" stroke="#d8c3a4" stroke-width="2" stroke-linecap="round"/><g transform="scale(-1 1)"><path d="M-13 -31Q-24 -47 -38 -38Q-61 -25 -60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-27 12 -25 -6Q-23 -20 -13 -31Z" fill="#a58c72"/><path d="M-60 3Q-61 20 -51 33Q-48 27 -44 31Q-41 23 -35 26Q-31 19 -28 8Q-34 14 -39 10Q-46 18 -51 8Q-56 12 -60 3Z" fill="#5f4d43"/><path d="M-22 -31Q-42 -24 -45 6M-30 -34Q-51 -20 -53 2M-20 -24Q-34 -12 -35 4" fill="none" stroke="#d8c3a4" stroke-width="2" stroke-linecap="round"/></g>
+<g id="beute"></g>
 </g></g>
 <g font-size="24"><text class="schnarcht" x="16" y="-68">z</text><text class="schnarcht" x="26" y="-74" font-size="30" style="animation-delay:-2.2s">z</text></g>
 </g>
 <g id="herzen"></g>
+</g></g>
+
+<!-- Leckerlis -->
+<ellipse cx="150" cy="486" rx="27" ry="3.500" fill="#5e1535" opacity=".5"/>
+<g fill="#e9b872" stroke="#a86f30" stroke-width="1.500"><g transform="translate(141 465) rotate(-38)"><path id="knochen" d="M-7 -2.500A3.600 3.600 0 1 0 -11 0A3.600 3.600 0 1 0 -7 2.500H7A3.600 3.600 0 1 0 11 0A3.600 3.600 0 1 0 7 -2.500Z"/></g><use href="#knochen" transform="translate(160 464) rotate(32)"/><use href="#knochen" transform="translate(150 466) rotate(-6)"/></g>
+<path d="M124 468H176L170 486H130Z" fill="#4f9c9c"/><rect x="121" y="466" width="58" height="6" rx="3" fill="#74bdbb"/>
+<g id="wurf"></g>
 </svg>
 <button id="glas" aria-label="Zettel aus dem Glas ziehen"></button>
 <button id="streicheln" aria-label="Nacho streicheln"></button>
+<button id="leckerli" aria-label="Nacho ein Leckerli zuwerfen"></button>
 </div>
 </main>
 
@@ -290,7 +318,7 @@ const ZETTEL=[
 {id:'z1',sterne:true,titel:'Wie es anfing',text:'Unser erstes Treffen: Du hast mich abgeholt, mit mir zusammen das neue Bushido-Album gekauft und mich wieder zu Hause abgesetzt. Kam mir ein bisschen vor wie Uber.\n\nFünf Sterne. Ich würde jederzeit wieder einsteigen. Frohe Weihnachten, Schusi.'},
 {id:'z2',titel:'Was ich an dir mag',text:'Du stehst auf und hast gute Laune. Einfach so. Ich weiß bis heute nicht, wie du das machst.\n\nUnd dann schaust du erst mal, welche Laune ich habe, und stellst dich darauf ein. Das merke ich, auch wenn ich morgens nichts sage.'},
 {id:'z3',titel:'Der Heimweg',text:'Ich bin nach der Arbeit mit dem Rad nach Hause gefahren und habe mich gefreut, weil du dort auf mich gewartet hast. Da dachte ich: Das scheint mehr zu sein als nur eine Uberfahrt.'},
-{id:'z4',titel:'Beförderung',text:'Für Nacho warst du immer nur Tanti. Nach zwölf Jahren endlich der Aufstieg zu Mamti.\n\nImmerhin schon mal. Weiter so, Schusi.'},
+{id:'z4',klau:true,titel:'Beförderung',text:'Für Nacho warst du immer nur Tanti. Nach zwölf Jahren endlich der Aufstieg zu Mamti.\n\nImmerhin schon mal. Weiter so, Schusi.'},
 {id:'z5',titel:'Was ich dir zu selten sage',text:'Zwei Umzüge für das Studium. Du hast dafür viel zurückstecken müssen und trotzdem nicht gemeckert.\n\nDas war viel. Danke, Schusi.'},
 {id:'z6',titel:'Gutschein',text:'Ich habe überlegt, worüber du dich richtig freust. Dann fiel mir ein: Du kannst nie kochen, was du willst, weil ich so viele Dinge nicht esse.\n\nAlso bekommst du einen Tag nach Wunsch. Du bestimmst, was wir machen und was es zu essen gibt. Wir kochen zusammen, und ich esse alles mit, ohne zu meckern.'},
 {id:'z7',tollpatsch:true,titel:'Bitte nicht abgewöhnen',text:'Du bist manchmal ein bisschen tollpatschig. Offiziell ziehe ich dich damit auf. Heimlich mag ich das.'},
@@ -413,24 +441,95 @@ $('notliste').append(...NOTFALL.map((z,k)=>{const l=document.createElement('li')
   b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen',farbe(k));l.append(b);return l}));
 
 // Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist, oder solange sie gestreichelt wird
-let kraulUhr=0,herzNr=0;
-const nacho=()=>$('szene').classList.toggle('wach',naechster()>=0||zieht||$('d').open||kraulUhr>0);
-$('streicheln').onclick=()=>{
+let kraulUhr=0,herzNr=0,spielt=false;
+const nacho=()=>$('szene').classList.toggle('wach',naechster()>=0||zieht||spielt||$('d').open||kraulUhr>0);
+const kraulen=()=>{
   clearTimeout(kraulUhr);kraulUhr=setTimeout(()=>{kraulUhr=0;$('szene').classList.remove('krault');nacho()},2600);
-  $('szene').classList.add('krault');nacho();
+  $('szene').classList.add('krault');nacho();herz();
+};
+const herz=()=>{
   const k=herzNr++,g=document.createElementNS('http://www.w3.org/2000/svg','g');
   g.setAttribute('transform',`translate(${61+[0,-16,15,-7,9][k%5]} 322)`);
   g.innerHTML=`<g class="herzchen" style="--dx:${[8,-9,6,-5,10][k%5]}px"><g transform="translate(-14 -16)" fill="#e8436b" stroke="#fffaf0" stroke-width="2">${BILD.herz}</g></g>`;
   $('herzen').append(g);setTimeout(()=>g.remove(),1700);
 };
+$('streicheln').onclick=()=>{kraulen();if(gibHer)betteln()};
+
+// ----- Nacho klaut: Zettel mit klau:true immer, sonst selten, den allerersten nie. Dreimal streicheln, dann rückt sie ihn raus. -----
+let geklaut=-1,gibHer=null,gebettelt=0,klauText='',klauTest=false;
+const warte=t=>new Promise(f=>setTimeout(f,t));
+const sag=t=>{$('status').textContent=klauText=t};
+const betteln=()=>{
+  if(++gebettelt<3)return sag(['Hm. Sie überlegt noch.','Gleich hast du sie.'][gebettelt-1]);
+  sag('Na gut, hier.');gibHer();gibHer=null;
+};
+const klauen=async i=>{ // liefert, von wo der Zettel danach losfliegt
+  const m=$('szene');
+  try{
+    $('wurf').innerHTML=papier(farbe(i),'');$('flug').innerHTML='';m.classList.add('fang');
+    await lauf($('wurf').firstElementChild,[{transform:'translate(216.4px,167.8px) scale(.78)'},{transform:'translate(125px,215px) scale(.7) rotate(-24deg)',offset:.5},{transform:'translate(61px,377px) scale(.589) rotate(-6deg)'}],{duration:850,easing:'ease-in'});
+    $('beute').innerHTML=papier(farbe(i),'translate(0 34) rotate(-6) scale(.62)');$('wurf').innerHTML='';
+    gebettelt=0;m.classList.add('gesehen');sag('Nacho hat ihn geklaut! Streichel sie mal.');
+    const her=new Promise(f=>{gibHer=f});
+    await warte(350);m.classList.remove('fang');
+    await her;await warte(700);
+    return $('beute').firstElementChild.getBoundingClientRect();
+  }finally{$('wurf').innerHTML=$('beute').innerHTML='';m.classList.remove('fang','gesehen');geklaut=-1;gibHer=null;klauText=''}
+};
+
+// ----- Nacho spielt: Leckerli fangen (Schälchen antippen) und im Winter ab und zu einer Schneeflocke nachjagen -----
+let nochEins=false;
+const spiel=async f=>{
+  const m=$('szene'),schlief=!m.classList.contains('wach');
+  spielt=true;nacho();
+  try{if(schlief)await warte(750);await f(m)}catch{}
+  $('wurf').innerHTML='';m.classList.remove('fang','kaut','jagt','staunt');spielt=false;nacho();
+  if(nochEins){nochEins=false;if(!zieht)spiel(fangen)}
+};
+const fangen=async m=>{
+  $('wurf').innerHTML='<g><g><use href="#knochen" fill="#e9b872" stroke="#a86f30" stroke-width="1.500"/></g></g>';
+  const x=$('wurf').firstElementChild,y=x.firstElementChild;m.classList.add('fang');
+  await Promise.all([lauf(x,[{transform:'translate(150px,0)'},{transform:'translate(61px,0)'}],{duration:850}),
+    lauf(y,[{transform:'translate(0,462px) rotate(0deg)',easing:'ease-out'},{transform:'translate(0,250px) rotate(-300deg)',offset:.55,easing:'ease-in'},{transform:'translate(0,367px) rotate(-540deg)'}],{duration:850})]);
+  $('wurf').innerHTML='';await warte(320);
+  m.classList.remove('fang');m.classList.add('kaut');await warte(1200);
+  m.classList.remove('kaut');herz();await warte(500);
+};
+$('leckerli').onclick=()=>{
+  if(gibHer)return sag('Mit vollem Maul fängt sie nichts.');
+  if(zieht)return;
+  if(ruhig.matches||!$('wurf').animate)return kraulen();
+  if(spielt){nochEins=true;return}
+  spiel(fangen);
+};
+const jagen=async m=>{
+  const arme=[0,60,120].map(w=>`<path d="M0 -10V10M-3.500 -8L0 -5 3.500 -8M-3.500 8L0 5 3.500 8" transform="rotate(${w})"/>`).join('');
+  $('wurf').innerHTML=`<g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#5b93c4" stroke-width="5">${arme}</g><g stroke="#fff" stroke-width="2.400">${arme}</g></g></g>`;
+  const f=$('wurf').firstElementChild,n=$('nlauf'),h=$('nhopf');
+  const flocke=lauf(f,[[170,90,0],[105,300,.28],[170,335,.42],[215,285,.56],[285,330,.72],[290,300,.85],[276,382,1]].map(([x,y,offset])=>({transform:`translate(${x}px,${y}px) rotate(${offset*400}deg)`,offset,easing:'ease-in-out'})),{duration:4300});
+  await warte(1300);
+  h.style.setProperty('--n','5deg');m.classList.add('jagt');
+  const hin=n.animate([{transform:'none'},{transform:'translate(215px,0)'}],{duration:2520,easing:'ease-in-out',fill:'forwards'});
+  try{
+    await hin.finished;m.classList.remove('jagt');m.classList.add('staunt'); // Flocke landet auf der Nase und schmilzt
+    await flocke;await warte(700);
+    await lauf(f.firstElementChild,[{transform:'none',opacity:1},{transform:'scale(.2)',opacity:0}],{duration:800});
+    await warte(500);m.classList.remove('staunt');
+    h.style.setProperty('--n','-5deg');m.classList.add('jagt');
+    await n.animate([{transform:'translate(215px,0)'},{transform:'none'}],{duration:1680,easing:'ease-in-out'}).finished;
+  }finally{hin.cancel()}
+};
+const flockeKommt=()=>{if(!spielt&&!zieht&&!$('d').open&&!document.hidden&&!ruhig.matches&&$('nlauf').animate&&$('szene').dataset.jahr==='winter')spiel(jagen)};
+const flockenUhr=t=>setTimeout(()=>{flockeKommt();flockenUhr(5e4+Math.random()*5e4)},t);
+flockenUhr(8000);
 
 const mal=()=>{
   himmel();nacho();
   const h=heute(),n=naechster(),rest=ZETTEL.map((z,i)=>i).filter(i=>!auf.includes(ZETTEL[i].id)).reverse();
-  $('status').textContent=n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest.length?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
+  $('status').textContent=klauText?klauText:n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest.length?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
   $('szene').classList.toggle('voll',n>=0);
   $('zettel').innerHTML=rest.map((i,k)=>{const[x,y,w]=platz(k);return papier(farbe(i),`translate(${x} ${y}) rotate(${w})`)}).join('');
-  $('liste').replaceChildren(...ZETTEL.map((z,i)=>[z,i]).filter(([z])=>auf.includes(z.id)).reverse().map(([z,i])=>{
+  $('liste').replaceChildren(...ZETTEL.map((z,i)=>[z,i]).filter(([z,i])=>auf.includes(z.id)&&i!==geklaut).reverse().map(([z,i])=>{
     const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');
     l.className=i%2?'klebt':'nadel';l.style.setProperty('--w',SCHIEF[i%7]+'deg');b.style.setProperty('--f',farbe(i));
     s.textContent=datum(i).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l}));
@@ -461,7 +560,6 @@ $('heimja').onclick=async()=>{const f=frage;if(!f)return;frage=null;try{await f.
 
 // ----- Tollpatsch-Moment: beim Zettel mit tollpatsch:true immer, sonst selten, beim allerersten nie -----
 let patzer=false;
-const warte=t=>new Promise(f=>setTimeout(f,t));
 const plumps=async()=>{
   const m=$('szene');m.classList.add('plumps','schreck');
   await warte(1000);$('status').textContent='Ich habe nichts gesehen.';m.classList.add('gesehen');
@@ -473,6 +571,7 @@ const deckelDrauf=()=>{const m=$('szene');if(zieht||!m.classList.contains('plump
 let nixUhr;
 const nix=()=>{const m=$('szene');clearTimeout(nixUhr);m.classList.remove('nix');void m.offsetWidth;m.classList.add('nix');nixUhr=setTimeout(()=>m.classList.remove('nix'),2500)};
 $('glas').onclick=async()=>{
+  if(gibHer)return sag('Das Glas ist unschuldig. Streichel Nacho.');
   if(zieht)return;
   const i=naechster();if(i<0)return nix();
   const k=ZETTEL.filter(z=>!auf.includes(z.id)).length-1,[x,y,w]=platz(k);
@@ -480,14 +579,19 @@ $('glas').onclick=async()=>{
   let von;
   if(!ruhig.matches&&$('flug').animate){
     zieht=true;$('szene').classList.add('zieht');
-    if(patzer||ZETTEL[i].tollpatsch||i>0&&Math.random()<.12){patzer=false;await plumps()}
+    const w1=Math.random(),faellt=!klauTest&&(patzer||ZETTEL[i].tollpatsch||i>0&&!ZETTEL[i].klau&&w1<.12);
+    const klaut=!faellt&&(klauTest||ZETTEL[i].klau||i>0&&w1>.88);
+    patzer=klauTest=false;if(klaut)geklaut=i; // solange geklaut, hängt er noch nicht an der Pinnwand
+    while((faellt||klaut)&&spielt)await warte(80);
+    if(faellt)await plumps();
     try{ // Deckel auf, Zettel steigt aus dem Glas
       $('flug').innerHTML=papier(farbe(i),'');mal();
       const p=$('flug').firstElementChild;
       await lauf(p,[{transform:`translate(${x}px,${y}px) rotate(${w}deg)`},{transform:`translate(180px,${Math.min(y,190)}px) rotate(${-w}deg)`,offset:.45},{transform:'translate(180px,10px) rotate(0deg)'}],{duration:800,delay:260,easing:'ease-in-out'});
       von=p.getBoundingClientRect();
+      if(klaut)von=await klauen(i);
     }catch{}
-    $('flug').innerHTML='';
+    $('flug').innerHTML='';geklaut=-1;
   }
   zeig(i,von);mal();hinweis(); // Hinweis erst jetzt ausblenden, sonst springt das Glas beim Ziehen
   setTimeout(()=>$('szene').classList.remove('zieht'),500);zieht=false;
