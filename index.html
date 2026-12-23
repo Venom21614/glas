@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dein Glas voller Momente</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3b1230;--berry:#7a1f45;--sky:#ffc49b;--paper:#fffaf0;--sun:#fff0b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--berry);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:700 17px Nunito,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+.hand{font:600 28px/1.2 Caveat,"Segoe Print",cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#probe{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:6px 16px;font-size:15px}
+#probe button{background:none;border:0;text-decoration:underline;font-size:15px}
+#probe :focus-visible{outline-color:#fff}
+</style>
+
+<style>
+main{position:relative;text-align:center;padding:clamp(28px,5vw,52px) 16px 0;background:radial-gradient(circle at 50% 62%,var(--sun) 0 17%,#ffdcae 17.3% 30%,#ffd0a4 30.3% 45%,var(--sky) 45.3%);overflow:hidden}
+h1{font-size:clamp(34px,8vw,52px)}
+#status{margin-top:10px;min-height:26px}
+#glas{display:block;width:min(350px,88vw);margin:6px auto 0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}
+#glas svg{display:block;width:100%;height:auto}
+#glas.voll svg{animation:wackeln 4s 1s infinite;transform-origin:50% 95%}
+@keyframes wackeln{0%,12%,100%{transform:rotate(0)}3%{transform:rotate(-2.5deg)}6%{transform:rotate(2.5deg)}9%{transform:rotate(-1.5deg)}}
+.bank{height:34px;margin:-24px -16px 0;background:#b23a5c;border-bottom:10px solid #942c4e}
+</style>
+<main>
+<h1>Dein Glas voller Momente</h1>
+<p id="status" aria-live="polite"></p>
+<button id="glas" aria-label="Zettel aus dem Glas ziehen">
+<svg viewBox="0 0 360 400" aria-hidden="true">
+<defs><clipPath id="c"><path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z"/></clipPath></defs>
+<ellipse cx="190" cy="380" rx="150" ry="11" fill="#5e1535" opacity=".45"/>
+<path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="#fff" opacity=".38"/>
+<g id="zettel" clip-path="url(#c)"></g>
+<path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z" fill="none" stroke="#fff" stroke-width="6"/>
+<path d="M72 172V322" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".75"/>
+<path d="M290 190V300" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+<rect x="78" y="84" width="204" height="30" rx="9" fill="#fff" opacity=".85"/>
+<rect x="70" y="40" width="220" height="48" rx="10" fill="#c93b5f"/><path d="M70 72H290V78Q290 88 280 88H80Q70 88 70 78Z" fill="#a32a4c"/>
+<g stroke="#a32a4c" stroke-width="3">
+<path d="M95 46V70M120 46V70M145 46V70M170 46V70M195 46V70M220 46V70M245 46V70M270 46V70"/></g>
+<rect x="76" y="93" width="208" height="13" fill="#7a1f45"/>
+<path d="M180 99Q140 66 128 92T180 99Q220 66 232 92T180 99" fill="#7a1f45"/><path d="M178 102L156 146 170 140 176 150 186 104ZM182 102L204 142 190 138 186 149 178 104Z" fill="#7a1f45"/>
+<circle cx="180" cy="99" r="9" fill="#5e1535"/>
+</svg>
+</button>
+<div class="bank"></div>
+</main>
+
+<style>
+section{color:#fff;padding:36px max(5vw,16px) 64px;max-width:1100px;margin:auto}
+h2{font-size:28px}
+#leer{margin-top:10px}
+#liste{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
+#liste button{width:100%;height:100%;text-align:left;border:0;border-radius:4px;padding:16px 18px;color:var(--ink)}
+#liste small{display:block;font:400 14px Nunito,sans-serif;margin-bottom:2px}
+section :focus-visible{outline-color:#fff}
+</style>
+<section>
+<h2>Schon gezogen</h2>
+<p id="leer">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
+<ul id="liste"></ul>
+</section>
+
+<style>
+dialog{border:0;padding:0;background:none;width:min(440px,calc(100vw - 32px));color:var(--ink);overflow:visible}
+dialog::backdrop{background:#3b1230cc}
+.blatt{background:var(--paper);padding:30px 26px 24px;border-radius:4px;box-shadow:0 10px 0 #0003;background-image:linear-gradient(#0000 49.8%,#3b123018 50%,#0000 50.4%)}
+dialog[open] .blatt{animation:auf .5s cubic-bezier(.2,.9,.3,1.1);transform-origin:50% 0}
+@keyframes auf{from{transform:scaleY(.1) rotate(-4deg);opacity:.4}}
+#nd{font-size:15px}
+#nt{font-size:27px;margin:4px 0 16px}
+#ntext{white-space:pre-line}
+#zu{margin-top:24px;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:10px 24px}
+</style>
+<dialog id="d" aria-labelledby="nt"><div class="blatt">
+<p id="nd"></p><h2 id="nt"></h2><p id="ntext" class="hand"></p><button id="zu">Zettel behalten</button>
+</div></dialog>
+
+<script>
+{
+// ===== HIER STEHEN DIE ZETTEL. Der erste gehört zum START-Tag, jeder weitere zum Tag danach. =====
+const START=[2026,12,24];
+const ZETTEL=[
+{id:'z1',titel:'Wie es anfing',text:'Bei uns gab es keinen großen Knall. Es gab einen gemeinsamen Freund, ziemlich viel Zeit und irgendwann ein Treffen.\n\nManche guten Dinge lassen sich eben Zeit. Frohe Weihnachten.'},
+{id:'z2',titel:'Was ich an dir mag',text:'Du stehst auf und hast gute Laune. Einfach so. Ich weiß bis heute nicht, wie du das machst, aber mein Tag fängt dadurch besser an.'},
+{id:'z3',titel:'Gutschein',text:'Für einen Morgen, an dem ich dir gute Laune mache: Frühstück ans Bett, du bleibst liegen.'},
+{id:'z4',titel:'Amtliche Durchsage',text:'Morgenmuffel an gute Laune: Ich sage es vor dem Frühstück nie, aber ich bin froh, dass du da bist.'},
+{id:'z5',titel:'Was ich an dir mag',text:'Morgens schaust du erst, wie ich drauf bin, und stellst dich darauf ein. Du dachtest vielleicht, ich merke das nicht. Doch. Danke dafür.'},
+{id:'z6',titel:'Gutschein',text:'Für einen Morgen ohne Morgenmuffel. Ich gebe mir wirklich Mühe.\n\nEinmalig einlösbar, Umtausch ausgeschlossen.'},
+{id:'z7',titel:'Für einen grauen Tag',text:'Falls heute mal nicht so ein Morgen ist: Du hast mir schon so viele gute geschenkt, heute bin ich dran.'},
+{id:'z8',titel:'Zu Silvester',text:'Egal, was das neue Jahr bringt: Ich weiß, neben wem ich morgens schlechte Laune haben will.'}
+];
+// =================================================================================================
+const $=i=>document.getElementById(i),F=['#ffe08a','#ff9f8f','#fffaf0','#f7b6cf','#ffc36b'];
+const probe=!!$('probe'),KEY='glas-gezogen';
+let plus=0,auf=[];
+if(!probe)try{auf=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+const datum=i=>new Date(START[0],START[1]-1,START[2]+i);
+const schoen=i=>datum(i).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+const heute=()=>{if(probe)return plus;const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(START[0],START[1]-1,START[2]))/864e5)};
+const naechster=()=>ZETTEL.findIndex((z,i)=>i<=heute()&&!auf.includes(z.id));
+const zeig=i=>{const z=ZETTEL[i];$('nd').textContent=schoen(i);$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('d').showModal()};
+const mal=()=>{
+  const h=heute(),n=naechster(),rest=ZETTEL.filter(z=>!auf.includes(z.id)).length;
+  $('status').textContent=n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest?'Für heute gezogen. Morgen wartet der nächste.':'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
+  $('glas').classList.toggle('voll',n>=0);
+  $('zettel').innerHTML=Array.from({length:rest},(_,k)=>{const r=k/3|0,x=98+(k%3)*80+(r%2?14:-6),y=342-r*56,w=[-14,9,-5,17,-20,12,6][k%7];
+    return `<g transform="translate(${x} ${y}) rotate(${w})"><rect x="-37" y="-25" width="74" height="50" rx="3" fill="${F[k%5]}"/><path d="M-37 -22L0 6 37 -22V-25H-37Z" fill="#3b1230" opacity=".13"/><path d="M-37 25H37V19H-37Z" fill="#3b1230" opacity=".1"/></g>`}).join('');
+  $('liste').replaceChildren(...ZETTEL.map((z,i)=>[z,i]).filter(([z])=>auf.includes(z.id)).reverse().map(([z,i])=>{
+    const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');
+    s.textContent=schoen(i);b.append(s,z.titel);b.style.background=F[i%5];b.onclick=()=>zeig(i);l.append(b);return l}));
+  $('leer').hidden=auf.length>0;
+  if(probe)$('tag').textContent=schoen(plus);
+};
+$('glas').onclick=()=>{const i=naechster();if(i<0)return;auf.push(ZETTEL[i].id);if(!probe)try{localStorage.setItem(KEY,JSON.stringify(auf))}catch{}zeig(i);mal()};
+$('zu').onclick=()=>$('d').close();
+$('d').onclick=e=>{if(e.target===$('d'))$('d').close()};
+if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];mal()}}
+document.addEventListener('visibilitychange',mal);
+mal();
+}
+</script>
+</body>
+</html>
