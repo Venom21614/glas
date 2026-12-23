@@ -298,6 +298,18 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .fahrt .an svg{fill:#ffc233;stroke:#a86a00;animation:stern .3s ease-out}
 @keyframes stern{50%{transform:scale(1.3) rotate(12deg)}}
 .dank{min-height:1.4em;font-size:16px;line-height:1.4}
+/* Gutschein einlösen: Tag und Essen wählen, Nachricht in WhatsApp öffnen */
+.gut{margin-top:20px;padding:14px 16px 16px;border:2px dashed #a86a00;border-radius:10px;background:#fff0c2}
+.gut[hidden],.gut [hidden]{display:none}
+.gut button,.gut a{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:8px 14px;border:0;border-radius:99px;background:var(--berry);color:#fff;font:700 17px/1.2 Nunito,system-ui,sans-serif;text-align:center;text-decoration:none}
+.gut label{display:block;margin-bottom:12px;font-weight:700;font-size:16px}
+.gut input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;border:1px solid #8a6a4a;border-radius:8px;background:#fff;color:var(--ink);font:400 17px Nunito,system-ui,sans-serif;text-align:left}
+.gut input::-webkit-date-and-time-value{text-align:left}
+.gut input::placeholder{color:#75606e;opacity:1}
+.gut p{font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+#gutform:focus{outline:0}
+#gutwahl{margin-bottom:10px}
+#gutinfo:not(:empty){margin-top:10px}
 /* Der Zettel während er fliegt und sich auffaltet */
 #falt{position:absolute;inset:0;pointer-events:none}
 #falt>*{position:absolute;left:0;width:100%;height:33.34%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
@@ -307,7 +319,7 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .aussen svg{display:block;width:100%;height:100%}
 </style>
 <dialog id="d" aria-labelledby="nt"><div class="blatt">
-<p id="nd" class="nd"></p><h2 id="nt" class="nt"></h2><p id="ntext" class="ntext hand"></p><div id="fahrt" class="fahrt" hidden><p id="fahrtfrage">Wie war dein Fahrgast?</p><div role="group" aria-labelledby="fahrtfrage"></div><p id="dank" class="dank" aria-live="polite"></p></div><button id="zu" class="zu">Zettel behalten</button>
+<p id="nd" class="nd"></p><h2 id="nt" class="nt"></h2><p id="ntext" class="ntext hand"></p><div id="fahrt" class="fahrt" hidden><p id="fahrtfrage">Wie war dein Fahrgast?</p><div role="group" aria-labelledby="fahrtfrage"></div><p id="dank" class="dank" aria-live="polite"></p></div><div id="gut" class="gut" hidden><p id="gutwahl"></p><button id="gutauf" type="button">Gutschein einlösen</button><form id="gutform" tabindex="-1" aria-label="Gutschein einlösen" novalidate hidden><label>An welchem Tag?<input id="guttag" type="date"></label><label>Was gibt es zu essen?<input id="gutessen" type="text" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="Alles ist erlaubt"></label><a id="gutlink" target="_blank" rel="noopener" href="https://wa.me/">In WhatsApp öffnen</a></form><p id="gutinfo" aria-live="polite"></p></div><button id="zu" class="zu">Zettel behalten</button>
 </div></dialog>
 
 <script>
@@ -320,7 +332,7 @@ const ZETTEL=[
 {id:'z3',titel:'Der Heimweg',text:'Ich bin nach der Arbeit mit dem Rad nach Hause gefahren und habe mich gefreut, weil du dort auf mich gewartet hast. Da dachte ich: Das scheint mehr zu sein als nur eine Uberfahrt.'},
 {id:'z4',klau:true,titel:'Beförderung',text:'Für Nacho warst du immer nur Tanti. Nach zwölf Jahren endlich der Aufstieg zu Mamti.\n\nImmerhin schon mal. Weiter so, Schusi.'},
 {id:'z5',titel:'Was ich dir zu selten sage',text:'Zwei Umzüge für das Studium. Du hast dafür viel zurückstecken müssen und trotzdem nicht gemeckert.\n\nDas war viel. Danke, Schusi.'},
-{id:'z6',titel:'Gutschein',text:'Ich habe überlegt, worüber du dich richtig freust. Dann fiel mir ein: Du kannst nie kochen, was du willst, weil ich so viele Dinge nicht esse.\n\nAlso bekommst du einen Tag nach Wunsch. Du bestimmst, was wir machen und was es zu essen gibt. Wir kochen zusammen, und ich esse alles mit, ohne zu meckern.'},
+{id:'z6',gutschein:true,titel:'Gutschein',text:'Ich habe überlegt, worüber du dich richtig freust. Dann fiel mir ein: Du kannst nie kochen, was du willst, weil ich so viele Dinge nicht esse.\n\nAlso bekommst du einen Tag nach Wunsch. Du bestimmst, was wir machen und was es zu essen gibt. Wir kochen zusammen, und ich esse alles mit, ohne zu meckern.'},
 {id:'z7',tollpatsch:true,titel:'Bitte nicht abgewöhnen',text:'Du bist manchmal ein bisschen tollpatschig. Offiziell ziehe ich dich damit auf. Heimlich mag ich das.'},
 {id:'z8',titel:'Zu Silvester',text:'Egal, was das neue Jahr bringt: Ich weiß, neben wem ich morgens schlechte Laune haben will.'}
 ];
@@ -408,9 +420,36 @@ const bewerte=n=>{
 };
 const fahrt=z=>{clearTimeout(sternUhr);$('fahrt').hidden=!z.sterne;leuchte(bewertet?5:0);$('dank').textContent=bewertet?DANK:''};
 
+// ----- Gutschein: Zettel mit gutschein:true lassen sich einlösen. Ohne Telefonnummer, denn der Quelltext ist öffentlich: Sie wählt Kevin in WhatsApp aus. -----
+const GKEY='glas-gutschein';
+let wunsch=null;
+if(!probe)try{wunsch=JSON.parse(localStorage.getItem(GKEY))}catch{}
+const tagText=t=>{const[j,m,d]=t.split('-').map(Number);return new Date(j,m-1,d).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const isoHeute=()=>{const n=probe?datum(plus):new Date(),z=x=>String(x).padStart(2,'0');return `${n.getFullYear()}-${z(n.getMonth()+1)}-${z(n.getDate())}`};
+const gutschein=z=>{
+  $('gut').hidden=!z.gutschein;$('gutform').hidden=true;$('gutauf').hidden=false;$('gutinfo').textContent='';
+  $('gutwahl').hidden=!wunsch;$('gutwahl').textContent=wunsch?`Ausgesucht: ${tagText(wunsch.tag)}. Es gibt: ${wunsch.essen}`:'';
+  $('gutauf').textContent=wunsch?'Ändern oder nochmal schicken':'Gutschein einlösen';
+  $('guttag').min=isoHeute();$('guttag').value=wunsch?wunsch.tag:'';$('gutessen').value=wunsch?wunsch.essen:'';
+};
+$('gutauf').onclick=()=>{$('gutauf').hidden=$('gutwahl').hidden=true;$('gutform').hidden=false;$('gutform').focus({preventScroll:true});$('gut').scrollIntoView({block:'nearest'})};
+$('gutform').oninput=()=>{$('gutinfo').textContent=''};
+$('gutform').onsubmit=e=>{e.preventDefault();$('gutlink').click()};
+$('gutlink').onclick=e=>{
+  const tag=$('guttag').value,essen=$('gutessen').value.trim();
+  const melde=t=>{$('gutinfo').textContent=t;$('gut').scrollIntoView({block:'nearest'})};
+  const halt=(t,f)=>{e.preventDefault();$(f).focus({preventScroll:true});melde(t)};
+  if(!tag)return halt('Such dir noch einen Tag aus.','guttag');
+  if(tag<isoHeute())return halt('Der Tag ist schon vorbei. Nimm einen, der noch kommt.','guttag');
+  if(!essen)return halt('Schreib noch dazu, was es zu essen gibt.','gutessen');
+  wunsch={tag,essen};if(!probe)try{localStorage.setItem(GKEY,JSON.stringify(wunsch))}catch{}
+  $('gutlink').href='https://wa.me/?text='+encodeURIComponent(`Ich löse meinen Gutschein ein: einen Tag nach Wunsch.\n\nTag: ${tagText(tag)}\nEssen: ${essen}\n\nDu isst alles mit, ohne zu meckern. Steht so auf dem Zettel.`);
+  melde('Jetzt in WhatsApp noch mich auswählen und auf Senden tippen.');
+};
+
 const oeffne=async(oben,z,knopf,f,von)=>{
   const d=$('d'),blatt=d.firstElementChild;
-  $('nd').textContent=oben;$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;fahrt(z);
+  $('nd').textContent=oben;$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;fahrt(z);gutschein(z);
   if(ruhig.matches||!d.animate){d.showModal();blatt.scrollTop=0;return}
   d.classList.add('faltet');d.showModal();blatt.scrollTop=0;
   try{
