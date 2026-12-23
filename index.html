@@ -189,6 +189,9 @@ h2{font-size:28px}
 #wand{margin-top:20px;padding:26px 16px 30px;border:10px solid #8f5a3a;border-radius:8px;background:#d8a473 radial-gradient(#b47d4d 1.2px,#0000 1.6px) 0 0/17px 19px;box-shadow:inset 0 3px 8px #0005,0 6px 0 #0003}
 #wand{background-image:radial-gradient(#b9844f 1.2px,#0000 1.7px),radial-gradient(#e9bf90 1.2px,#0000 1.7px);background-size:17px 19px,23px 29px}
 #leer{max-width:290px;margin:auto;padding:20px 18px;background:var(--paper);color:var(--ink);text-align:center;transform:rotate(-1.5deg);position:relative;box-shadow:0 3px 5px #0004}
+#zurueck{max-width:290px;margin:26px auto 0;padding:16px 18px;background:var(--paper);color:var(--ink);text-align:center;transform:rotate(1deg);position:relative;box-shadow:0 3px 5px #0004}
+#zurueck button{margin-top:10px;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:10px 22px}
+#liste:not(:empty)+#zurueck{margin-top:34px}
 #liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(125px,100%),1fr));gap:28px 16px}
 #liste li{position:relative;transform:rotate(var(--w))}
 #liste button{width:100%;height:100%;min-height:112px;text-align:left;border:0;border-radius:2px;padding:22px 12px 14px;background:var(--f);color:var(--ink);font:600 25px/1.05 Caveat,"Segoe Print",cursive;overflow-wrap:break-word;box-shadow:0 3px 5px #0004}
@@ -208,6 +211,7 @@ section :focus-visible{outline-color:#fff}
 <div id="wand">
 <p id="leer" class="nadel">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
 <ul id="liste"></ul>
+<div id="zurueck" class="klebt" hidden><p>Hingen hier schon mal Zettel? Dann häng alle bis gestern wieder auf.</p><button id="haengauf">Wieder aufhängen</button></div>
 </div>
 </section>
 
@@ -272,6 +276,10 @@ herz:'<path class="voll" d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0
 const probe=!!$('probe'),KEY='glas-gezogen',ruhig=matchMedia('(prefers-reduced-motion:reduce)');
 let plus=0,auf=[],zieht=false,wahlJahr='',wahlZeit='';
 if(!probe)try{auf=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+// Leerer Speicher beim Start: vielleicht gelöscht. Dann bietet die Pinnwand an, alle Zettel bis gestern wieder aufzuhängen.
+let leerGestartet=!auf.length;
+const merken=()=>{if(!probe)try{localStorage.setItem(KEY,JSON.stringify(auf))}catch{}};
+const frueher=()=>ZETTEL.filter((z,i)=>i<heute()&&!auf.includes(z.id));
 const datum=i=>new Date(START[0],START[1]-1,START[2]+i);
 const schoen=i=>datum(i).toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
 const heute=()=>{if(probe)return plus;const n=new Date();return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(START[0],START[1]-1,START[2]))/864e5)};
@@ -355,6 +363,7 @@ const mal=()=>{
     l.className=i%2?'klebt':'nadel';l.style.setProperty('--w',SCHIEF[i%7]+'deg');b.style.setProperty('--f',farbe(i));
     s.textContent=datum(i).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l}));
   $('leer').hidden=auf.length>0;
+  $('zurueck').hidden=!(leerGestartet&&frueher().length);
   if(probe)$('tag').textContent=schoen(plus);
 };
 let nixUhr;
@@ -363,7 +372,7 @@ $('glas').onclick=async()=>{
   if(zieht)return;
   const i=naechster();if(i<0)return nix();
   const k=ZETTEL.filter(z=>!auf.includes(z.id)).length-1,[x,y,w]=platz(k);
-  auf.push(ZETTEL[i].id);if(!probe)try{localStorage.setItem(KEY,JSON.stringify(auf))}catch{}
+  auf.push(ZETTEL[i].id);merken();
   let von;
   if(!ruhig.matches&&$('flug').animate){
     zieht=true;$('szene').classList.add('zieht');
@@ -378,7 +387,9 @@ $('glas').onclick=async()=>{
   zeig(i,von);mal();
   setTimeout(()=>$('szene').classList.remove('zieht'),500);zieht=false;
 };
-$('zu').onclick=()=>$('d').close();
+$('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();const b=$('liste').querySelector('button');if(b)b.focus({preventScroll:true})};
+// Beim Schließen den Browser bitten, den Speicher nicht von sich aus zu leeren
+$('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
 $('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho()});
 if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];wahlJahr=wahlZeit='';mal()};
