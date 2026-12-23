@@ -339,6 +339,7 @@ if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;au
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
 document.addEventListener('visibilitychange',()=>{if(!zieht)mal()});
 setInterval(himmel,3e5);
+if(document.fonts)document.fonts.load('600 28px Caveat').catch(()=>{}); // Handschrift vorab laden, sonst springt der erste Zettel
 mal();
 }
 </script>
