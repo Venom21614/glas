@@ -41,7 +41,8 @@ main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow
 #buehne{position:relative;width:min(430px,100%);margin:14px auto 0}
 #buehne svg{display:block;width:100%;height:auto;overflow:visible}
 #glas{position:absolute;left:29.5%;top:38%;width:52%;height:55%;padding:0;border:0;background:none}
-main[data-zeit=nacht] #glas:focus-visible{outline-color:#fff3df}
+#streicheln{position:absolute;left:1%;top:66%;width:28%;height:31%;padding:0;border:0;background:none;touch-action:manipulation}
+main[data-zeit=nacht] :is(#glas,#streicheln):focus-visible{outline-color:#fff3df}
 #krug,#deckel{transform-box:fill-box}
 #krug{transform-origin:50% 95%}
 .voll:not(.zieht) #krug{animation:wackeln 4s 1s infinite}
@@ -66,6 +67,11 @@ main[data-zeit=nacht] #glas:focus-visible{outline-color:#fff3df}
 #nrute{transform-origin:-22px -12px}
 .wach #nrute{animation:wedeln .38s ease-in-out infinite alternate}
 @keyframes wedeln{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+/* Gestreichelt: schneller und weiter wedeln, Herzen steigen auf */
+.krault #nrute{animation:freuen .17s ease-in-out infinite alternate}
+@keyframes freuen{from{transform:rotate(-24deg)}to{transform:rotate(22deg)}}
+.herzchen{animation:steigen 1.7s ease-out both}
+@keyframes steigen{0%{opacity:0;transform:translate(0,14px) scale(.3)}20%{opacity:1;transform:translate(0,0) scale(1.1)}60%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-62px) scale(.9)}}
 .wach #nneig{animation:neigen 5s ease-in-out infinite}
 @keyframes neigen{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(8deg)}}
 #nbauch{transform-origin:0 0;animation:atmen 3.6s ease-in-out infinite}
@@ -166,8 +172,10 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 </g></g>
 <g font-size="24"><text class="schnarcht" x="16" y="-68">z</text><text class="schnarcht" x="26" y="-74" font-size="30" style="animation-delay:-2.2s">z</text></g>
 </g>
+<g id="herzen"></g>
 </svg>
 <button id="glas" aria-label="Zettel aus dem Glas ziehen"></button>
+<button id="streicheln" aria-label="Nacho streicheln"></button>
 </div>
 </main>
 
@@ -349,8 +357,17 @@ $('notliste').append(...NOTFALL.map((z,k)=>{const l=document.createElement('li')
   b.append(z.titel);l.style.setProperty('--w',SCHIEF[k%7]*.7+'deg');b.style.setProperty('--f',farbe(k));
   b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen',farbe(k));l.append(b);return l}));
 
-// Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist
-const nacho=()=>$('szene').classList.toggle('wach',naechster()>=0||zieht||$('d').open);
+// Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist, oder solange sie gestreichelt wird
+let kraulUhr=0,herzNr=0;
+const nacho=()=>$('szene').classList.toggle('wach',naechster()>=0||zieht||$('d').open||kraulUhr>0);
+$('streicheln').onclick=()=>{
+  clearTimeout(kraulUhr);kraulUhr=setTimeout(()=>{kraulUhr=0;$('szene').classList.remove('krault');nacho()},2600);
+  $('szene').classList.add('krault');nacho();
+  const k=herzNr++,g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('transform',`translate(${61+[0,-16,15,-7,9][k%5]} 322)`);
+  g.innerHTML=`<g class="herzchen" style="--dx:${[8,-9,6,-5,10][k%5]}px"><g transform="translate(-14 -16)" fill="#e8436b" stroke="#fffaf0" stroke-width="2">${BILD.herz}</g></g>`;
+  $('herzen').append(g);setTimeout(()=>g.remove(),1700);
+};
 
 const mal=()=>{
   himmel();nacho();
