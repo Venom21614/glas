@@ -59,7 +59,9 @@ main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow
 main[data-zeit=nacht] :is(#glas,#streicheln,#leckerli,#ballspiel):focus-visible{outline-color:#fff3df}
 /* Vorderkante der Fensterbank: Rang und was bis zum nächsten fehlt */
 #leiste{position:relative;padding:8px 16px 14px;background:#942c4e;color:#fff;line-height:1.35;text-wrap:balance}
-#leiste b{display:block}
+#leisterang{font-weight:700}
+#wofuer{margin-top:6px;padding:8px 20px;border:2px solid #fff;border-radius:99px;background:none;font-size:16px;touch-action:manipulation}
+#wofuer:focus-visible{outline-color:#fff}
 #krug,#deckel{transform-box:fill-box}
 #krug{transform-origin:50% 95%}
 .voll:not(.zieht):not(.plumps) #krug{animation:wackeln 4s 1s infinite}
@@ -260,7 +262,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <button id="leckerli" aria-label="Nacho ein Leckerli zuwerfen"></button>
 <button id="ballspiel" aria-label="Kongi werfen, Nachos roten Ball"></button>
 </div>
-<p id="leiste"><b></b><span></span></p>
+<div id="leiste"><p id="leisterang"></p><p id="leistestand"></p><button id="wofuer" aria-haspopup="dialog">Wofür gibt es Pfoten?</button></div>
 </main>
 
 <style>
@@ -394,6 +396,21 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 @keyframes stempeln{from{opacity:0;transform:rotate(8deg) scale(2.6)}to{opacity:.88;transform:rotate(-12deg)}}
 .urk small{display:block;font-size:15px}
 </style>
+<style>
+/* Übersicht: wofür es Pfoten gibt und was heute noch geht */
+.preis{padding:26px 22px 22px;background:var(--paper);border-radius:4px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+.preis ul{list-style:none;margin:14px 0 16px;padding:0}
+.preis li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #3b12302e;line-height:1.3}
+.preis li small{display:block;font-size:15px}
+.preis li b{flex:none;color:var(--berry);font-size:19px;white-space:nowrap}
+.preis li svg{width:19px;height:20px;margin-left:3px;vertical-align:-3px;fill:currentColor}
+.preis .zu{margin-top:20px}
+</style>
+<dialog id="p" aria-labelledby="pkopf"><div class="preis">
+<h2 id="pkopf">Wofür gibt es Pfoten?</h2><ul id="pliste"></ul>
+<p>Deine Pfoten behältst du, und morgen gibt es neue. Bestechen lässt sich Nacho nicht.</p>
+<button id="pzu" class="zu">Alles klar</button>
+</div></dialog>
 <dialog id="u" aria-labelledby="ukopf utitel"><div class="urk"><div>
 <h2 id="ukopf">Urkunde</h2><p>Hiermit befördert Nacho</p><p class="name hand">Schusi</p><p>zur</p><p id="utitel" class="titel"></p><p id="utext"></p>
 <div class="stempel" aria-hidden="true"><svg id="upfote" viewBox="0 0 28 29"></svg></div><small>gezeichnet: Nacho</small><small id="udatum"></small>
@@ -582,13 +599,13 @@ let kar=karLeer();
 if(!probe)try{kar={...kar,...JSON.parse(localStorage.getItem(KKEY))}}catch{}
 const karMerken=()=>{if(!probe)try{localStorage.setItem(KKEY,JSON.stringify(kar))}catch{}};
 const pfoten=()=>PROZETTEL*auf.length+kar.extra; // Zettel zählen über auf, so kommen sie beim Wiederaufhängen mit zurück
-const offen=()=>$('d').open||$('u').open;
+const offen=()=>$('d').open||$('u').open||$('p').open;
 const karriere=()=>{
   const r=RANG[kar.rang+1],p=pfoten(),satt=kar.tag===heute()&&Object.keys(GRENZE).every(a=>a==='alt'||(kar.heute[a]||0)>=GRENZE[a]);
   $('rang').textContent=RANG[kar.rang].name;
   $('balken').firstElementChild.style.width=(r?Math.min(100,p/r.ab*100):100)+'%';
   const st=r?`${p}/${r.ab} Pfoten bis zum nächsten Rang`:`${p} Pfoten. Höher geht es nicht.`;
-  $('stand').textContent=st;$('leiste').firstElementChild.textContent=RANG[kar.rang].name;$('leiste').lastElementChild.textContent=st;
+  $('stand').textContent=st;$('leisterang').textContent=RANG[kar.rang].name;$('leistestand').textContent=st;
   $('regel').hidden=!r;$('regel').textContent=satt?'Für heute hat Nacho genug gesehen. Morgen zählt sie weiter.':'Pfoten gibt es für Streicheln, Leckerli, Kongi und jeden Zettel. Jeden Tag nur ein paar, Nacho ist nicht bestechlich.';
   $('urkunden').replaceChildren(...RANG.slice(1,kar.rang+1).map((z,k)=>{const b=document.createElement('button');b.textContent='Urkunde '+z.name;b.onclick=()=>urkunde(k+1);return b}));
 };
@@ -614,6 +631,17 @@ const befoerdern=()=>{
   kar.rang++;kar.am[kar.rang]=isoHeute();karMerken();karriere();urkunde(kar.rang,true);
 };
 $('upfote').innerHTML=BILD.pfote;
+// Übersicht, die Zahlen kommen aus PROZETTEL und GRENZE
+const WOFUER=[['','Neuen Zettel ziehen'],['kraul','Nacho streicheln'],['leckerli','Leckerli zuwerfen'],['kongi','Kongi werfen'],['besuch','Vorbeischauen'],['alt','Alten Zettel nochmal ziehen','Geht, wenn kein neuer wartet.']];
+$('wofuer').onclick=()=>{
+  const h=kar.tag===heute()?kar.heute:{};
+  $('pliste').innerHTML=WOFUER.map(([a,t,extra])=>{const n=h[a]||0,g=GRENZE[a];
+    return `<li><span>${t}<small>${a?(n>=g?'Für heute erledigt ✓':`Heute ${n} von ${g}`+(extra?`. ${extra}`:'')):'Für jeden Zettel'}</small></span><b>+${a?1:PROZETTEL}<svg viewBox="0 0 28 29" role="img" aria-label="${a?'Pfote':'Pfoten'}">${BILD.pfote}</svg></b></li>`}).join('');
+  $('p').showModal();$('p').firstElementChild.scrollTop=0;nacho();
+};
+$('pzu').onclick=()=>$('p').close();
+$('p').onclick=e=>{if(e.target===$('p'))$('p').close()};
+$('p').addEventListener('close',()=>{nacho();setTimeout(befoerdern,600);frisch()});
 $('uzu').onclick=()=>$('u').close();
 $('u').onclick=e=>{if(e.target===$('u'))$('u').close()};
 $('u').addEventListener('close',()=>{nacho();setTimeout(befoerdern,600);frisch()});
