@@ -767,7 +767,7 @@ $('schrank').onclick=()=>{
     const h=document.createElement('h3'),f=document.createElement('div');h.textContent=titel;f.className='faecher';
     f.append(...KLEIDER.filter(x=>x.platz===p).sort((a,b)=>abWann(a)-abWann(b)).map(x=>{
       const b=document.createElement('button'),da=frei(x);b.type='button';b.disabled=!da;
-      b.innerHTML=(neu.includes(x)?'<i>Neu</i>':'')+`<svg class="wach" aria-hidden="true">${x.bild}</svg><span>${da?x.name:x.rang?'Ab Rang '+RANG[x.rang].name:`Ab ${x.ab} Pfoten`}</span>`;
+      b.innerHTML=(neu.includes(x)?'<i>Neu</i>':'')+`<svg class="wach" aria-hidden="true">${x.bild}</svg><span>${da?x.name:x.rang?(x.rang===kar.rang+1?'Nächster Rang':'Späterer Rang'):`Ab ${x.ab} Pfoten`}</span>`;
       if(da){b.setAttribute('aria-pressed',traegt(p)===x);
         b.onclick=()=>{kleid.an[p]=traegt(p)===x?'':x.id;kleidMerken();anziehen();spiegeln();
           f.querySelectorAll('[aria-pressed]').forEach(y=>y.setAttribute('aria-pressed',y===b&&kleid.an[p]===x.id))}}
