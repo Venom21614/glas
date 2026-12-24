@@ -568,10 +568,9 @@ $('notliste').append(...NOTFALL.map((z,k)=>{const l=document.createElement('li')
   b.onclick=()=>oeffne('Öffnen, wenn …',z,'Zurücklegen',farbe(k));l.append(b);return l}));
 
 // ----- Mamti-Karriere: Sie sammelt Pfoten und wird von Nacho befördert. -----
-// ab = so viele Pfoten braucht der Rang insgesamt. 60 schafft sie frühestens am 28.12., also erst nach dem Zettel z4 (Beförderung). Weitere Ränge einfach unten anhängen.
+// ab = so viele Pfoten braucht der Rang insgesamt. Mamti ist sie schon, damit geht es los, ohne Urkunde. Weitere Ränge einfach unten anhängen.
 const RANG=[
-{name:'Tanti'},
-{name:'Mamti',ab:60,text:'Nach zwölf Jahren als Tanti. Eine Probezeit entfällt, die war lang genug.'},
+{name:'Mamti'},
 {name:'Obermamti',ab:120,text:'Für anhaltendes Streicheln. Mit dem Titel kommt mehr Verantwortung. Das Gehalt bleibt gleich: keins.'},
 {name:'Leitung Leckerli',ab:350,text:'Für besondere Verdienste am Schälchen. Nacho verspricht sich davon ausschließlich Vorteile.'}
 ];
