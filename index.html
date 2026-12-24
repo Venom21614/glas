@@ -441,6 +441,9 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .spiegel h2{font-size:25px}
 .spiegel svg{display:block;width:196px;height:186px;margin:6px auto 0}
 .spiegel .rute{transform-origin:-22px -12px;animation:wedeln .38s ease-in-out infinite alternate}
+.spiegel button{position:absolute;right:14px;bottom:10px;display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;font-size:14px;line-height:1.3;touch-action:manipulation}
+.spiegel button svg{width:54px;height:54px;margin:0 0 2px;padding:12px;border-radius:50%;background:var(--berry);fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:transform .15s}
+.spiegel button:active svg{transform:scale(.88)}
 .kleider h3{margin:18px 0 8px;font-size:17px}
 .faecher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
 .faecher button{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 3px 8px;border:2px solid #dcc4a6;border-radius:10px;background:#fff;font-size:14px;line-height:1.2;overflow-wrap:anywhere;touch-action:manipulation}
@@ -454,10 +457,28 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .kleider #kinfo{margin-top:18px;font-size:16px;line-height:1.4}
 </style>
 <dialog id="k" aria-labelledby="kkopf"><div class="kleider">
-<div class="spiegel"><h2 id="kkopf" tabindex="-1">Nachos Kleiderschrank</h2><svg class="wach" id="spiegel" viewBox="-70 -186 140 192" role="img"></svg></div>
+<div class="spiegel"><h2 id="kkopf" tabindex="-1">Nachos Kleiderschrank</h2><svg class="wach" id="spiegel" viewBox="-70 -186 140 192" role="img"></svg><button id="knips" type="button" aria-label="Foto von Nacho machen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7.500H7L9 4H15L17 7.500H22V20H2Z"/><circle cx="12" cy="13.500" r="4"/></svg>Foto</button></div>
 <div id="kliste"></div>
 <p id="kinfo"></p>
 <button id="kzu" class="zu">Fertig angezogen</button>
+</div></dialog>
+<style>
+/* Nacho-Foto: Das Bild entwickelt sich aus dem Weißen, darunter Verschicken oder Speichern */
+.foto{padding:20px 18px 18px;background:var(--paper);border-radius:4px;text-align:center;text-wrap:balance;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+.foto h2{font-size:25px}
+.foto h2:focus{outline:0}
+.foto img{display:block;width:auto;max-width:100%;max-height:56vh;margin:14px auto 16px;box-shadow:0 3px 9px #0005;transform:rotate(-1.500deg);animation:entwickeln 1.3s ease-out both}
+@keyframes entwickeln{from{filter:brightness(3) saturate(0)}}
+.foto p{margin-top:12px;font-size:16px;line-height:1.4}
+.foto .knopf{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px}
+.foto .zu{margin-top:0;font-weight:700;text-decoration:none}
+.foto .zu[hidden]{display:none}
+#fzu{border:0;background:none;text-decoration:underline}
+</style>
+<dialog id="f" aria-labelledby="fkopf"><div class="foto">
+<h2 id="fkopf" tabindex="-1">Bitte recht freundlich</h2><img id="fbild" alt="">
+<div class="knopf"><button id="fsenden" class="zu" type="button">Foto verschicken</button><a id="fladen" class="zu">Foto speichern</a><button id="fzu" type="button">Zurück</button></div>
+<p id="finfo" aria-live="polite"></p>
 </div></dialog>
 <dialog id="u" aria-labelledby="ukopf utitel"><div class="urk"><div>
 <h2 id="ukopf">Urkunde</h2><p>Hiermit befördert Nacho</p><p class="name hand">Schusi</p><p>zur</p><p id="utitel" class="titel"></p><p id="utext"></p><p id="ukleid"></p>
@@ -647,7 +668,7 @@ let kar=karLeer();
 if(!probe)try{kar={...kar,...JSON.parse(localStorage.getItem(KKEY))}}catch{}
 const karMerken=()=>{if(!probe)try{localStorage.setItem(KKEY,JSON.stringify(kar))}catch{}};
 const pfoten=()=>PROZETTEL*auf.length+kar.extra; // Zettel zählen über auf, so kommen sie beim Wiederaufhängen mit zurück
-const offen=()=>$('d').open||$('u').open||$('p').open||$('k').open;
+const offen=()=>$('d').open||$('u').open||$('p').open||$('k').open||$('f').open;
 const karriere=()=>{
   const r=RANG[kar.rang+1],p=pfoten(),satt=kar.tag===heute()&&Object.keys(GRENZE).every(a=>a==='alt'||(kar.heute[a]||0)>=GRENZE[a]);
   $('rang').textContent=RANG[kar.rang].name;
@@ -719,6 +740,16 @@ const KLEIDER=[
 {id:'fliege',platz:'hals',name:'Fliege',ab:225,bild:'<path d="M-29 32Q0 44 29 32" fill="none" stroke="#5e1535" stroke-width="5"/><g fill="#7a1f45" stroke="#4a0f28" stroke-width="1.500" stroke-linejoin="round"><path d="M0 44L-20 33V56ZM0 44L20 33V56Z"/><rect x="-5" y="38" width="10" height="12" rx="3"/></g>'},
 {id:'perlen',platz:'hals',name:'Perlen\u00ADkette',ab:900,bild:'<g fill="#fffaf0" stroke="#b7a48c" stroke-width="1.300">'+[-4,-3,-2,-1,0,1,2,3,4].map(k=>`<circle cx="${k*7}" cy="${49-k*k*.95}" r="4.600"/>`).join('')+'</g>'},
 {id:'medaille',platz:'hals',name:'Gold\u00ADmedaille',rang:4,bild:'<path d="M-28 30Q0 42 28 30" fill="none" stroke="#3f78b5" stroke-width="7"/><g class="haengt"><path d="M-22 33L0 58 22 33" fill="none" stroke="#3f78b5" stroke-width="7" stroke-linejoin="round"/><circle cy="62" r="13" fill="#ffc531" stroke="#a86a00" stroke-width="2"/><g transform="translate(-8 54) scale(.57)" fill="#a86a00">'+BILD.pfote+'</g></g>'},
+// Von Anfang an da, damit kein Platz leer startet (dazu die Schleife oben)
+{id:'nase',platz:'gesicht',name:'Rote Nase',ab:0,bild:'<circle cy="9" r="10.500" fill="#e0283a" stroke="#9c1220" stroke-width="1.500"/><path d="M-5 6Q-3 2 1 2" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.600" stroke-linecap="round"/>'},
+{id:'baeckchen',platz:'gesicht',name:'Herz\u00ADbäckchen',ab:0,bild:beidseits(`<path d="${HERZCHEN}" transform="translate(-20 15) scale(.55)" fill="#f0567e" stroke="#c93b5f" stroke-width="1.500"/>`)},
+{id:'halsband',platz:'hals',name:'Halsband',ab:0,bild:'<path d="M-29 31Q0 45 29 31" fill="none" stroke="#c93b5f" stroke-width="7"/><circle cy="42" r="3" fill="none" stroke="#a86a00" stroke-width="1.800"/><path d="M-7 -2.500A3.600 3.600 0 1 0 -11 0A3.600 3.600 0 1 0 -7 2.500H7A3.600 3.600 0 1 0 11 0A3.600 3.600 0 1 0 7 -2.500Z" transform="translate(0 49)" fill="#ffc531" stroke="#a86a00" stroke-width="1.500"/>'},
+{id:'lebkuchen',platz:'hals',name:'Lebkuchen\u00ADherz',ab:0,bild:`<path d="M-28 30Q0 42 28 30" fill="none" stroke="#4f9c9c" stroke-width="5"/><g class="haengt"><path d="M-22 33L0 52 22 33" fill="none" stroke="#4f9c9c" stroke-width="5" stroke-linejoin="round"/><g transform="translate(0 61)"><path d="${HERZCHEN}" transform="scale(1.600)" fill="#a8622f" stroke="#7a4019" stroke-width="1"/><path d="${HERZCHEN}" transform="scale(1.250)" fill="none" stroke="#fff" stroke-width="1.600" stroke-dasharray="2.500 1.500"/><path d="${HERZCHEN}" transform="scale(.55)" fill="#ff7da0"/></g></g>`},
+{id:'geschenk',platz:'ruecken',name:'Geschenk\u00ADschleife',ab:0,bild:beidseits('<g fill="#e8436b" stroke="#a32a4c" stroke-width="1.500" stroke-linejoin="round"><path d="M14 -40L60 -14 52 -8 53 2 14 -26Z"/><path d="M12 -42Q38 -76 62 -64Q72 -44 60 -27Q40 -22 12 -42Z"/><path d="M34 -45Q46 -54 56 -52M34 -41Q46 -38 54 -36" fill="none" stroke-linecap="round"/></g>')},
+// Weihnachtsoutfit, zusammen mit der Weihnachtsmütze nach dem ersten Zettel da
+{id:'rauschebart',platz:'gesicht',name:'Rausche\u00ADbart',ab:5,bild:'<g fill="#fff" stroke="#cbbba8" stroke-width="1.500" stroke-linejoin="round"><path d="M-28 9Q-20 19 0 19Q20 19 28 9Q35 22 27 31Q27 41 17 43Q11 53 0 54Q-11 53 -17 43Q-27 41 -27 31Q-35 22 -28 9Z"/><path d="M0 18Q-9 13 -15 19Q-20 23 -25 19Q-23 31 -11 29Q-3 28 0 22Q3 28 11 29Q23 31 25 19Q20 23 15 19Q9 13 0 18Z"/><path d="M-13 36Q-11 42 -6 44M13 36Q11 42 6 44M0 35V45" fill="none" stroke-linecap="round"/></g>'},
+{id:'wmantel',platz:'hals',name:'Weihnachts\u00ADmantel',ab:5,bild:'<g class="haengt"><path d="M-25 24Q-32 50 -36 71Q0 81 36 71Q32 50 25 24Z" fill="#d22f3f" stroke="#9c1c2c" stroke-width="1.500" stroke-linejoin="round"/><path d="M0 40V74" stroke="#fff" stroke-width="7"/><path d="M-33 57Q0 66 33 57L34 64Q0 73 -34 64Z" fill="#2b1b2e"/><rect x="-7" y="58.500" width="14" height="11" rx="2" fill="none" stroke="#ffc531" stroke-width="3"/><path d="M-35 73Q0 83 35 73" fill="none" stroke="#d9cbbb" stroke-width="10.500" stroke-linecap="round"/><path d="M-35 73Q0 83 35 73" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g><path d="M-27 33Q0 48 27 33" fill="none" stroke="#d9cbbb" stroke-width="13.500" stroke-linecap="round"/><path d="M-27 33Q0 48 27 33" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>'},
+{id:'sack',platz:'ruecken',name:'Geschenke\u00ADsack',ab:5,bild:'<g stroke-width="1.500" stroke-linejoin="round"><path d="M57 -44V-59Q57 -66 63 -66Q69 -66 69 -59" fill="none" stroke="#9c1c2c" stroke-width="6.500" stroke-linecap="round"/><path d="M57 -44V-59Q57 -66 63 -66Q69 -66 69 -59" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><path d="M57 -44V-59Q57 -66 63 -66Q69 -66 69 -59" fill="none" stroke="#d22f3f" stroke-width="4.500" stroke-dasharray="4 4"/><g transform="rotate(-8 42 -52)"><rect x="32" y="-62" width="20" height="22" fill="#4f9c9c" stroke="#2f6d6d"/><path d="M42 -62V-40M32 -54H52" stroke="#ffe08a" stroke-width="3.500"/></g><path d="M22 -40Q14 -10 24 0H60Q76 -14 62 -40Z" fill="#b98250" stroke="#7d5229"/><path d="M20 -45H64Q68 -41 64 -37H20Z" fill="#cf9a66" stroke="#7d5229"/><path d="M50 -28Q56 -16 52 -5M60 -27Q65 -17 61 -8" fill="none" stroke="#7d5229" stroke-linecap="round"/></g>'},
 // Obermamti
 {id:'koch',platz:'hut',name:'Kochmütze',rang:1,bild:'<g fill="#fff" stroke="#cbbba8" stroke-width="1.500" stroke-linejoin="round"><path d="M-24 -36Q-46 -44 -38 -62Q-30 -76 -16 -70Q0 -86 16 -70Q30 -76 38 -62Q46 -44 24 -36Z"/><path d="M-12 -44Q-13 -54 -17 -59M12 -44Q13 -54 17 -59M0 -44V-60" fill="none"/><rect x="-27" y="-41" width="54" height="17" rx="5"/></g>'},
 {id:'rund',platz:'gesicht',name:'Runde Brille',rang:1,bild:'<g fill="#fff" fill-opacity=".18" stroke="#3a2f3d" stroke-width="2.800"><circle cx="-14" cy="-2" r="10.500"/><circle cx="14" cy="-2" r="10.500"/><path d="M-3.500 -3Q0 -6 3.500 -3M-24 -4L-33 -7M24 -4L33 -7" fill="none"/></g>'},
@@ -781,6 +812,46 @@ $('schrank').onclick=()=>{
 $('kzu').onclick=()=>$('k').close();
 $('k').onclick=e=>{if(e.target===$('k'))$('k').close()};
 $('k').addEventListener('close',()=>{nacho();setTimeout(befoerdern,600);frisch()});
+
+// ----- Nacho-Foto: Der Spiegel wird zum Bild mit Datum und Kleidung. wa.me nimmt keine Bilder an, deshalb verschickt es das Teilen-Menü des Handys. Ohne das lässt es sich speichern. -----
+const alsBild=async()=>{ // liefert ein JPEG, 1080 x 1290
+  const k=$('spiegel').cloneNode(true),c=document.createElement('canvas'),x=c.getContext('2d'),stil=getComputedStyle($('szene')),f=n=>stil.getPropertyValue(n).trim();
+  k.querySelectorAll('.lid').forEach(l=>l.remove()); // geschlossene Augen blendet sonst erst das CSS der Seite aus
+  const innen=[...k.childNodes].map(n=>new XMLSerializer().serializeToString(n)).join('');
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="-104 -192 208 208"><defs><linearGradient id="h" x2="0" y2="1"><stop stop-color="${f('--h1')}"/><stop offset=".8" stop-color="${f('--h2')}"/></linearGradient></defs><rect x="-104" y="-192" width="208" height="208" fill="url(#h)"/><path d="M-104 -62Q-40 -92 20 -68T104 -78V0H-104Z" fill="${f('--b1')}"/><path d="M-104 -34Q-30 -54 30 -38T104 -44V0H-104Z" fill="${f('--b2')}"/><rect x="-104" y="-14" width="208" height="30" fill="#b23a5c"/><rect x="-104" y="-14" width="208" height="3" fill="#cf5a78"/><ellipse cy="1" rx="54" ry="6" fill="#5e1535" opacity=".5"/>${innen}</svg>`;
+  const bild=new Image();bild.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  const schrift=document.fonts?Promise.all(['600 84px Caveat','400 36px Nunito'].map(s=>document.fonts.load(s))).catch(()=>{}):0;
+  await Promise.all([new Promise((ja,nein)=>{bild.onload=ja;bild.onerror=nein}),Promise.race([schrift,new Promise(ja=>setTimeout(ja,1500))])]);
+  c.width=1080;c.height=1290;
+  x.fillStyle='#fffaf0';x.fillRect(0,0,1080,1290);x.drawImage(bild,60,60,960,960);
+  x.fillStyle='#3b1230';x.textAlign='center';
+  const zeile=(t,y,g,s)=>{x.font=s(g);const w=x.measureText(t).width;if(w>960)x.font=s(Math.floor(g*960/w));x.fillText(t,540,y)};
+  zeile('Nacho, '+tagText(isoHeute()).replace(/^[^,]*, /,''),1130,84,g=>`600 ${g}px Caveat,"Segoe Print",cursive`);
+  zeile(getragen(),1210,38,g=>`400 ${g}px Nunito,system-ui,sans-serif`);
+  return new Promise((ja,nein)=>c.toBlob(b=>b?ja(b):nein(),'image/jpeg',.92));
+};
+const getragen=()=>Object.keys(PLATZ).map(traegt).filter(Boolean).map(x=>x.name.replace(/\u00AD/g,'')).join(', ').replace(/, ([^,]*)$/,' und $1')||'Trägt heute nur Fell';
+let foto=null,knipst=false;
+const speichernStatt=t=>{$('fsenden').hidden=true;$('fladen').hidden=false;$('finfo').textContent=t};
+$('knips').onclick=async()=>{
+  if(knipst)return;knipst=true;
+  try{
+    foto=new File([await alsBild()],`nacho-${isoHeute()}.jpg`,{type:'image/jpeg'});
+    if(!$('k').open)return;
+    $('fbild').src=$('fladen').href=URL.createObjectURL(foto);$('fladen').download=foto.name;
+    $('fbild').alt='Foto von Nacho: '+getragen();
+    if(navigator.canShare&&navigator.canShare({files:[foto]})){$('fsenden').hidden=false;$('fladen').hidden=true;$('finfo').textContent='Tipp auf WhatsApp und such mich aus. Dann weiß ich, was Nacho heute trägt.'}
+    else speichernStatt('Speicher das Foto und schick es mir dann in WhatsApp.');
+    $('f').showModal();$('f').firstElementChild.scrollTop=0;$('fkopf').focus({preventScroll:true});
+  }catch{$('kinfo').textContent='Das Foto ist nichts geworden. Nacho hat gewackelt. Probier es nochmal.';$('kinfo').scrollIntoView({block:'nearest'})}
+  finally{knipst=false}
+};
+$('fsenden').onclick=async()=>{ // nur das Bild ohne Text, sonst lassen manche Apps eins von beiden weg
+  try{await navigator.share({files:[foto]})}catch(e){if(e.name!=='AbortError')speichernStatt('Das Verschicken hat nicht geklappt. Speicher das Foto und schick es mir dann in WhatsApp.')}
+};
+$('fzu').onclick=()=>$('f').close();
+$('f').onclick=e=>{if(e.target===$('f'))$('f').close()};
+$('f').addEventListener('close',()=>{URL.revokeObjectURL($('fbild').src);$('fbild').removeAttribute('src')});
 
 // Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist, oder solange sie gestreichelt wird
 let kraulUhr=0,herzNr=0,spielt=false,feuerAn=false;
