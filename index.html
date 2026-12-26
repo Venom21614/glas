@@ -1210,7 +1210,7 @@ if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;au
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
 // ----- Neue Fassung: Beim Öffnen und aus dem Hintergrund geholt fragt die Seite nach, ob online eine neuere liegt, und lädt sich dann neu, an einem neuen Tag auf jeden Fall. -----
-// Ohne Netz, beim Ziehen, beim Spielen und bei offenem Zettel nicht. Verglichen wird das Änderungsdatum der Datei, die Abfrage selbst lädt nichts herunter.
+// Ohne Netz, beim Ziehen, beim Spielen und bei offenem Zettel nicht. Verglichen wird das Änderungsdatum der Datei, die Abfrage selbst lädt nichts herunter. Eine Minute Spielraum, weil die Server von GitHub für dieselbe Fassung leicht verschiedene Zeiten nennen.
 const FKEY='glas-fassung';
 const geladen=heute();
 let prueft=false,faellig=true;
@@ -1224,7 +1224,7 @@ const frisch=async(selbst=false)=>{ // selbst: sie hat unten auf „Gibt es was 
     const k=await fetch(location.href,{method:'HEAD',cache:'no-store',signal:stopp.signal}),da=k.headers.get('last-modified');
     if(k.ok){
       let schon='';try{schon=sessionStorage.getItem(FKEY)}catch{}
-      const neuer=Date.parse(da)>Date.parse(document.lastModified)&&(selbst||schon!==da); // von selbst je Fassung nur einmal, sonst könnte es im Kreis gehen
+      const neuer=Date.parse(da)-Date.parse(document.lastModified)>6e4&&(selbst||schon!==da); // von selbst je Fassung nur einmal, sonst könnte es im Kreis gehen
       wie='aktuell';
       if(neuer||heute()!==geladen){
         const a=await fetch(location.href,{cache:'reload',signal:stopp.signal});
