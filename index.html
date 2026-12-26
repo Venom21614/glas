@@ -320,6 +320,10 @@ h2{font-size:28px}
 .klebt::before{content:"";position:absolute;z-index:1;left:50%;top:-10px;width:66px;height:21px;margin-left:-33px;transform:rotate(-4deg);background:#fff8e0b8;box-shadow:0 1px 2px #0003;pointer-events:none}
 section :focus-visible{outline-color:#fff}
 #wand :focus-visible{outline-color:var(--ink)}
+#fassung{padding:0 16px 28px;color:#f3d9e2;font-size:15px;text-align:center}
+#neues{padding:0 12px;border:0;background:none;font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
+#neues:focus-visible{outline-color:#fff}
+#neuesinfo{display:block;min-height:1.5em}
 </style>
 <style>
 /* Mamti-Karriere: Rang, Pfoten bis zur nächsten Beförderung, Urkunden */
@@ -359,6 +363,7 @@ section :focus-visible{outline-color:#fff}
 <div id="zurueck" class="klebt" hidden><p>Hingen hier schon mal Zettel? Dann häng alle bis gestern wieder auf.</p><button id="haengauf">Wieder aufhängen</button></div>
 </div>
 </section>
+<p id="fassung"><button id="neues" type="button">Gibt es was Neues?</button><span id="neuesinfo" aria-live="polite"></span></p>
 
 <style>
 dialog{border:0;padding:0;background:none;width:min(440px,calc(100vw - 32px));max-height:none;color:var(--ink);overflow:visible}
@@ -742,7 +747,7 @@ const urkunde=(k,neu=false)=>{
 // Wartet, bis gerade nichts anderes läuft. Erst mit dem Anzeigen gilt der neue Rang, schließt sie vorher die Seite, kommt die Urkunde beim nächsten Mal.
 const befoerdern=()=>{
   const r=RANG[kar.rang+1];
-  if(!r||pfoten()<r.ab||zieht||spielt||kraulUhr||offen()||document.hidden)return;
+  if(!r||pfoten()<r.ab||zieht||spielt||meldet||kraulUhr||offen()||document.hidden)return;
   kar.rang++;kar.am[kar.rang]=isoHeute();karMerken();karriere();urkunde(kar.rang,true);
 };
 $('upfote').innerHTML=BILD.pfote;
@@ -900,9 +905,9 @@ $('f').addEventListener('close',()=>{URL.revokeObjectURL($('fbild').src);$('fbil
 
 // Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist, oder solange sie gestreichelt wird
 let kraulUhr=0,herzNr=0,spielt=false,feuerAn=false;
-const nacho=()=>{const m=$('szene').classList;m.toggle('wach',naechster()>=0||zieht||spielt||feuerAn||offen()||kraulUhr>0);m.toggle('feuer',feuerAn&&!spielt)};
+const nacho=()=>{const m=$('szene').classList;m.toggle('wach',naechster()>=0||zieht||spielt||meldet||feuerAn||offen()||kraulUhr>0);m.toggle('feuer',feuerAn&&!spielt)};
 const kraulen=()=>{
-  clearTimeout(kraulUhr);kraulUhr=setTimeout(()=>{kraulUhr=0;$('szene').classList.remove('krault');nacho();befoerdern()},2600);
+  clearTimeout(kraulUhr);kraulUhr=setTimeout(()=>{kraulUhr=0;$('szene').classList.remove('krault');nacho();befoerdern();if(faellig)frisch()},2600);
   $('szene').classList.add('krault');nacho();herz();
 };
 const herz=()=>{
@@ -942,7 +947,7 @@ const spiel=async(f,laut=false)=>{ // laut: nur, wenn sie es selbst angestoßen 
   spielt=true;nacho();
   try{if(schlief)await warte(750);await f(m,laut)}catch{}
   $('wurf').innerHTML='';m.classList.remove('fang','kaut','jagt','staunt');spielt=false;nacho();
-  const g=nochEins;nochEins=null;if(g&&!zieht)spiel(g,true);else setTimeout(befoerdern,600);
+  const g=nochEins;nochEins=null;if(g&&!zieht)spiel(g,true);else{setTimeout(befoerdern,600);if(faellig)frisch()}
 };
 const fangen=async m=>{
   $('wurf').innerHTML='<g><g><use href="#knochen" fill="#e9b872" stroke="#a86f30" stroke-width="1.500"/></g></g>';
@@ -1016,7 +1021,7 @@ const jagen=async m=>{
   }finally{hin.cancel()}
 };
 // Von selbst: im Winter abwechselnd Flocke und Kongi, sonst immer Kongi
-const darf=()=>!spielt&&!feuerAn&&!zieht&&!offen()&&!document.hidden&&!ruhig.matches&&$('nlauf').animate,winter=()=>$('szene').dataset.jahr==='winter';
+const darf=()=>!spielt&&!meldet&&!feuerAn&&!zieht&&!offen()&&!document.hidden&&!ruhig.matches&&$('nlauf').animate,winter=()=>$('szene').dataset.jahr==='winter';
 const flockeKommt=()=>{if(darf()&&winter())spiel(jagen)};
 let kongiDran=false;
 const flockenUhr=t=>setTimeout(()=>{if(darf()){spiel(kongiDran||!winter()?holen:jagen);kongiDran=!kongiDran}flockenUhr(5e4+Math.random()*5e4)},t);
@@ -1128,14 +1133,29 @@ const alter=()=>{
   const i=l[Math.random()*l.length|0];nochmalDran.push(zuletzt=ZETTEL[i].id);return i;
 };
 // Nacho sagt, dass es ein alter Zettel ist. Ein Tipp irgendwohin kürzt ab. Die Blase folgt ihr, falls sie gerade einer Flocke nachläuft.
-const ansagen=async()=>{
+const ansagen=async(text='<b>Ein alter Zettel!</b> Den kennst du schon. Stimmt aber immer noch.',dauer=3200)=>{
   const m=$('szene'),b=$('blase');let redet=true,fertig;
   const folge=()=>{
     const r=$('buehne').getBoundingClientRect(),k=$('nkopf').getBoundingClientRect(),x=k.left+k.width/2-r.left,w=b.offsetWidth,l=Math.max(8,Math.min(x-50,r.width-w-8));
     b.style.left=l+'px';b.style.setProperty('--zipfel',Math.max(24,Math.min(x-l,w-24))+'px');if(redet)requestAnimationFrame(folge)};
-  b.innerHTML='<b>Ein alter Zettel!</b> Den kennst du schon. Stimmt aber immer noch.';folge();m.classList.add('redet');
-  await new Promise(f=>{fertig=f;setTimeout(f,3200);setTimeout(()=>addEventListener('click',f),350)}); // erst nach dem Tipp aufs Glas selbst
+  b.innerHTML=text;folge();m.classList.add('redet');
+  await new Promise(f=>{fertig=f;setTimeout(f,dauer);setTimeout(()=>addEventListener('click',f),350)}); // erst nach dem Tipp aufs Glas selbst
   removeEventListener('click',fertig);redet=false;m.classList.remove('redet');b.textContent='';
+};
+// ----- Nacho meldet Neues, einmal nach dem Update. Nur wenn es wirklich etwas zu entdecken gibt: nr um 1 erhöhen und text ändern. Bei kleinen Korrekturen beides lassen. -----
+const NEUES={nr:1,text:'Das Glas macht jetzt Geräusche. Tipp mal auf mein Schälchen!'};
+const NKEY='glas-neues';
+let meldet=false;
+const gemeldet=()=>{try{return +localStorage.getItem(NKEY)||0}catch{return NEUES.nr}};
+const gemerkt=()=>{if(!probe)try{localStorage.setItem(NKEY,NEUES.nr)}catch{}};
+const melden=async(test=false)=>{
+  if(!test&&(probe||gemeldet()>=NEUES.nr))return;
+  if(!test&&!auf.length)return gemerkt(); // noch kein Zettel gezogen: Für sie ist sowieso alles neu
+  const k=$('nkopf').getBoundingClientRect();
+  if(meldet||zieht||spielt||kraulUhr>0||offen()||document.hidden||k.top<90||k.bottom>innerHeight){if(!test)setTimeout(melden,2000);return}
+  meldet=true;gemerkt();nacho();
+  try{await ansagen('<b>Hier ist was Neues!</b> '+NEUES.text,7000)}catch{}
+  meldet=false;nacho();setTimeout(befoerdern,600);if(faellig)frisch();
 };
 const nochmal=async()=>{
   const i=alter();if(i<0)return nix();
@@ -1147,6 +1167,7 @@ const nochmal=async()=>{
       const x=100+Math.random()*160;
       await lauf(p,[{transform:`translate(${x}px,342px) rotate(-12deg)`,opacity:0},{transform:`translate(${x}px,325px) rotate(-6deg)`,opacity:1,offset:.25},{transform:'translate(180px,190px) rotate(10deg)',opacity:1,offset:.6},{transform:'translate(180px,10px) rotate(0deg)',opacity:1}],{duration:950,delay:260,easing:'ease-in-out'});
     }
+    while(meldet)await warte(50);
     await ansagen();
     if(p)von=p.getBoundingClientRect();
   }catch{}
@@ -1188,21 +1209,43 @@ $('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').cl
 if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];bewertet=false;wahlJahr=wahlZeit='';hinweisWeg=halloWeg=schritte=false;mal();hinweis()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
-// ----- Neuer Tag: Aus dem Hintergrund geholt, läuft sonst die alte Fassung ohne neue Zettel weiter. Ohne Netz, beim Ziehen und bei offenem Zettel nicht neu laden. -----
+// ----- Neue Fassung: Beim Öffnen und aus dem Hintergrund geholt fragt die Seite nach, ob online eine neuere liegt, und lädt sich dann neu, an einem neuen Tag auf jeden Fall. -----
+// Ohne Netz, beim Ziehen, beim Spielen und bei offenem Zettel nicht. Verglichen wird das Änderungsdatum der Datei, die Abfrage selbst lädt nichts herunter.
+const FKEY='glas-fassung';
 const geladen=heute();
-let prueft=false;
-const frisch=async()=>{
-  const stoert=()=>probe||document.hidden||zieht||offen()||heute()===geladen;
-  if(prueft||stoert())return;
-  prueft=true;
-  const stopp=new AbortController(),uhr=setTimeout(()=>stopp.abort(),5000);
-  try{const a=await fetch(location.href,{cache:'reload',signal:stopp.signal});if(a.ok&&!stoert())location.reload()}catch{}
-  clearTimeout(uhr);prueft=false;
+let prueft=false,faellig=true;
+const frisch=async(selbst=false)=>{ // selbst: sie hat unten auf „Gibt es was Neues?“ getippt. Liefert 'neu', 'aktuell', 'netz' oder '' (gerade nicht)
+  const stoert=()=>probe||document.hidden||zieht||offen()||!selbst&&(spielt||meldet||kraulUhr>0);
+  while(selbst&&prueft)await warte(50); // läuft gerade schon eine Prüfung von selbst
+  if(prueft||stoert()||!selbst&&!faellig&&heute()===geladen)return '';
+  prueft=true;let wie='netz';
+  const stopp=new AbortController(),uhr=setTimeout(()=>stopp.abort(),8000);
+  try{
+    const k=await fetch(location.href,{method:'HEAD',cache:'no-store',signal:stopp.signal}),da=k.headers.get('last-modified');
+    if(k.ok){
+      let schon='';try{schon=sessionStorage.getItem(FKEY)}catch{}
+      const neuer=Date.parse(da)>Date.parse(document.lastModified)&&(selbst||schon!==da); // von selbst je Fassung nur einmal, sonst könnte es im Kreis gehen
+      wie='aktuell';
+      if(neuer||heute()!==geladen){
+        const a=await fetch(location.href,{cache:'reload',signal:stopp.signal});
+        if(!a.ok)wie='netz';
+        else if(stoert())wie='';
+        else{try{sessionStorage.setItem(FKEY,da)}catch{}wie='neu';location.reload()}
+      }
+      if(wie==='aktuell')faellig=false;
+    }
+  }catch{}
+  clearTimeout(uhr);prueft=false;return wie;
 };
-document.addEventListener('visibilitychange',()=>{if(!zieht)mal();setTimeout(befoerdern,1500);frisch()});
+$('neues').onclick=async()=>{
+  if(probe)return $('neuesinfo').textContent='Im Probemodus ausgeschaltet.';
+  $('neuesinfo').textContent='Nacho schaut nach …';
+  $('neuesinfo').textContent={neu:'Ja! Kommt sofort.',aktuell:'Nein, du hast schon das Neueste.',netz:'Gerade kein Netz. Versuch es später nochmal.','':'Nacho ist gerade beschäftigt. Versuch es gleich nochmal.'}[await frisch(true)];
+};
+document.addEventListener('visibilitychange',()=>{if(!zieht)mal();setTimeout(befoerdern,1500);if(!document.hidden){faellig=true;frisch()}});
 setInterval(himmel,3e5);
 if(document.fonts)document.fonts.load('600 28px Caveat').catch(()=>{}); // Handschrift vorab laden, sonst springt der erste Zettel
-mal();hinweis();feuerwerk();setTimeout(befoerdern,1500);
+mal();hinweis();feuerwerk();setTimeout(befoerdern,1500);frisch();setTimeout(melden,2500);
 }
 </script>
 </body>
