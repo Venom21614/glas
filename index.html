@@ -68,6 +68,10 @@ main[data-zeit=nacht] :is(#glas,#streicheln,#leckerli,#ballspiel):focus-visible{
 #leiste button:focus-visible{outline-color:#fff}
 #schrank b{margin-left:7px;padding:2px 9px;border-radius:99px;background:#ffe08a;color:var(--ink);font-size:14px}
 #schrank b[hidden]{display:none}
+#leiste #ton{display:inline-flex;align-items:center;gap:8px}
+#ton svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ton .stumm,#ton[aria-pressed=false] .wellen{display:none}
+#ton[aria-pressed=false] .stumm{display:inline}
 /* Kleidung: Was herunterhängt, verschwindet, wenn Nacho liegt. Mit Hut rückt die Sprechblase höher. */
 .haengt{opacity:0;transition:opacity .4s}
 .wach .haengt{opacity:1}
@@ -284,7 +288,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <button id="leckerli" aria-label="Nacho ein Leckerli zuwerfen"></button>
 <button id="ballspiel" aria-label="Kongi werfen, Nachos roten Ball"></button>
 </div>
-<div id="leiste"><p id="leisterang"></p><p id="leistestand"></p><button id="wofuer" aria-haspopup="dialog">Wofür gibt es Pfoten?</button><button id="schrank" aria-haspopup="dialog">Nachos Kleiderschrank<b id="schrankneu" hidden>Neu</b></button></div>
+<div id="leiste"><p id="leisterang"></p><p id="leistestand"></p><button id="wofuer" aria-haspopup="dialog">Wofür gibt es Pfoten?</button><button id="schrank" aria-haspopup="dialog">Nachos Kleiderschrank<b id="schrankneu" hidden>Neu</b></button><button id="ton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path class="wellen" d="M15.500 9Q18 12 15.500 15M18.500 6Q23 12 18.500 18"/><path class="stumm" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg>Ton</button></div>
 </main>
 
 <style>
@@ -564,6 +568,45 @@ $('blume').innerHTML=Array.from({length:12},(_,k)=>`<ellipse cx="342" cy="344" r
     return `<g transform="translate(${x} ${y})"><g style="opacity:var(--licht)"><circle class="funkelt" style="animation-delay:-${(k*1.3+h)%3.4}s" cy="10" r="24" fill="url(#warm)"/></g><rect x="-3" y="-1" width="6" height="6" rx="1" fill="#5e3b46"/><path d="M-4 5H4Q8 12 0 19Q-8 12 -4 5Z" fill="${f}"/></g>`})).join('');
 }
 
+// ----- Töne: im Code erzeugt, ohne Dateien. Nur auf ihr Tippen hin, einzige Ausnahme ist das Feuerwerk. -----
+const TKEY='glas-ton';
+let tonAn=true,audio=null,summe=null,krach=null;
+if(!probe)try{tonAn=localStorage.getItem(TKEY)!=='aus'}catch{}
+// Browser erlauben Ton erst nach dem ersten Tippen, deshalb entsteht alles hier. „ambient“: Der Stummschalter am iPhone gilt, ihre Musik läuft weiter.
+const tonWecken=()=>{
+  if(!tonAn||!window.AudioContext)return;
+  try{
+    if(!audio){
+      if(navigator.audioSession)navigator.audioSession.type='ambient';
+      audio=new AudioContext();summe=audio.createGain();summe.gain.value=.5;summe.connect(audio.destination);
+      krach=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);
+      const d=krach.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;
+    }
+    if(audio.state!=='running')audio.resume().catch(()=>{});
+  }catch{}
+};
+addEventListener('click',tonWecken,true);
+const huelle=(t,laut,dauer,an=.004)=>{const g=audio.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(laut,t+an);g.gain.exponentialRampToValueAtTime(.0001,t+dauer);g.connect(summe);return g};
+const klang=(t,f,laut,dauer,{bis=f,form='sine',an}={})=>{const o=audio.createOscillator();o.type=form;o.frequency.setValueAtTime(f,t);if(bis!==f)o.frequency.exponentialRampToValueAtTime(bis,t+dauer*.7);o.connect(huelle(t,laut,dauer,an));o.start(t);o.stop(t+dauer+.02)};
+const rauschen=(t,art,f,laut,dauer,an)=>{const q=audio.createBufferSource(),b=audio.createBiquadFilter();q.buffer=krach;b.type=art;b.frequency.value=f;q.connect(b);b.connect(huelle(t,laut,dauer,an));q.start(t,Math.random());q.stop(t+dauer+.02)};
+const klirr=(t,laut,h=1)=>[[2093,1],[3370,.55],[5230,.3]].forEach(([f,a])=>klang(t,f*h,laut*a,.5*a+.12));
+const TOENE={
+  deckel:t=>{klirr(t,.13);klirr(t+.09,.06,1.07)},
+  papier:t=>{for(let k=0;k<8;k++)rauschen(t+k*.045+Math.random()*.025,'bandpass',2800+Math.random()*3200,.1+Math.random()*.16,.05+Math.random()*.05)},
+  scheppern:t=>[[.59,1],[.83,.45],[.95,.2]].forEach(([d,a],k)=>{klirr(t+d,.26*a,.72+k*.05);rauschen(t+d,'bandpass',1900,.4*a,.09);klang(t+d,190,.35*a,.12,{bis:90})}),
+  boing:(t,a=1)=>{klang(t,170,.42*a,.26,{bis:430,form:'triangle'});klang(t,340,.1*a,.2,{bis:860})},
+  knuspern:t=>{for(let k=0;k<5;k++)for(let n=0;n<4;n++)rauschen(t+k*.22+n*.018+Math.random()*.012,'bandpass',1300+Math.random()*1800,(.5-k*.06)*(1-n*.18),.035)},
+  fanfare:t=>[[0,[523],.13],[.15,[523],.13],[.3,[523],.13],[.45,[523,659,784],.4],[.87,[587,698,880],.2],[1.09,[659,784,1047],1.1]].forEach(([d,l,n])=>l.forEach(f=>{klang(t+d,f,.13,n+.12,{form:'triangle',an:.02});klang(t+d,f*2,.035,n,{an:.02})})),
+  knall:t=>{const a=.6+Math.random()*.4;klang(t,95,.42*a,.5,{bis:42});rauschen(t,'lowpass',420,.5*a,1.1,.012);for(let k=0;k<6;k++)rauschen(t+.25+Math.random()*.7,'bandpass',2200,.025*a,.04)}
+};
+const ton=(name,nach=0,a)=>{if(tonAn&&audio&&!document.hidden)try{TOENE[name](audio.currentTime+.01+nach,a)}catch{}};
+const tonZeigen=()=>$('ton').setAttribute('aria-pressed',tonAn);
+$('ton').onclick=()=>{
+  tonAn=!tonAn;if(!probe)try{localStorage.setItem(TKEY,tonAn?'an':'aus')}catch{}
+  tonZeigen();tonWecken();if(summe)summe.gain.value=tonAn?.5:0;ton('deckel'); // beim Einschalten gleich eine Hörprobe
+};
+tonZeigen();
+
 // ----- Zettel im Glas, Zettel öffnen -----
 const UMSCHLAG='<path d="M-37 -22L0 6 37 -22V-25H-37Z" fill="#3b1230" opacity=".13"/><path d="M-37 25H37V19H-37Z" fill="#3b1230" opacity=".1"/>';
 const papier=(f,t)=>`<g transform="${t}"><rect x="-37" y="-25" width="74" height="50" rx="3" fill="${f}"/>${UMSCHLAG}</g>`;
@@ -641,7 +684,9 @@ const oeffne=async(oben,z,knopf,f,von,alt=false)=>{
       const r=falt.getBoundingClientRect(),dx=von.left+von.width/2-r.left-r.width/2,dy=von.top+von.height/2-r.top-r.height/2,s=von.width/r.width;
       await lauf(falt,[{transform:`translate(${dx}px,${dy}px) scale(${s}) rotate(0deg)`},{transform:`translate(${dx*.5+34}px,${dy-50}px) scale(${s+(1-s)*.35}) rotate(170deg)`,offset:.45},{transform:'translate(0,0) scale(1) rotate(360deg)'}],{duration:850,easing:'ease-in-out'});
     }else await lauf(falt,[{transform:'scale(.5) rotate(-8deg)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});
+    if(von&&d.open)ton('papier');
     await lauf(o,[{transform:zuO},{transform:offen}],{duration:420,easing:'ease-in-out'});
+    if(von&&d.open)ton('papier');
     await lauf(u,[{transform:zuU},{transform:offen}],{duration:420,easing:'ease-in-out'});
   }catch{}
   if($('falt'))$('falt').remove();d.classList.remove('faltet');
@@ -692,7 +737,7 @@ const punkt=(art,x,y)=>{
 const urkunde=(k,neu=false)=>{
   const z=RANG[k];$('utitel').textContent=z.name;$('utext').textContent=z.text;$('ukleid').textContent='Neu in Nachos Kleiderschrank: '+KLEIDER.filter(x=>x.rang===k).map(x=>x.name).join(', ').replace(/, ([^,]*)$/,' und $1');$('uzu').textContent=neu?'Beförderung annehmen':'Schließen';
   $('udatum').textContent=kar.am[k]?tagText(kar.am[k]).replace(/^[^,]*, /,''):'';
-  $('u').classList.toggle('neu',neu);$('u').showModal();$('u').firstElementChild.scrollTop=0;nacho();
+  $('u').classList.toggle('neu',neu);$('u').showModal();$('u').firstElementChild.scrollTop=0;nacho();if(neu)ton('fanfare',.3);
 };
 // Wartet, bis gerade nichts anderes läuft. Erst mit dem Anzeigen gilt der neue Rang, schließt sie vorher die Seite, kommt die Urkunde beim nächsten Mal.
 const befoerdern=()=>{
@@ -892,12 +937,12 @@ const klauen=async i=>{ // liefert, von wo der Zettel danach losfliegt
 
 // ----- Nacho spielt: Leckerli fangen (Schälchen antippen), Kongi holen (Ball antippen) und im Winter ab und zu einer Schneeflocke nachjagen -----
 let nochEins=null; // was als Nächstes dran ist, wenn sie beim Spielen angetippt wird
-const spiel=async f=>{
+const spiel=async(f,laut=false)=>{ // laut: nur, wenn sie es selbst angestoßen hat
   const m=$('szene'),schlief=!m.classList.contains('wach');
   spielt=true;nacho();
-  try{if(schlief)await warte(750);await f(m)}catch{}
+  try{if(schlief)await warte(750);await f(m,laut)}catch{}
   $('wurf').innerHTML='';m.classList.remove('fang','kaut','jagt','staunt');spielt=false;nacho();
-  const g=nochEins;nochEins=null;if(g&&!zieht)spiel(g);else setTimeout(befoerdern,600);
+  const g=nochEins;nochEins=null;if(g&&!zieht)spiel(g,true);else setTimeout(befoerdern,600);
 };
 const fangen=async m=>{
   $('wurf').innerHTML='<g><g><use href="#knochen" fill="#e9b872" stroke="#a86f30" stroke-width="1.500"/></g></g>';
@@ -905,7 +950,7 @@ const fangen=async m=>{
   await Promise.all([lauf(x,[{transform:'translate(150px,0)'},{transform:'translate(61px,0)'}],{duration:850}),
     lauf(y,[{transform:'translate(0,462px) rotate(0deg)',easing:'ease-out'},{transform:'translate(0,250px) rotate(-300deg)',offset:.55,easing:'ease-in'},{transform:'translate(0,367px) rotate(-540deg)'}],{duration:850})]);
   $('wurf').innerHTML='';await warte(320);
-  m.classList.remove('fang');m.classList.add('kaut');await warte(1200);
+  m.classList.remove('fang');m.classList.add('kaut');ton('knuspern');await warte(1200);
   m.classList.remove('kaut');herz();await warte(500);
 };
 $('leckerli').onclick=()=>{
@@ -914,10 +959,10 @@ $('leckerli').onclick=()=>{
   punkt('leckerli',150,440);
   if(ruhig.matches||!$('wurf').animate)return kraulen();
   if(spielt){nochEins=fangen;return}
-  spiel(fangen);
+  spiel(fangen,true);
 };
 // Kongi hüpft nach rechts weg, Nacho hinterher, trägt ihn im Maul zurück und lässt ihn an seinen Platz rollen
-const holen=async m=>{
+const holen=async(m,laut)=>{
   const k=$('kongi'),n=$('nlauf'),h=$('nhopf'),weg='translate(239px,0)',an=[],zeigt=v=>{k.style.visibility=$('kongischatten').style.visibility=v};
   const rolle=(punkte,von,bis,duration)=>{
     const a=[k.animate(punkte.map(([x,y,offset],j)=>({transform:`translate(${x}px,${y}px)`,offset,easing:j===punkte.length-1||y===punkte[j+1][1]?'ease-out':y<punkte[j+1][1]?'ease-in':'ease-out'})),{duration,fill:'both'}),
@@ -928,7 +973,9 @@ const holen=async m=>{
     h.style.setProperty('--n',grad+'deg');m.classList.add('jagt');
     const a=n.animate([{transform:von},{transform:bis}],{duration:1680,easing:'ease-in-out',fill:'both'});an.push(a);
     await a.finished;m.classList.remove('jagt')};
+  const boing=(...l)=>{if(laut)l.forEach(([t,a])=>ton('boing',t,a))}; // jedes Mal, wenn der Ball aufkommt
   try{
+    boing([0,.7],[.75,1],[1.2,.5]);
     const rollt=rolle([[0,0,0],[24,-85,.25],[44,0,.5],[56,-32,.65],[66,0,.8],[78,0,1]],0,360,1500);
     await warte(450);await lauft('none',weg,5);await rollt;
     m.classList.add('staunt');
@@ -938,6 +985,7 @@ const holen=async m=>{
     await buecken.finished;m.classList.remove('staunt');await warte(200);
     await lauft(weg,'none',-5);await warte(250);
     zeigt('');$('beute').innerHTML='';herz();
+    boing([.375,.8],[.87,.45]);
     await rolle([[-161,-65,0],[-138,0,.25],[-112,-22,.42],[-88,0,.58],[0,0,1]],-360,0,1500);
     await warte(300);
   }finally{zeigt('');$('beute').innerHTML='';an.forEach(a=>a.cancel())}
@@ -948,7 +996,7 @@ $('ballspiel').onclick=()=>{
   punkt('kongi',222,436);
   if(ruhig.matches||!$('kongi').animate)return kraulen();
   if(spielt){nochEins=holen;return}
-  spiel(holen);
+  spiel(holen,true);
 };
 const jagen=async m=>{
   const arme=[0,60,120].map(w=>`<path d="M0 -10V10M-3.500 -8L0 -5 3.500 -8M-3.500 8L0 5 3.500 8" transform="rotate(${w})"/>`).join('');
@@ -999,6 +1047,7 @@ const rakete=()=>{
   g.setAttribute('transform',`translate(${x} ${y})`);
   g.innerHTML=`<g class="rakete" style="--dx:${Math.random()*50-25}px;--dy:${292-y}px"><path d="M0 3V20" stroke="#ffb45e" stroke-width="2" stroke-linecap="round" opacity=".6"/><circle r="2.4" fill="#fff3c4"/></g><g class="knall">${knall(art,art==='herz'?32:30+Math.random()*20,FUNKEN[k%5])}</g>`;
   $('feuer').append(g);setTimeout(()=>g.remove(),3100);
+  if(audio&&audio.state==='running')ton('knall',.9);
   setTimeout(()=>{ // Nacho schaut hin und hüpft ab und zu vor Freude
     const m=$('szene');if(!m.classList.contains('feuer')||zieht)return;
     m.style.setProperty('--blick',3+(x-80)/235*11+'deg');
@@ -1060,7 +1109,7 @@ $('heimja').onclick=async()=>{const f=frage;if(!f)return;frage=null;try{await f.
 // ----- Tollpatsch-Moment: beim Zettel mit tollpatsch:true immer, sonst selten, beim allerersten nie -----
 let patzer=false;
 const plumps=async()=>{
-  const m=$('szene');m.classList.add('plumps','schreck');
+  const m=$('szene');m.classList.add('plumps','schreck');ton('scheppern');
   await warte(1000);$('status').textContent='Ich habe nichts gesehen.';m.classList.add('gesehen');
   await warte(2200);m.classList.remove('schreck','gesehen');
 };
@@ -1091,7 +1140,7 @@ const ansagen=async()=>{
 const nochmal=async()=>{
   const i=alter();if(i<0)return nix();
   let p,von;
-  zieht=true;$('szene').classList.add('zieht');nacho();
+  zieht=true;$('szene').classList.add('zieht');nacho();ton('deckel');
   try{
     if(!ruhig.matches&&$('flug').animate){
       $('flug').innerHTML=papier(farbe(i),'');p=$('flug').firstElementChild;
@@ -1118,7 +1167,7 @@ $('glas').onclick=async()=>{
     const klaut=!faellt&&(klauTest||ZETTEL[i].klau||i>0&&w1>.88);
     patzer=klauTest=false;if(klaut)geklaut=i; // solange geklaut, hängt er noch nicht an der Pinnwand
     while((faellt||klaut)&&spielt)await warte(80);
-    if(faellt)await plumps();
+    if(faellt)await plumps();else ton('deckel');
     try{ // Deckel auf, Zettel steigt aus dem Glas
       $('flug').innerHTML=papier(farbe(i),'');mal();
       const p=$('flug').firstElementChild;
@@ -1127,7 +1176,7 @@ $('glas').onclick=async()=>{
       if(klaut)von=await klauen(i);
     }catch{}
     $('flug').innerHTML='';geklaut=-1;
-  }
+  }else{ton('deckel');ton('papier',.25)}
   zeig(i,von);mal();hinweis(); // Hinweis erst jetzt ausblenden, sonst springt das Glas beim Ziehen
   setTimeout(()=>$('szene').classList.remove('zieht'),500);zieht=false;
 };
