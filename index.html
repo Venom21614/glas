@@ -1434,7 +1434,7 @@ const ansagen=async(text='<b>Ein alter Zettel!</b> Den kennst du schon. Stimmt a
   removeEventListener('click',fertig);redet=false;m.classList.remove('redet');b.textContent='';
 };
 // ----- Nacho meldet Neues, einmal nach dem Update. Nur wenn es wirklich etwas zu entdecken gibt: nr um 1 erhöhen und text ändern. Bei kleinen Korrekturen beides lassen. -----
-const NEUES={nr:4,text:'Im Wohnzimmer darfst du jetzt auch den Fußboden aussuchen! Alles dafür liegt in meinem Kleiderschrank.'};
+const NEUES={nr:4,text:'Das Glas steht jetzt in unserem Wohnzimmer. Wisch mal nach links und rechts! Umräumen darfst du auch: Möbel, Farben und Fußboden liegen in meinem Kleiderschrank.'};
 const NKEY='glas-neues';
 let meldet=false;
 const gemeldet=()=>{try{return +localStorage.getItem(NKEY)||0}catch{return NEUES.nr}};
@@ -1445,7 +1445,7 @@ const melden=async(test=false)=>{
   const k=$('nkopf').getBoundingClientRect();
   if(meldet||zieht||spielt||kraulUhr>0||offen()||document.hidden||blick!==1||k.top<90||k.bottom>innerHeight){if(!test)setTimeout(melden,2000);return}
   meldet=true;gemerkt();nacho();
-  try{await geh('couch');await ansagen('<b>Hier ist was Neues!</b> '+NEUES.text,7000)}catch{}
+  try{await geh('couch');await ansagen('<b>Hier ist was Neues!</b> '+NEUES.text,11000)}catch{}
   meldet=false;nacho();setTimeout(befoerdern,600);if(faellig)frisch();
 };
 const nochmal=async()=>{
