@@ -58,12 +58,12 @@ main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow
 #heim button{margin:4px 4px 0;padding:8px 18px;border:0;border-radius:99px;background:none;font-size:16px;text-decoration:underline}
 #heim :is(#heimja,#heimwie){background:var(--berry);color:#fff;text-decoration:none}
 #kopf{padding:clamp(20px,5vw,36px) 0 14px;background:var(--decke);transition:background .5s}
-/* Wohnzimmer: 1180 breit, davon sind am Handy 390 zu sehen. Wischen oder #wege führt nach links und rechts. */
+/* Wohnzimmer: 1180 breit, davon sind am Handy 412 zu sehen, in der Mitte 384 bis 796: Nachos Haus und Sofa passen genau hinein. Wischen oder #wege führt nach links und rechts. */
 #buehne{position:relative}
 #rahmen{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 #rahmen::-webkit-scrollbar{display:none}
 #rahmen:focus{outline:0;border-radius:0} /* sonst zeichnet Safari nach dem Tippen einen Rahmen um den ganzen Raum */
-#raum{--e:max(min(100vw,480px)/390,100vw/1180);position:relative;width:calc(1180*var(--e));height:calc(640*var(--e))}
+#raum{--e:max(min(100vw,480px)/412,100vw/1180);position:relative;width:calc(1180*var(--e));height:calc(640*var(--e))}
 #raum>svg{display:block;width:100%;height:100%}
 #raum>i{position:absolute;top:0;width:calc(390*var(--e));height:1px;scroll-snap-align:center;pointer-events:none}
 #raum button{position:absolute;min-height:0;padding:0;border:0;background:none;touch-action:manipulation}
@@ -222,14 +222,14 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <rect x="24" y="404" width="15" height="20" rx="2" fill="#e9e6e1"/><rect x="43" y="404" width="15" height="20" rx="2" fill="#d6d2cc"/><path d="M104 448H128" stroke="#39d2c0" stroke-width="3" stroke-linecap="round"/>
 <path d="M150 396V356M150 382Q138 380 136 368Q148 368 150 382M150 370Q162 368 164 356Q152 356 150 370" fill="#55754c" stroke="#55754c" stroke-width="2.500"/><path d="M142 384H158L156 397H144Z" fill="#efe9de"/>
 <path d="M194 428V136H276V428" fill="#fff8ee" stroke="#d8c6b1" stroke-width="2"/><rect x="202" y="145" width="66" height="283" fill="#f1e5d4" stroke="#d8c6b1" stroke-width="1.500"/><path d="M257 282V306M257 290H246" stroke="#8d8a88" stroke-width="4" stroke-linecap="round"/>
-<ellipse cx="334" cy="464" rx="56" ry="6" fill="#4a2a1c" opacity=".35"/>
+<ellipse cx="334" cy="464" rx="49" ry="6" fill="#4a2a1c" opacity=".35"/>
 <g fill="#5a2f22"><circle cx="294" cy="172" r="7"/><circle cx="374" cy="172" r="7"/><path d="M286 194V182H300Q310 164 334 164T368 182H382V194Z"/><path d="M288 192H380V464H288Z"/></g>
 <rect x="299" y="203" width="70" height="244" fill="url(#spiegelglas)" stroke="#7b4835" stroke-width="3"/><path d="M301 330L367 226V262L301 368ZM301 386L367 282V290L301 398Z" fill="#fff" opacity=".45"/>
 <path d="M299 210Q334 250 369 210" fill="none" stroke="#fff" stroke-width="1.500"/><g id="kettensterne" fill="#fffdf4" stroke="#c9b48e" stroke-width=".8"></g>
 <!-- Nachos Haus: an der Wand unter dem Fenster, hinter Pflanze und Sofa -->
 <g transform="translate(60.050 -17.700) scale(.85)"><ellipse cx="447" cy="562" rx="54" ry="6" fill="#4a2a1c" opacity=".4"/><path d="M398 562V494L447 452 496 494V562Z" fill="#93877f"/><path d="M390 498L447 446 504 498" fill="none" stroke="#6f625c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M409 562V528Q409 492 447 492T485 528V562Z" fill="#40322f"/><path d="M409 562Q447 542 485 562Z" fill="#e9ddcb"/></g>
-<ellipse cx="376" cy="496" rx="20" ry="4" fill="#4a2a1c" opacity=".35"/><path d="M376 470Q374 430 376 396" stroke="#6d5a3c" stroke-width="3" fill="none"/>
-<g stroke="#e8e6b4" stroke-width="2.500" fill="#47714b"><path d="M376 456Q346 452 344 426Q370 426 376 456Z"/><path d="M376 446Q398 436 397 412Q376 418 376 446Z"/><path d="M376 424Q352 414 354 388Q376 394 376 424Z"/><path d="M376 414Q396 400 390 376Q372 386 376 414Z"/></g><path d="M360 464H392L388 496H364Z" fill="#4d5962"/>
+<g transform="translate(42.500 74.400) scale(.85)"><ellipse cx="376" cy="496" rx="20" ry="4" fill="#4a2a1c" opacity=".35"/><path d="M376 470Q374 430 376 396" stroke="#6d5a3c" stroke-width="3" fill="none"/>
+<g stroke="#e8e6b4" stroke-width="2.500" fill="#47714b"><path d="M376 456Q346 452 344 426Q370 426 376 456Z"/><path d="M376 446Q398 436 397 412Q376 418 376 446Z"/><path d="M376 424Q352 414 354 388Q376 394 376 424Z"/><path d="M376 414Q396 400 390 376Q372 386 376 414Z"/></g><path d="M360 464H392L388 496H364Z" fill="#4d5962"/></g>
 
 <!-- Mitte: Fenster, New York, Sofa -->
 <rect x="402" y="72" width="136" height="266" rx="4" fill="#fffaf2" stroke="#dcc9b4" stroke-width="1.500"/>
@@ -1070,7 +1070,7 @@ const herz=()=>{
   g.innerHTML=`<g class="herzchen" style="--dx:${[8,-9,6,-5,10][k%5]}px"><g transform="translate(-14 -16)" fill="#e8436b" stroke="#fffaf0" stroke-width="2">${BILD.herz}</g></g>`;
   $('herzen').append(g);setTimeout(()=>g.remove(),1700);
 };
-$('streicheln').onclick=()=>{kraulen();punkt('kraul',...beiIhr(112,344));if(gibHer)betteln();else if(ort==='haus'&&!spielt){heim='couch';geh('couch')}}; // aus dem Haus kommt sie dafür heraus
+$('streicheln').onclick=()=>{kraulen();punkt('kraul',...beiIhr(98,340));if(gibHer)betteln();else if(ort==='haus'&&!spielt){heim='couch';geh('couch')}}; // aus dem Haus kommt sie dafür heraus
 
 // ----- Nacho klaut: Zettel mit klau:true immer, sonst selten, den allerersten nie. Dreimal streicheln, dann rückt sie ihn raus. -----
 let geklaut=-1,gibHer=null,gebettelt=0,klauText='',klauTest=false;
