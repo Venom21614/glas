@@ -11,7 +11,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;700&family=Young+Serif&display=swap">
 <style>
-:root{color-scheme:light;--ink:#3b1230;--berry:#7a1f45;--paper:#fffaf0}
+:root{color-scheme:light;--ink:#3b1230;--berry:#7a1f45;--paper:#fffaf0;
+ --wand:#f7ebdc;--sofa1:#8f8d8a;--sofa2:#a5a39f;--sofa3:#b3b1ac;--sofa4:#86847f;--tep1:#d9cfc4;--tep2:#c2b5a7;--haus1:#93877f;--haus2:#6f625c;--korb1:#7b716c;--korb2:#5f5651;--korb3:#e9ddcb} /* Farben im Wohnzimmer, umgestellt von einrichten() */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--berry);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
@@ -207,12 +208,15 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <radialGradient id="warm"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb45e" stop-opacity="0"/></radialGradient>
 <pattern id="fliesen" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="scale(1 .42) rotate(45)"><rect width="46" height="46" fill="#cdb193"/><rect x="1" y="1" width="21" height="21" fill="#c7a988"/><rect x="24" y="24" width="21" height="21" fill="#d3b99d"/><path d="M0 0H46M0 23H46M0 0V46M23 0V46" stroke="#b3957a" stroke-width="1.600"/></pattern>
 <pattern id="holz" width="90" height="12" patternUnits="userSpaceOnUse"><rect width="90" height="12" fill="#7d5138"/><path d="M0 4Q30 1 50 5T90 4M10 9Q40 12 80 8" fill="none" stroke="#68402b" stroke-width="1.300"/></pattern>
+<pattern id="tstreifen" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#f3dfd6"/><rect width="22" height="44" fill="#eccfc6"/></pattern>
+<pattern id="therzen" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#f8e6df"/><g fill="#e3a3ac"><path id="tapetenherz" d="M14 21Q5 14 6 10Q9 5 14 9.500Q19 5 22 10Q23 14 14 21Z"/><use href="#tapetenherz" x="28" y="28"/></g></pattern>
+<pattern id="tpfoten" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="#dfe8dc"/><g fill="#a9c0a4"><g id="tapetenpfote" transform="translate(6 6) rotate(-12 10 10) scale(.75)"><ellipse cx="5.500" cy="13" rx="2.600" ry="3.500"/><ellipse cx="10.700" cy="7.500" rx="2.700" ry="3.800"/><ellipse cx="17.300" cy="7.500" rx="2.700" ry="3.800"/><ellipse cx="22.500" cy="13" rx="2.600" ry="3.500"/><path d="M14 13.500C18 13.500 21.500 18 21.500 21.500 21.500 25.500 17 24.500 14 24.500S6.500 25.500 6.500 21.500C6.500 18 10 13.500 14 13.500Z"/></g><use href="#tapetenpfote" x="32" y="32"/></g></pattern>
 <clipPath id="scheibe"><rect x="412" y="82" width="116" height="246"/></clipPath>
 <clipPath id="teppich"><rect x="425" y="520" width="365" height="112" rx="10"/></clipPath>
 <clipPath id="c"><path d="M82 112Q50 130 50 170V338Q50 378 92 378H268Q310 378 310 338V170Q310 130 278 112Z"/></clipPath>
 <clipPath id="ny"><rect x="556" y="96" width="68" height="142"/><rect x="632" y="96" width="68" height="142"/><rect x="708" y="96" width="68" height="142"/></clipPath>
 </defs>
-<rect width="1180" height="432" fill="#f7ebdc"/><rect width="1180" height="7" fill="#fffaf2"/><path d="M0 7H1180" stroke="#dcc9b4" stroke-width="1.500"/>
+<g id="zimmer"><rect width="1180" height="432" style="fill:var(--wand)"/><rect width="1180" height="7" fill="#fffaf2"/><path d="M0 7H1180" stroke="#dcc9b4" stroke-width="1.500"/>
 <path d="M793 7V426" stroke="#e6d5c1" stroke-width="2"/>
 <rect y="424" width="1180" height="216" fill="url(#fliesen)"/><rect y="419" width="1180" height="9" fill="#b89672"/>
 
@@ -227,7 +231,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <rect x="299" y="203" width="70" height="244" fill="url(#spiegelglas)" stroke="#7b4835" stroke-width="3"/><path d="M301 330L367 226V262L301 368ZM301 386L367 282V290L301 398Z" fill="#fff" opacity=".45"/>
 <path d="M299 210Q334 250 369 210" fill="none" stroke="#fff" stroke-width="1.500"/><g id="kettensterne" fill="#fffdf4" stroke="#c9b48e" stroke-width=".8"></g>
 <!-- Nachos Haus: an der Wand unter dem Fenster, hinter Pflanze und Sofa -->
-<g transform="translate(60.050 -17.700) scale(.85)"><ellipse cx="447" cy="562" rx="54" ry="6" fill="#4a2a1c" opacity=".4"/><path d="M398 562V494L447 452 496 494V562Z" fill="#93877f"/><path d="M390 498L447 446 504 498" fill="none" stroke="#6f625c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M409 562V528Q409 492 447 492T485 528V562Z" fill="#40322f"/><path d="M409 562Q447 542 485 562Z" fill="#e9ddcb"/></g>
+<g id="ghaus" transform="translate(60.050 -17.700) scale(.85)"><ellipse cx="447" cy="562" rx="54" ry="6" fill="#4a2a1c" opacity=".4"/><path d="M398 562V494L447 452 496 494V562Z" style="fill:var(--haus1)"/><path d="M390 498L447 446 504 498" fill="none" style="stroke:var(--haus2)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M409 562V528Q409 492 447 492T485 528V562Z" fill="#40322f"/><path d="M409 562Q447 542 485 562Z" fill="#e9ddcb"/></g><g id="dhaus"></g>
 <g transform="translate(42.500 74.400) scale(.85)"><ellipse cx="376" cy="496" rx="20" ry="4" fill="#4a2a1c" opacity=".35"/><path d="M376 470Q374 430 376 396" stroke="#6d5a3c" stroke-width="3" fill="none"/>
 <g stroke="#e8e6b4" stroke-width="2.500" fill="#47714b"><path d="M376 456Q346 452 344 426Q370 426 376 456Z"/><path d="M376 446Q398 436 397 412Q376 418 376 446Z"/><path d="M376 424Q352 414 354 388Q376 394 376 424Z"/><path d="M376 414Q396 400 390 376Q372 386 376 414Z"/></g><path d="M360 464H392L388 496H364Z" fill="#4d5962"/></g>
 
@@ -258,29 +262,33 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <g data-s="herbst"><path d="M342 424Q340 410 350 406" fill="none" stroke="#5d7a3a" stroke-width="6" stroke-linecap="round"/><ellipse cx="327" cy="442" rx="15" ry="20" fill="#e07a24"/><ellipse cx="357" cy="442" rx="15" ry="20" fill="#e07a24"/><ellipse cx="342" cy="442" rx="15" ry="22" fill="#f59238"/></g>
 
 </g>
+<g id="dvorhang"></g>
 <g fill="#3b1230" opacity=".18"><rect x="559" y="100" width="68" height="142"/><rect x="635" y="100" width="68" height="142"/><rect x="711" y="100" width="68" height="142"/></g>
 <g clip-path="url(#ny)"><rect x="556" y="96" width="220" height="142" fill="url(#blau)"/><g id="hinten" fill="#5d93b8"></g><g id="vorne" fill="#1f3f5e"></g><path d="M556 226H776V238H556Z" fill="#2f6f9e"/></g>
 <ellipse cx="640" cy="484" rx="165" ry="8" fill="#4a2a1c" opacity=".35"/>
-<path d="M494 470V482M784 470V482" stroke="#2b2325" stroke-width="7"/>
-<rect x="482" y="312" width="308" height="110" rx="20" fill="#8f8d8a"/>
-<g fill="#a5a39f" stroke="#86847f" stroke-width="1.500"><rect x="488" y="318" width="98" height="92" rx="17"/><rect x="588" y="318" width="98" height="92" rx="17"/><rect x="688" y="318" width="98" height="92" rx="17"/></g>
-<rect x="484" y="430" width="304" height="44" rx="9" fill="#8a8884"/>
-<g fill="#b3b1ac" stroke="#918f8a" stroke-width="1.500"><rect x="480" y="394" width="104" height="48" rx="15"/><rect x="584" y="394" width="104" height="48" rx="15"/><rect x="688" y="394" width="104" height="48" rx="15"/></g>
+<g id="gsofa"><path d="M494 470V482M784 470V482" stroke="#2b2325" stroke-width="7"/>
+<rect x="482" y="312" width="308" height="110" rx="20" style="fill:var(--sofa1)"/>
+<g style="fill:var(--sofa2);stroke:var(--sofa4)" stroke-width="1.500"><rect x="488" y="318" width="98" height="92" rx="17"/><rect x="588" y="318" width="98" height="92" rx="17"/><rect x="688" y="318" width="98" height="92" rx="17"/></g>
+<rect x="484" y="430" width="304" height="44" rx="9" style="fill:var(--sofa1)"/>
+<g style="fill:var(--sofa3);stroke:var(--sofa4)" stroke-width="1.500"><rect x="480" y="394" width="104" height="48" rx="15"/><rect x="584" y="394" width="104" height="48" rx="15"/><rect x="688" y="394" width="104" height="48" rx="15"/></g></g>
 <path d="M688 352L676 402Q706 412 722 400L728 356Q706 344 688 352Z" fill="#5a565c"/>
 <path d="M486 402Q480 350 504 336Q530 322 556 338Q576 356 574 404Q580 438 562 446Q548 440 536 450Q520 440 508 448Q486 446 486 402Z" fill="#2f6f55"/><path d="M500 352Q516 364 508 390T514 436M524 342Q538 362 530 392T540 438M548 344Q562 372 552 398T560 434M492 398Q504 404 502 430" fill="none" stroke="#235642" stroke-width="4" stroke-linecap="round"/><path d="M512 346Q524 360 520 384M538 348Q548 366 543 388" fill="none" stroke="#4d9474" stroke-width="3" stroke-linecap="round"/>
-<g clip-path="url(#teppich)"><rect x="425" y="520" width="365" height="112" fill="#d9cfc4"/><g id="boegen" fill="none" stroke="#c2b5a7" stroke-width="3"></g></g>
+<g clip-path="url(#teppich)"><g id="gteppich"><rect x="425" y="520" width="365" height="112" style="fill:var(--tep1)"/><g id="boegen" fill="none" style="stroke:var(--tep2)" stroke-width="3"></g></g><g id="dteppich"></g></g>
 
 <!-- Rechts: Hängeschrank, Pinnwand, Baum, Essplatz -->
 <rect x="806" y="140" width="128" height="124" rx="4" fill="#8f5a3a"/><rect x="813" y="147" width="114" height="110" fill="#d8a473"/><g id="kleinwand"></g>
 <path d="M804 398H940L934 404H810Z" fill="#4a2a1c" opacity=".2"/><rect x="800" y="336" width="140" height="58" fill="url(#holz)"/><rect x="800" y="336" width="24" height="58" fill="#2f2c30"/><path d="M882 336V394" stroke="#573524" stroke-width="2"/><rect x="800" y="332" width="140" height="5" fill="#2f2c30"/>
 <path d="M812 332V316Q806 312 814 306H818Q826 312 820 316V332Z" fill="#2f2c30"/><path d="M816 308Q808 292 802 284M816 308Q815 290 815 278M816 308Q824 292 831 284" stroke="#d3b88e" stroke-width="5" stroke-linecap="round" fill="none"/>
 <rect x="844" y="318" width="11" height="14" rx="2" fill="#a8bfa2"/><path d="M880 332V316M876 312L880 332 886 310M880 332L892 312" stroke="#6d4a36" stroke-width="1.800" fill="none"/><rect x="876" y="321" width="9" height="11" fill="#5c514c"/><path d="M904 332Q902 320 910 320T916 332Z" fill="#c78f55"/><rect x="924" y="316" width="8" height="16" rx="3" fill="#86a9a0"/>
-<ellipse cx="850" cy="532" rx="54" ry="6" fill="#4a2a1c" opacity=".4"/><path d="M798 504Q850 480 902 504L896 530Q850 540 804 530Z" fill="#7b716c"/><ellipse cx="850" cy="506" rx="51" ry="13" fill="#5f5651"/><ellipse cx="850" cy="509" rx="43" ry="9" fill="#e9ddcb"/>
+<ellipse cx="850" cy="532" rx="54" ry="6" fill="#4a2a1c" opacity=".4"/><g id="gkorb"><path d="M798 504Q850 480 902 504L896 530Q850 540 804 530Z" style="fill:var(--korb1)"/><ellipse cx="850" cy="506" rx="51" ry="13" style="fill:var(--korb2)"/><ellipse cx="850" cy="509" rx="43" ry="9" style="fill:var(--korb3)"/></g><g id="dkorb"></g>
 <g class="weihnacht"><ellipse cx="990" cy="492" rx="46" ry="6" fill="#4a2a1c" opacity=".35"/><path d="M984 464H996V492H984Z" fill="#6d4536"/><path d="M990 206L966 268H976L954 320H966L944 376H957L934 432H948L932 472H1048L1032 432H1046L1023 376H1036L1014 320H1026L1004 268H1014Z" fill="#2c5f49"/><path d="M976 268Q990 276 1004 268M966 320Q990 331 1014 320M957 376Q990 390 1023 376M948 432Q990 448 1032 432" stroke="#1f4938" stroke-width="4" fill="none"/><path d="M990 184L994 206H986Z" fill="#a4243e"/><circle cx="990" cy="203" r="5" fill="#a4243e"/><g id="kugeln"></g><rect x="960" y="476" width="30" height="20" fill="#3e9ed0"/><path d="M975 476V496M960 486H990" stroke="#fff" stroke-width="2.500"/></g>
 <g><rect x="1062" y="200" width="50" height="6" fill="#403634"/><rect x="1122" y="222" width="50" height="6" fill="#403634"/><path d="M1068 200V172H1092V200Z" fill="#403634"/><path d="M1071 175H1089V197H1071Z" fill="#fffaf0"/><g id="rahmen1"></g><rect x="1098" y="189" width="9" height="11" fill="#9b6b4b"/><path d="M1127 222V203L1130 206H1138L1141 203V222Z" fill="#9aa9a6"/><circle cx="1131" cy="211" r="1.800" fill="#403634"/><circle cx="1137" cy="211" r="1.800" fill="#403634"/><path d="M1146 222V198H1168V222Z" fill="#403634"/><path d="M1149 201H1165V219H1149Z" fill="#fffaf0"/><g id="rahmen2"></g></g>
 <ellipse cx="1114" cy="512" rx="66" ry="7" fill="#4a2a1c" opacity=".35"/>
 <g id="stuhl"><path d="M1064 460L1056 510M1088 460L1096 510" stroke="#201d20" stroke-width="4" stroke-linecap="round"/><path d="M1050 392Q1050 372 1066 374Q1080 376 1080 400V430H1096Q1106 432 1102 448Q1098 464 1080 464H1070Q1052 464 1050 440Z" fill="#1f4f42"/><path d="M1080 402V430" stroke="#163b31" stroke-width="3"/></g><use href="#stuhl" transform="translate(2228 0) scale(-1 1)"/>
 <path d="M1114 416V500M1096 508Q1114 488 1132 508" stroke="#a9aaab" stroke-width="6" fill="none"/><rect x="1068" y="408" width="92" height="9" rx="4" fill="#d9d4cc"/><ellipse cx="1114" cy="406" rx="17" ry="3" fill="#b98a5e"/><path d="M1106 405L1110 388 1114 405ZM1115 405L1119 392 1123 405Z" fill="#b02c46"/>
+<!-- Das Möbelstück vor dem Fernseher, aus dem Kleiderschrank -->
+<g id="dmoebel"></g>
+</g>
 
 <!-- Deckenlampe -->
 <path d="M598 14V30" stroke="#2b2325" stroke-width="2"/><rect x="576" y="5" width="44" height="11" rx="3" fill="#2b2325"/>
@@ -291,12 +299,14 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <g id="kette"></g>
 <g id="lampenschein"><ellipse cx="600" cy="60" rx="330" ry="190" fill="url(#warm)" opacity=".7"/><g fill="none" stroke="#fff" stroke-width="4"><ellipse cx="604" cy="44" rx="34" ry="15"/><path d="M546 34Q594 34 634 52M552 60Q590 48 612 28"/></g></g>
 <g id="tvbild"><rect x="17" y="193" width="154" height="87" fill="#f4b46a"/><path d="M17 246H171V280H17Z" fill="#c98f5c"/><path d="M17 222H70V246H17ZM120 214H171V246H120Z" fill="#5a3c33"/><path d="M36 258Q38 246 58 244L74 232H108L124 244Q152 246 154 260V264H36Z" fill="#c8202e"/><path d="M78 236H90V244H70ZM94 236H106L114 244H94Z" fill="#cfe6ee"/><g fill="#1b1a1f" stroke="#ddd" stroke-width="2"><circle cx="62" cy="264" r="8"/><circle cx="130" cy="264" r="8"/></g></g>
+<g id="moebellicht" style="opacity:var(--licht)"></g>
 <g id="nylicht" clip-path="url(#ny)" fill="#ffe08a"></g>
 <g class="weihnacht"><g id="baumlicht" fill="#ffe9a0"></g></g>
 
 <circle cx="610" cy="470" r="175" fill="url(#warm)" style="opacity:var(--schein)"/>
 
 <!-- Couchtische -->
+<g id="vorn">
 <path d="M700 590V622M770 590V622M700 622H770" stroke="#211d20" stroke-width="5" fill="none"/><ellipse cx="735" cy="592" rx="50" ry="12" fill="#5f3c29"/><ellipse cx="735" cy="587" rx="50" ry="12" fill="#86583c"/>
 <path d="M516 562V626M704 562V626M516 626Q610 642 704 626" stroke="#211d20" stroke-width="6" fill="none"/><ellipse cx="610" cy="567" rx="114" ry="25" fill="#5f3c29"/><ellipse cx="610" cy="560" rx="114" ry="25" fill="#8d5e40"/><path d="M512 556Q570 546 700 552M506 564Q600 558 712 566M530 574Q620 570 690 575" stroke="#774c33" stroke-width="1.500" fill="none"/>
 <g fill="#e9b872" stroke="#a86f30" stroke-width="1.200"><g transform="translate(728 572) rotate(-30) scale(.8)"><path id="knochen" d="M-7 -2.500A3.600 3.600 0 1 0 -11 0A3.600 3.600 0 1 0 -7 2.500H7A3.600 3.600 0 1 0 11 0A3.600 3.600 0 1 0 7 -2.500Z"/></g><use href="#knochen" transform="translate(743 571) rotate(28) scale(.8)"/></g><path d="M713 574H757L752 589H718Z" fill="#4f9c9c"/><rect x="711" y="572" width="48" height="5" rx="2.500" fill="#74bdbb"/>
@@ -315,6 +325,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <circle cx="180" cy="99" r="9" fill="#5e1535"/>
 </g></g>
 <path d="M514 549V536H527V549Q527 555 520 555T514 549M527 539Q535 539 534 545T527 549" fill="#fffaf2" stroke="#d8cabb" stroke-width="1.500"/>
+</g>
 <rect id="blitz" width="1180" height="640" opacity="0"/>
 
 <!-- Spielfläche in den alten Maßen: Hier spielen Nacho, Kongi und alles, was fliegt. #nort ist Nachos Platz (ORT). -->
@@ -535,6 +546,12 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .spiegel button{position:absolute;right:14px;bottom:10px;display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;font-size:14px;line-height:1.3;touch-action:manipulation}
 .spiegel button svg{width:54px;height:54px;margin:0 0 2px;padding:12px;border-radius:50%;background:var(--berry);fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:transform .15s}
 .spiegel button:active svg{transform:scale(.88)}
+.spiegel #vorschau{width:100%;height:auto;margin-top:10px;border-radius:8px}
+.spiegel [hidden]{display:none!important}
+.spiegel .reiter{display:flex;gap:8px;margin-top:10px}
+.spiegel .reiter button{position:static;flex:1;flex-direction:row;justify-content:center;gap:7px;min-height:44px;border:2px solid var(--berry);border-radius:99px;font-size:16px}
+.spiegel .reiter [aria-pressed=true]{background:var(--berry);color:#fff}
+.reiter b{padding:0 8px;border-radius:99px;background:#ffe08a;color:var(--ink);font-size:13px}
 .kleider h3{margin:18px 0 8px;font-size:17px}
 .faecher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
 .faecher button{position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 3px 8px;border:2px solid #dcc4a6;border-radius:10px;background:#fff;font-size:14px;line-height:1.2;overflow-wrap:anywhere;touch-action:manipulation}
@@ -548,7 +565,7 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .kleider #kinfo{margin-top:18px;font-size:16px;line-height:1.4}
 </style>
 <dialog id="k" aria-labelledby="kkopf"><div class="kleider">
-<div class="spiegel"><h2 id="kkopf" tabindex="-1">Nachos Kleiderschrank</h2><svg class="wach" id="spiegel" viewBox="-70 -186 140 192" role="img"></svg><button id="knips" type="button" aria-label="Foto von Nacho machen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7.500H7L9 4H15L17 7.500H22V20H2Z"/><circle cx="12" cy="13.500" r="4"/></svg>Foto</button></div>
+<div class="spiegel"><h2 id="kkopf" tabindex="-1">Nachos Kleiderschrank</h2><div class="reiter"><button id="kleiderreiter" type="button">Nacho<b hidden>Neu</b></button><button id="raumreiter" type="button">Wohnzimmer<b hidden>Neu</b></button></div><svg class="wach" id="spiegel" viewBox="-70 -186 140 192" role="img"></svg><svg id="vorschau" viewBox="0 0 1180 640" role="img" hidden></svg><button id="knips" type="button" aria-label="Foto von Nacho machen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7.500H7L9 4H15L17 7.500H22V20H2Z"/><circle cx="12" cy="13.500" r="4"/></svg>Foto</button></div>
 <div id="kliste"></div>
 <p id="kinfo"></p>
 <button id="kzu" class="zu">Fertig angezogen</button>
@@ -948,17 +965,104 @@ const KLEIDER=[
 {id:'sternbrille',platz:'gesicht',name:'Sternen\u00ADbrille',rang:4,bild:`<path d="M-33 -6H-24M-4 -5H4M24 -6H33" stroke="#a86a00" stroke-width="3"/><g fill="#ffd34d" fill-opacity=".35" stroke="#c98a10" stroke-width="2" stroke-linejoin="round"><path d="${STERN}" transform="translate(-14 -2) scale(1.100)"/><path d="${STERN}" transform="translate(14 -2) scale(1.100)"/></g>`},
 {id:'engel',platz:'ruecken',name:'Engels\u00ADflügel',rang:4,bild:beidseits('<path d="M16 -52Q36 -84 64 -74Q69 -62 61 -55Q68 -45 58 -38Q62 -27 49 -23Q48 -12 34 -17Q22 -26 16 -52Z" fill="#fff" stroke="#a9b6cc" stroke-width="1.500" stroke-linejoin="round"/><path d="M61 -55Q48 -48 38 -50M58 -38Q46 -34 36 -38M49 -23Q40 -22 33 -28" fill="none" stroke="#a9b6cc" stroke-width="1.500" stroke-linecap="round"/>')}
 ];
+// ----- Wohnzimmer im Kleiderschrank: Farben und Möbel, je Platz eins. Frei nur ab einer Zahl Pfoten (ab), nie mit einem Rang, denn jede Beförderung bringt genau fünf Kleidungsstücke. -----
+// farben = Variablen aus :root, bild = zusätzlich gezeichnet in #d + Platz, in den Maßen des Raums. immer = so sieht es ohne Auswahl aus.
+// box = Ausschnitt für das kleine Bild im Schrank, vor = was dort außer bild zu sehen ist.
+const RAUM={
+wand:{titel:'Wandfarbe',box:'0 0 112 100',vor:'<rect width="112" height="92" style="fill:var(--wand)"/><rect y="92" width="112" height="8" fill="#b89672"/>'},
+sofa:{titel:'Sofa',box:'476 306 320 182',vor:'<use href="#gsofa"/>'},
+vorhang:{titel:'Vorhänge',box:'378 54 182 304',vor:'<rect x="402" y="72" width="136" height="266" rx="4" fill="#fffaf2"/><path d="M412 82H466V328H412ZM474 82H528V328H474Z" fill="#c5e3ee"/>'},
+teppich:{titel:'Teppich',box:'421 516 373 120',vor:'<use href="#gteppich" clip-path="url(#teppich)"/>'},
+moebel:{titel:'Vor dem Fernseher'},
+haus:{titel:'Nachos Haus',box:'384 342 112 126',vor:'<use href="#ghaus"/>'},
+korb:{titel:'Nachos Körbchen',box:'794 484 112 58',vor:'<use href="#gkorb"/>'}
+};
+const wandF=f=>({wand:f}),sofaF=(a,b,c,d)=>({sofa1:a,sofa2:b,sofa3:c,sofa4:d}),tepF=(a,b)=>({tep1:a,tep2:b}),hausF=(a,b)=>({haus1:a,haus2:b}),korbF=(a,b,c)=>({korb1:a,korb2:b,korb3:c});
+// Die Schals hängen neben der Scheibe (x 412 bis 528), weil der Raum abends nur um die Scheibe herum dunkler wird
+const vorhang=(f,rand,muster='',stange='#6d4a36')=>`<path d="M386 65H552" stroke="${stange}" stroke-width="5" stroke-linecap="round"/>`+[[386,411],[529,552]].map(([a,b])=>`<path d="M${a} 66H${b}V346Q${b-6} 351 ${(a+b)/2} 347T${a} 347Z" fill="${f}" stroke="${rand}" stroke-width="1.500" stroke-linejoin="round"/><path d="M${a+8} 70V344M${a+16} 70V344" stroke="${rand}" stroke-width="1.500" opacity=".6"/>`).join('')+muster;
+const streu=(n,h)=>Array.from({length:n},(_,k)=>[392+k%2*12,82+k*17,k]).flatMap(([x,y,k])=>[[x,y,k],[x+142,y+6,k]]).map(h).join('');
+const teppichStreu=(p,m)=>`<g fill="${p}">`+Array.from({length:21},(_,k)=>`<g transform="translate(${450+k%7*52+(k/7|0)%2*26} ${538+(k/7|0)*38}) rotate(${[-12,10,0][k%3]})">${m}</g>`).join('')+'</g>';
+const imHaus=t=>`<g transform="translate(60.050 -17.700) scale(.85)">${t}</g>`;
+const steht=(t,x=120,y=606)=>`<g transform="translate(${x} ${y})">${t}</g>`;
+const schatten=(b,x=0)=>`<ellipse cx="${x}" cy="0" rx="${b}" ry="8" fill="#4a2a1c" opacity=".35"/>`;
+const pfote=(x,y,m,f)=>`<g transform="translate(${x-14*m} ${y-15*m}) scale(${m})" fill="${f}">${BILD.pfote}</g>`;
+const MOEBEL=[
+{id:'w0',platz:'wand',name:'Wie zu Hause',ab:0,immer:true,farben:wandF('#f7ebdc')},
+{id:'wsalbei',platz:'wand',name:'Salbeigrün',ab:0,farben:wandF('#ccd8c0')},
+{id:'wblau',platz:'wand',name:'Himmelblau',ab:90,farben:wandF('#cfe2ec')},
+{id:'wrose',platz:'wand',name:'Altrosa',ab:200,farben:wandF('#eccac8')},
+{id:'wgelb',platz:'wand',name:'Sonnengelb',ab:380,farben:wandF('#f8dc95')},
+{id:'wstreifen',platz:'wand',name:'Streifen\u00ADtapete',ab:520,farben:wandF('url(#tstreifen)')},
+{id:'wherzen',platz:'wand',name:'Herzchen\u00ADtapete',ab:680,farben:wandF('url(#therzen)')},
+{id:'wpfoten',platz:'wand',name:'Pfoten\u00ADtapete',ab:950,farben:wandF('url(#tpfoten)')},
+{id:'s0',platz:'sofa',name:'Wie zu Hause',ab:0,immer:true,farben:sofaF('#8f8d8a','#a5a39f','#b3b1ac','#86847f')},
+{id:'ssenf',platz:'sofa',name:'Senfgelb',ab:0,farben:sofaF('#b98a2c','#d3a33d','#dfb254','#a0741d')},
+{id:'sbeere',platz:'sofa',name:'Beere',ab:65,farben:sofaF('#8a2b52','#a83c68','#b84d78','#6f1f40')},
+{id:'sblau',platz:'sofa',name:'Nachtblau',ab:160,farben:sofaF('#2c4569','#3d5b85','#4b6b97','#203350')},
+{id:'srosa',platz:'sofa',name:'Zuckerwatte',ab:330,farben:sofaF('#dc8fa8','#efaabf','#f6bdce','#c67490')},
+{id:'sleder',platz:'sofa',name:'Cognac\u00ADleder',ab:540,farben:sofaF('#8a4b28','#a65e35','#b56d42','#6e391c')},
+{id:'ssamt',platz:'sofa',name:'Herzoglicher Samt',ab:1000,farben:sofaF('#54307a','#6d4396','#7d53a6','#d4a63a')},
+{id:'vleinen',platz:'vorhang',name:'Leinen',ab:0,bild:vorhang('#fffaf0','#cdbba3')},
+{id:'vbeere',platz:'vorhang',name:'Beere',ab:105,bild:vorhang('#a83c68','#7a1f45')},
+{id:'vpunkte',platz:'vorhang',name:'Punkte',ab:250,bild:vorhang('#74bdbb','#3f8583',streu(16,([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`))},
+{id:'vsterne',platz:'vorhang',name:'Sternen\u00ADhimmel',ab:500,bild:vorhang('#2c3a6e','#1b2650',streu(16,([x,y])=>`<path d="${STERN}" transform="translate(${x} ${y}) scale(.38)" fill="#ffe08a"/>`),'#c98a10')},
+{id:'vsamt',platz:'vorhang',name:'Theater\u00ADsamt',ab:850,bild:vorhang('#b3202f','#7d101d',[[386,411],[529,552]].map(([a,b])=>`<path d="M${a} 236H${b}" stroke="#ffc531" stroke-width="6"/><path d="M${a+1} 343H${b-1}" stroke="#ffc531" stroke-width="6" stroke-dasharray="3 1.500"/>`).join(''),'#c98a10')},
+{id:'t0',platz:'teppich',name:'Wie zu Hause',ab:0,immer:true,farben:tepF('#d9cfc4','#c2b5a7')},
+{id:'tsalbei',platz:'teppich',name:'Salbeigrün',ab:0,farben:tepF('#b4c6a6','#8fa680')},
+{id:'tstreif',platz:'teppich',name:'Ringel',ab:140,farben:tepF('#fffaf0','#fffaf0'),bild:'<path d="M443 520V632M479 520V632M515 520V632M551 520V632M587 520V632M623 520V632M659 520V632M695 520V632M731 520V632M767 520V632" stroke="#c93b5f" stroke-width="17"/>'},
+{id:'therz',platz:'teppich',name:'Herzen',ab:300,farben:tepF('#f3c3cd','#f3c3cd'),bild:teppichStreu('#c93b5f',`<path d="${HERZCHEN}" transform="scale(1 .7)"/>`)},
+{id:'tpfote',platz:'teppich',name:'Pfoten',ab:620,farben:tepF('#4f6f8f','#4f6f8f'),bild:teppichStreu('#e8eef3',`<g transform="translate(-14 -10) scale(1 .7)">${BILD.pfote}</g>`)},
+{id:'tregen',platz:'teppich',name:'Regenbogen',ab:1050,farben:tepF('#fff6e8','#fff6e8'),bild:'<g fill="none" stroke-width="13">'+[500,640,780].map(x=>[['#d9515a',88],['#f0954a',74],['#f5cd55',60],['#7fb873',46],['#5b9ecb',32],['#8d6bb3',18]].map(([f,q])=>`<ellipse cx="${x}" cy="632" rx="${q}" ry="${q*.9}" stroke="${f}"/>`).join('')).join('')+'</g>'},
+{id:'msack',platz:'moebel',name:'Sitzsack',ab:0,bild:steht(schatten(74)+'<path d="M-70 -6Q-84 -44 -48 -72Q-34 -104 0 -106Q34 -104 46 -74Q84 -46 70 -6Q0 8 -70 -6Z" fill="#4f9c9c" stroke="#2f6d6d" stroke-width="2" stroke-linejoin="round"/><path d="M0 -106Q-26 -70 -34 -4M0 -106Q28 -68 34 -4" fill="none" stroke="#2f6d6d" stroke-width="2"/><path d="M-46 -62Q0 -40 45 -64Q30 -92 0 -92T-46 -62Z" fill="#74bdbb"/><path d="M-6 -106Q0 -116 6 -106" fill="none" stroke="#2f6d6d" stroke-width="4" stroke-linecap="round"/>')},
+{id:'mpalme',platz:'moebel',name:'Palme',ab:40,bild:steht(schatten(38)+'<path d="M-3 -46Q-9 -100 2 -140" fill="none" stroke="#8a6238" stroke-width="9" stroke-linecap="round"/><path d="M-5 -66L4 -70M-6 -86L3 -90M-5 -106L4 -110M-2 -124L6 -128" stroke="#694824" stroke-width="2"/><g fill="#4d8a4a" stroke="#356b36" stroke-width="1.500" stroke-linejoin="round"><path d="M2 -140Q-34 -178 -72 -132Q-40 -148 2 -140Z"/><path d="M2 -140Q40 -178 74 -128Q42 -148 2 -140Z"/><path d="M2 -140Q-40 -146 -58 -96Q-32 -124 2 -140Z"/><path d="M2 -140Q42 -144 58 -92Q32 -124 2 -140Z"/><path d="M2 -140Q-24 -186 -44 -186Q-22 -166 2 -140Z"/><path d="M2 -140Q26 -188 48 -182Q24 -166 2 -140Z"/></g><path d="M-32 -48H32L25 0H-25Z" fill="#d9774f" stroke="#a9532f" stroke-width="1.500"/><rect x="-36" y="-54" width="72" height="13" rx="4" fill="#e88c62" stroke="#a9532f" stroke-width="1.500"/>')},
+{id:'msessel',platz:'moebel',name:'Ohren\u00ADsessel',ab:190,bild:steht(schatten(72)+'<path d="M-48 -18L-54 0M48 -18L54 0" stroke="#5a2f22" stroke-width="8" stroke-linecap="round"/><g fill="#c98a3a" stroke="#8d5a1c" stroke-width="2" stroke-linejoin="round"><path d="M-48 -60Q-68 -130 -52 -156Q0 -176 52 -156Q68 -130 48 -60Z"/><path d="M-52 -156Q-72 -150 -70 -118Q-68 -92 -50 -84ZM52 -156Q72 -150 70 -118Q68 -92 50 -84Z" fill="#b87928"/><rect x="-50" y="-68" width="100" height="32" rx="12" fill="#dba354"/><path d="M-50 -40H50V-14H-50Z"/><path d="M-46 -14H-66Q-72 -50 -74 -72Q-72 -88 -58 -86Q-46 -84 -46 -70ZM46 -14H66Q72 -50 74 -72Q72 -88 58 -86Q46 -84 46 -70Z" fill="#b87928"/></g><g fill="#8d5a1c"><circle cx="-22" cy="-134" r="3"/><circle cy="-138" r="3"/><circle cx="22" cy="-134" r="3"/><circle cx="-11" cy="-112" r="3"/><circle cx="11" cy="-112" r="3"/></g>')},
+{id:'mlampe',platz:'moebel',name:'Stehlampe',ab:350,licht:'<circle cx="222" cy="436" r="120" fill="url(#warm)" opacity=".85"/><path d="M196 412H248L264 456H180Z" fill="#fff0c2"/>',bild:steht(schatten(32)+'<path d="M0 -4V-150" stroke="#2b2325" stroke-width="5"/><path d="M-26 -2Q0 -16 26 -2Z" fill="#2b2325"/><path d="M-26 -194H26L42 -150H-42Z" fill="#f3d9a4" stroke="#b88a35" stroke-width="2" stroke-linejoin="round"/><path d="M22 -150V-128" stroke="#b88a35" stroke-width="2"/><circle cx="22" cy="-126" r="3" fill="#b88a35"/>',222)},
+{id:'mklavier',platz:'moebel',name:'Klavier',ab:800,bild:steht(schatten(92)+'<g stroke="#1b1619" stroke-width="2" stroke-linejoin="round"><path d="M-84 -148H84V-2H-84Z" fill="#3a2f33"/><path d="M-90 -156H90V-144H-90Z" fill="#4c3e43"/><path d="M-72 -134H72V-92H-72Z" fill="#473a3f"/><path d="M-72 -48H72V-10H-72Z" fill="#312729"/><path d="M-94 -78H94V-56H-94Z" fill="#4c3e43"/><path d="M-90 -56H-78V-2H-90ZM78 -56H90V-2H78Z" fill="#4c3e43"/></g><path d="M-82 -78H82V-66H-82Z" fill="#fffaf0"/><path d="M-70 -78V-66M-58 -78V-66M-46 -78V-66M-34 -78V-66M-22 -78V-66M-10 -78V-66M2 -78V-66M14 -78V-66M26 -78V-66M38 -78V-66M50 -78V-66M62 -78V-66M74 -78V-66" stroke="#b9aca0" stroke-width="1.200"/><path d="M-70 -78V-71M-58 -78V-71M-34 -78V-71M-22 -78V-71M-10 -78V-71M14 -78V-71M26 -78V-71M50 -78V-71M62 -78V-71" stroke="#1b1619" stroke-width="5"/><path d="M-26 -118L0 -114 26 -118V-88L0 -84 -26 -88Z" fill="#fffaf0" stroke="#b9aca0" stroke-width="1.500"/><path d="M0 -114V-84" stroke="#b9aca0" stroke-width="1.500"/>'+pfote(-13,-101,.55,'#3b1230')+pfote(13,-101,.55,'#3b1230'))},
+{id:'mthron',platz:'moebel',name:'Hundethron',ab:1150,bild:steht(schatten(72)+'<path d="M-50 -20V0M50 -20V0" stroke="#a86a00" stroke-width="12" stroke-linecap="round"/><g stroke="#a86a00" stroke-width="2.500" stroke-linejoin="round"><path d="M-50 -30V-150Q-50 -176 -26 -170Q-14 -194 0 -194T26 -170Q50 -176 50 -150V-30Z" fill="#ffc531"/><path d="M-38 -56V-144Q0 -176 38 -144V-56Z" fill="#a8233c"/><rect x="-50" y="-66" width="100" height="26" rx="11" fill="#c93b5f"/><path d="M-58 -42H58V-16H-58Z" fill="#ffc531"/><path d="M-68 -16V-84Q-68 -94 -59 -94T-50 -84V-16ZM68 -16V-84Q68 -94 59 -94T50 -84V-16Z" fill="#ffd75e"/><circle cx="-59" cy="-98" r="9" fill="#ffd75e"/><circle cx="59" cy="-98" r="9" fill="#ffd75e"/><circle cx="-46" cy="-172" r="8" fill="#ffd75e"/><circle cx="46" cy="-172" r="8" fill="#ffd75e"/></g>'+pfote(0,-112,1.7,'#ffd75e')+`<path d="${HERZCHEN}" transform="translate(0 -182) scale(.6)" fill="#c93b5f"/><g fill="#c93b5f"><circle cx="-34" cy="-29" r="4"/><circle cy="-29" r="4"/><circle cx="34" cy="-29" r="4"/></g>`)},
+{id:'h0',platz:'haus',name:'Wie immer',ab:0,immer:true,farben:hausF('#93877f','#6f625c')},
+{id:'hrot',platz:'haus',name:'Rot',ab:0,farben:hausF('#c04a42','#fff3e4')},
+{id:'hblau',platz:'haus',name:'Strandhaus',ab:120,farben:hausF('#8fbfd8','#f7f3ea'),bild:imHaus('<path d="M398 508V562M496 508V562M404 520H410M484 520H490" stroke="#fff" stroke-width="2" opacity=".6"/><g transform="translate(447 476) scale(.7)"><circle r="11" fill="none" stroke="#fff" stroke-width="7"/><path d="M0 -14.500V-7.500M0 7.500V14.500M-14.500 0H-7.500M7.500 0H14.500" stroke="#d22f3f" stroke-width="7"/></g>')},
+{id:'hkuchen',platz:'haus',name:'Lebkuchen\u00ADhaus',ab:420,farben:hausF('#b06a34','#7a4019'),bild:imHaus('<path d="M392 501Q399 508 405 490Q412 496 416 480Q424 486 428 469Q437 475 447 453Q457 475 466 469Q470 486 478 480Q482 496 489 490Q495 508 502 501" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M409 560V528Q409 492 447 492T485 528V560" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round"/><g stroke="#fff" stroke-width="1.500"><circle cx="404" cy="524" r="3.500" fill="#e8436b"/><circle cx="404" cy="544" r="3.500" fill="#74bdbb"/><circle cx="490" cy="524" r="3.500" fill="#ffc531"/><circle cx="490" cy="544" r="3.500" fill="#e8436b"/></g>')},
+{id:'hpalast',platz:'haus',name:'Palast',ab:1100,farben:hausF('#efd07a','#8a5fb0'),bild:imHaus(`<path d="M434 445L431 428 440 435 447 424 454 435 463 428 460 445Z" fill="#ffc531" stroke="#a86a00" stroke-width="1.500" stroke-linejoin="round"/><path d="M409 562V528Q409 492 447 492T485 528V562" fill="none" stroke="#a86a00" stroke-width="3.500"/><path d="${HERZCHEN}" transform="translate(447 477) scale(.7)" fill="#c93b5f"/>`)},
+{id:'k0',platz:'korb',name:'Wie immer',ab:0,immer:true,farben:korbF('#7b716c','#5f5651','#e9ddcb')},
+{id:'krosa',platz:'korb',name:'Rosa',ab:0,farben:korbF('#e58fa9','#c56f8b','#fff0f3')},
+{id:'kgruen',platz:'korb',name:'Türkis',ab:215,farben:korbF('#4f9c9c','#357474','#e2f1ee')},
+{id:'kpunkte',platz:'korb',name:'Gepunktet',ab:480,farben:korbF('#d23c46','#a32632','#fffaf0'),bild:'<g fill="#fff">'+[[808,518],[821,524],[835,528],[850,529],[865,528],[879,524],[892,518]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')+'</g>'},
+{id:'kgold',platz:'korb',name:'Prinzessin',ab:750,farben:korbF('#ffc531','#c98a10','#c79ae0'),bild:`<path d="M803 528Q850 538 897 528" fill="none" stroke="#a86a00" stroke-width="3"/>`+[[818,520],[850,525],[882,520]].map(([x,y],k)=>`<path d="${HERZCHEN}" transform="translate(${x} ${y}) scale(.45)" fill="${k===1?'#c93b5f':'#6d3f8c'}"/>`).join('')}
+];
 const CKEY='glas-kleider';
 let kleid={an:{},gesehen:[]};
 if(!probe)try{kleid={...kleid,...JSON.parse(localStorage.getItem(CKEY))}}catch{}
 const kleidMerken=()=>{if(!probe)try{localStorage.setItem(CKEY,JSON.stringify(kleid))}catch{}};
 const abWann=x=>x.rang?RANG[x.rang].ab:x.ab;
 const frei=x=>x.rang?kar.rang>=x.rang:pfoten()>=x.ab;
-const traegt=p=>KLEIDER.find(x=>x.platz===p&&x.id===kleid.an[p]&&frei(x));
+const ALLES=[...KLEIDER,...MOEBEL];
+const traegt=p=>ALLES.find(x=>x.platz===p&&x.id===kleid.an[p]&&frei(x))||MOEBEL.find(x=>x.platz===p&&x.immer);
+const neues=l=>l.filter(x=>!x.immer&&frei(x)&&!kleid.gesehen.includes(x.id));
 const anziehen=()=>{
   for(const p in PLATZ){const x=traegt(p);$('n'+p).innerHTML=x?x.bild:''}
   $('szene').classList.toggle('hut',!!traegt('hut'));
-  $('schrankneu').hidden=!KLEIDER.some(x=>frei(x)&&!kleid.gesehen.includes(x.id));
+  $('schrankneu').hidden=!neues(ALLES).length;
+  einrichten();
+};
+let eingerichtet='';
+const einrichten=()=>{ // Farben und Möbel ins Wohnzimmer, nur wenn sich etwas geändert hat
+  const da=Object.keys(RAUM).map(p=>[p,traegt(p)]),stand=da.map(([,x])=>x?x.id:'').join();
+  if(stand===eingerichtet)return;eingerichtet=stand;
+  for(const[p,x]of da){
+    if(x&&x.farben)for(const n in x.farben)document.documentElement.style.setProperty('--'+n,x.farben[n]);
+    if($('d'+p))$('d'+p).innerHTML=x&&x.bild||'';
+    if(p==='moebel')$('moebellicht').innerHTML=x&&x.licht||'';
+  }
+};
+const vorschauen=()=>{ // Bild vom ganzen Wohnzimmer: eine Kopie ohne ids. Was die Seite gerade ausblendet (andere Jahreszeit, Baum), fliegt raus, denn im Dialog gelten die Regeln von #szene nicht.
+  const stil=getComputedStyle($('szene'));
+  ['--h1','--h2','--b1','--b2','--krone','--sonne','--sonnenfarbe','--dunkel','--stern'].forEach(n=>$('vorschau').style.setProperty(n,stil.getPropertyValue(n)));
+  $('vorschau').replaceChildren(...['zimmer','vorn'].map(i=>{
+    const alt=$(i),neu=alt.cloneNode(true),a=alt.querySelectorAll('*'),n=neu.querySelectorAll('*');
+    const weg=[...n].filter((e,k)=>{if(e.dataset.s)e.style.display='inline';return getComputedStyle(a[k]).display==='none'||['wetter','feuer','flug'].includes(e.id)});
+    weg.forEach(e=>e.remove());[neu,...neu.querySelectorAll('[id]')].forEach(e=>e.removeAttribute('id'));return neu}));
+  $('vorschau').setAttribute('aria-label','Unser Wohnzimmer. '+Object.keys(RAUM).map(p=>[RAUM[p].titel,traegt(p)]).filter(([,x])=>x).map(([t,x])=>t+': '+x.name.replace(/\u00AD/g,'')).join(', '));
 };
 const spiegeln=()=>{ // Kopie der sitzenden Nacho ohne ids, sonst gäbe es sie doppelt
   const sitz=$('nsitz').cloneNode(true),kopf=$('nkopf').cloneNode(true);
@@ -969,26 +1073,36 @@ const spiegeln=()=>{ // Kopie der sitzenden Nacho ohne ids, sonst gäbe es sie d
   const an=Object.keys(PLATZ).map(traegt).filter(Boolean).map(x=>x.name);
   $('spiegel').setAttribute('aria-label',an.length?'Nacho trägt: '+an.join(', '):'Nacho trägt gerade nichts');
 };
-$('schrank').onclick=()=>{
-  const neu=KLEIDER.filter(x=>frei(x)&&!kleid.gesehen.includes(x.id));
-  $('kliste').replaceChildren(...Object.entries(PLATZ).flatMap(([p,titel])=>{
-    const h=document.createElement('h3'),f=document.createElement('div');h.textContent=titel;f.className='faecher';
-    f.append(...KLEIDER.filter(x=>x.platz===p).sort((a,b)=>abWann(a)-abWann(b)).map(x=>{
+let imRaum=false; // welcher Reiter offen ist: Nacho oder Wohnzimmer
+const einraeumen=()=>{
+  const liste=imRaum?MOEBEL:KLEIDER,neu=neues(liste),zeigen=()=>imRaum?vorschauen():spiegeln();
+  $('kliste').replaceChildren(...Object.entries(imRaum?RAUM:PLATZ).flatMap(([p,art])=>{
+    const h=document.createElement('h3'),f=document.createElement('div');h.textContent=art.titel||art;f.className='faecher';
+    f.append(...liste.filter(x=>x.platz===p).sort((a,b)=>abWann(a)-abWann(b)).map(x=>{
       const b=document.createElement('button'),da=frei(x);b.type='button';b.disabled=!da;
-      b.innerHTML=(neu.includes(x)?'<i>Neu</i>':'')+`<svg class="wach" aria-hidden="true">${x.bild}</svg><span>${da?x.name:x.rang?(x.rang===kar.rang+1?'Nächster Rang':'Späterer Rang'):`Ab ${x.ab} Pfoten`}</span>`;
-      if(da){b.setAttribute('aria-pressed',traegt(p)===x);
-        b.onclick=()=>{kleid.an[p]=traegt(p)===x?'':x.id;kleidMerken();anziehen();spiegeln();
-          f.querySelectorAll('[aria-pressed]').forEach(y=>y.setAttribute('aria-pressed',y===b&&kleid.an[p]===x.id))}}
+      b.innerHTML=(neu.includes(x)?'<i>Neu</i>':'')+`<svg class="wach" aria-hidden="true"${art.box?` viewBox="${art.box}"`:''}>${art.vor||''}${p==='teppich'?`<g clip-path="url(#teppich)">${x.bild||''}</g>`:x.bild||''}</svg><span>${da?x.name:x.rang?(x.rang===kar.rang+1?'Nächster Rang':'Späterer Rang'):`Ab ${x.ab} Pfoten`}</span>`;
+      const v=b.querySelector('svg');for(const n in x.farben)v.style.setProperty('--'+n,x.farben[n]);
+      if(da){b.dataset.id=x.id;b.setAttribute('aria-pressed',traegt(p)===x);
+        b.onclick=()=>{kleid.an[p]=traegt(p)===x?'':x.id;kleidMerken();anziehen();zeigen();const an=traegt(p);
+          f.querySelectorAll('[aria-pressed]').forEach(y=>y.setAttribute('aria-pressed',!!an&&y.dataset.id===an.id))}}
       return b}));
     return[h,f]}));
-  $('kinfo').textContent=KLEIDER.every(frei)?'Der Schrank ist voll. Nacho hat trotzdem nichts anzuziehen.':'Jede Beförderung bringt fünf neue Sachen. Einzelne gibt es auch zwischendurch für Pfoten.';
-  kleid.gesehen.push(...neu.map(x=>x.id));kleidMerken();anziehen();spiegeln();
-  $('k').showModal();$('kliste').querySelectorAll('svg').forEach(v=>{const b=v.getBBox();v.setAttribute('viewBox',`${b.x-3} ${b.y-3} ${b.width+6} ${b.height+6}`)}); // erst sichtbar lässt sich messen
-  $('k').firstElementChild.scrollTop=0;$('kkopf').focus({preventScroll:true});nacho();
+  $('kinfo').textContent=imRaum?(MOEBEL.every(frei)?'Mehr passt nicht ins Wohnzimmer. Nacho hat alles probegelegen.':'Neue Farben und Möbel gibt es für Pfoten. Schleppen musst du nichts.')
+    :KLEIDER.every(frei)?'Der Schrank ist voll. Nacho hat trotzdem nichts anzuziehen.':'Jede Beförderung bringt fünf neue Sachen. Einzelne gibt es auch zwischendurch für Pfoten.';
+  kleid.gesehen.push(...neu.map(x=>x.id));kleidMerken();anziehen();zeigen();
+  $('spiegel').toggleAttribute('hidden',imRaum);$('knips').hidden=imRaum;$('vorschau').toggleAttribute('hidden',!imRaum);
+  $('kzu').textContent=imRaum?'Fertig eingerichtet':'Fertig angezogen';
+  [['kleiderreiter',!imRaum,KLEIDER],['raumreiter',imRaum,MOEBEL]].forEach(([i,an,l])=>{$(i).setAttribute('aria-pressed',an);$(i).querySelector('b').hidden=!neues(l).length});
+  if(!$('k').open)$('k').showModal();
+  $('kliste').querySelectorAll('svg:not([viewBox])').forEach(v=>{const b=v.getBBox();v.setAttribute('viewBox',`${b.x-3} ${b.y-3} ${b.width+6} ${b.height+6}`)}); // erst sichtbar lässt sich messen
+  $('k').firstElementChild.scrollTop=0;
 };
+$('schrank').onclick=()=>{imRaum=false;einraeumen();$('kkopf').focus({preventScroll:true});nacho()};
+$('kleiderreiter').onclick=()=>{imRaum=false;einraeumen()};
+$('raumreiter').onclick=()=>{imRaum=true;einraeumen()};
 $('kzu').onclick=()=>$('k').close();
 $('k').onclick=e=>{if(e.target===$('k'))$('k').close()};
-$('k').addEventListener('close',()=>{nacho();setTimeout(befoerdern,600);frisch()});
+$('k').addEventListener('close',()=>{$('vorschau').replaceChildren();nacho();setTimeout(befoerdern,600);frisch()});
 
 // ----- Nacho-Foto: Der Spiegel wird zum Bild mit Datum und Kleidung. wa.me nimmt keine Bilder an, deshalb verschickt es das Teilen-Menü des Handys. Ohne das lässt es sich speichern. -----
 const alsBild=async()=>{ // liefert ein JPEG, 1080 x 1290
@@ -1302,7 +1416,7 @@ const ansagen=async(text='<b>Ein alter Zettel!</b> Den kennst du schon. Stimmt a
   removeEventListener('click',fertig);redet=false;m.classList.remove('redet');b.textContent='';
 };
 // ----- Nacho meldet Neues, einmal nach dem Update. Nur wenn es wirklich etwas zu entdecken gibt: nr um 1 erhöhen und text ändern. Bei kleinen Korrekturen beides lassen. -----
-const NEUES={nr:2,text:'Das Glas steht jetzt in unserem Wohnzimmer. Wisch mal nach links und rechts!'};
+const NEUES={nr:3,text:'Du darfst jetzt unser Wohnzimmer umräumen! Farben und Möbel liegen in meinem Kleiderschrank.'};
 const NKEY='glas-neues';
 let meldet=false;
 const gemeldet=()=>{try{return +localStorage.getItem(NKEY)||0}catch{return NEUES.nr}};
