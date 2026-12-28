@@ -75,7 +75,7 @@ main[data-zeit=nacht].nix #status{background:#fff3df;color:var(--ink);box-shadow
 .lampe #lampenschein,.tv #tvbild,.ny #nylicht,.baum #baumlicht{opacity:1}
 .leuchtband{stroke:#e9e2d6}
 main.ohnebaum .weihnacht{display:none}
-main[data-platz=haus] :is(#nsitz,#nlieg,#nschatten){opacity:0}
+main[data-platz=haus] :is(#nsitz,#nlieg,#nschatten,#nhals .haengt){opacity:0}
 main[data-platz=haus] #nkopf{transform:translate(0,-40px)}
 #wege{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
 #leiste #wege button{flex:1;max-width:150px;margin:0;padding:6px 4px}
@@ -699,22 +699,22 @@ vor+='<path d="M652 226V160H656V146H660V134H664L666 108 668 134H672V146H676V160H
 for(let y=150;y<222;y+=6)for(const x of [661,665,669,740,745])if(z()<.75)licht+=`<rect x="${x}" y="${y}" width="2" height="3"/>`;
 $('hinten').innerHTML=hin;$('vorne').innerHTML=vor;$('nylicht').innerHTML=licht;
 }
-const wege=[...$('wege').children],blickZu=i=>$('raum').offsetWidth/1180*(195+i*395)-$('rahmen').clientWidth/2;
+const wege=[...$('wege').children],blickZu=i=>{const b=$('raum').offsetWidth,w=$('rahmen').clientWidth;return Math.max(0,Math.min(b/1180*(195+i*395)-w/2,b-w))}; // nie weiter, als sich scrollen lässt
 wege.forEach(b=>b.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 28 29" role="img" aria-label="Hier ist Nacho">${BILD.pfote}</svg>`));
 let blick=1,raumBreit=0;
 const umschauen=i=>$('rahmen').scrollTo({left:blickZu(i),behavior:ruhig.matches?'auto':'smooth'});
-const blickZeigen=()=>{const d=[0,1,2].map(i=>Math.abs(blickZu(i)-$('rahmen').scrollLeft));blick=d.indexOf(Math.min(...d));wege.forEach((b,i)=>b.setAttribute('aria-current',i===blick))};
+const blickZeigen=()=>{const d=[0,1,2].map(i=>Math.abs(blickZu(i)-$('rahmen').scrollLeft));blick=d[1]===Math.min(...d)?1:d.indexOf(Math.min(...d));wege.forEach((b,i)=>b.setAttribute('aria-current',i===blick))};
 wege.forEach((b,i)=>b.onclick=()=>umschauen(i));
 $('rahmen').addEventListener('scroll',blickZeigen,{passive:true});
 const ausrichten=()=>{const w=$('rahmen').clientWidth;if(w===raumBreit)return;raumBreit=w;$('rahmen').scrollLeft=blickZu(blick);blickZeigen()}; // nur bei neuer Breite, sonst springt es, wenn Safari seine Leiste einklappt
 addEventListener('resize',ausrichten);ausrichten();
-const hin=e=>$(e).scrollIntoView({block:'center',behavior:ruhig.matches?'auto':'smooth'});
+const hin=(e,block='center')=>$(e).scrollIntoView({block,behavior:ruhig.matches?'auto':'smooth'});
 for(const [id,name,k,tu] of [
   ['rtv','Fernseher an oder aus',[10,184,168,104],()=>$('szene').classList.toggle('tv')],
   ['rspiegel','Spiegel: Nachos Kleiderschrank',[284,162,100,300],()=>$('schrank').click()],
   ['rlampe','Deckenlampe an oder aus',[540,0,104,70],()=>$('szene').classList.toggle('lampe')],
   ['rbild','New York beleuchten',[556,96,220,142],()=>$('szene').classList.toggle('ny')],
-  ['rwand','Zur Pinnwand mit deinen Zetteln',[804,138,132,128],()=>hin('wand')],
+  ['rwand','Zur Pinnwand mit deinen Zetteln',[804,138,132,128],()=>hin('wand','start')],
   ['rtanne','Lichter am Weihnachtsbaum',[932,184,118,310],()=>$('szene').classList.toggle('baum')],
   ['rregal','Deine Urkunden',[1058,164,118,70],()=>kar.rang?urkunde(kar.rang):hin('karte')],
   ['rhaus','Nacho in ihr Haus schicken',[397,363,87,99],()=>schicken('haus')],
@@ -1442,8 +1442,8 @@ const gemerkt=()=>{if(!probe)try{localStorage.setItem(NKEY,NEUES.nr)}catch{}};
 const melden=async(test=false)=>{
   if(!test&&(probe||gemeldet()>=NEUES.nr))return;
   if(!test&&!auf.length)return gemerkt(); // noch kein Zettel gezogen: Für sie ist sowieso alles neu
-  const k=$('nkopf').getBoundingClientRect();
-  if(meldet||zieht||spielt||kraulUhr>0||offen()||document.hidden||blick!==1||k.top<90||k.bottom>innerHeight){if(!test)setTimeout(melden,2000);return}
+  const r=$('raum').getBoundingClientRect(),kopf=y=>r.top+r.height*y/640; // Nachos Kopf auf der Couch reicht im Raum etwa von 312 bis 390, darüber braucht die Blase Platz
+  if(meldet||zieht||spielt||kraulUhr>0||offen()||document.hidden||blick!==1||kopf(312)<250||kopf(390)>innerHeight){if(!test)setTimeout(melden,2000);return}
   meldet=true;gemerkt();nacho();
   try{await geh('couch');await ansagen('<b>Hier ist was Neues!</b> '+NEUES.text,11000)}catch{}
   meldet=false;nacho();setTimeout(befoerdern,600);if(faellig)frisch();
@@ -1458,7 +1458,7 @@ const nochmal=async()=>{
       const x=100+Math.random()*160;
       await lauf(p,[{transform:`translate(${x}px,342px) rotate(-12deg)`,opacity:0},{transform:`translate(${x}px,325px) rotate(-6deg)`,opacity:1,offset:.25},{transform:'translate(180px,190px) rotate(10deg)',opacity:1,offset:.6},{transform:'translate(180px,10px) rotate(0deg)',opacity:1}],{duration:950,delay:260,easing:'ease-in-out'});
     }
-    while(meldet)await warte(50);
+    while(meldet||spielt)await warte(50); // erst zu Ende spielen, sonst rennt sie über dem Sofa weiter
     await geh('couch');
     await ansagen();
     if(p)von=p.getBoundingClientRect();
