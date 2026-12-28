@@ -226,6 +226,8 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <g fill="#5a2f22"><circle cx="294" cy="172" r="7"/><circle cx="374" cy="172" r="7"/><path d="M286 194V182H300Q310 164 334 164T368 182H382V194Z"/><path d="M288 192H380V464H288Z"/></g>
 <rect x="299" y="203" width="70" height="244" fill="url(#spiegelglas)" stroke="#7b4835" stroke-width="3"/><path d="M301 330L367 226V262L301 368ZM301 386L367 282V290L301 398Z" fill="#fff" opacity=".45"/>
 <path d="M299 210Q334 250 369 210" fill="none" stroke="#fff" stroke-width="1.500"/><g id="kettensterne" fill="#fffdf4" stroke="#c9b48e" stroke-width=".8"></g>
+<!-- Nachos Haus: an der Wand unter dem Fenster, hinter Pflanze und Sofa -->
+<g transform="translate(60.050 -17.700) scale(.85)"><ellipse cx="447" cy="562" rx="54" ry="6" fill="#4a2a1c" opacity=".4"/><path d="M398 562V494L447 452 496 494V562Z" fill="#93877f"/><path d="M390 498L447 446 504 498" fill="none" stroke="#6f625c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M409 562V528Q409 492 447 492T485 528V562Z" fill="#40322f"/><path d="M409 562Q447 542 485 562Z" fill="#e9ddcb"/></g>
 <ellipse cx="376" cy="496" rx="20" ry="4" fill="#4a2a1c" opacity=".35"/><path d="M376 470Q374 430 376 396" stroke="#6d5a3c" stroke-width="3" fill="none"/>
 <g stroke="#e8e6b4" stroke-width="2.500" fill="#47714b"><path d="M376 456Q346 452 344 426Q370 426 376 456Z"/><path d="M376 446Q398 436 397 412Q376 418 376 446Z"/><path d="M376 424Q352 414 354 388Q376 394 376 424Z"/><path d="M376 414Q396 400 390 376Q372 386 376 414Z"/></g><path d="M360 464H392L388 496H364Z" fill="#4d5962"/>
 
@@ -267,8 +269,6 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <path d="M688 352L676 402Q706 412 722 400L728 356Q706 344 688 352Z" fill="#5a565c"/>
 <path d="M486 402Q480 350 504 336Q530 322 556 338Q576 356 574 404Q580 438 562 446Q548 440 536 450Q520 440 508 448Q486 446 486 402Z" fill="#2f6f55"/><path d="M500 352Q516 364 508 390T514 436M524 342Q538 362 530 392T540 438M548 344Q562 372 552 398T560 434M492 398Q504 404 502 430" fill="none" stroke="#235642" stroke-width="4" stroke-linecap="round"/><path d="M512 346Q524 360 520 384M538 348Q548 366 543 388" fill="none" stroke="#4d9474" stroke-width="3" stroke-linecap="round"/>
 <g clip-path="url(#teppich)"><rect x="425" y="520" width="365" height="112" fill="#d9cfc4"/><g id="boegen" fill="none" stroke="#c2b5a7" stroke-width="3"></g></g>
-<!-- Nachos Haus -->
-<ellipse cx="447" cy="562" rx="54" ry="6" fill="#4a2a1c" opacity=".4"/><path d="M398 562V494L447 452 496 494V562Z" fill="#93877f"/><path d="M390 498L447 446 504 498" fill="none" stroke="#6f625c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M409 562V528Q409 492 447 492T485 528V562Z" fill="#40322f"/><path d="M409 562Q447 542 485 562Z" fill="#e9ddcb"/>
 
 <!-- Rechts: Hängeschrank, Pinnwand, Baum, Essplatz -->
 <rect x="806" y="140" width="128" height="124" rx="4" fill="#8f5a3a"/><rect x="813" y="147" width="114" height="110" fill="#d8a473"/><g id="kleinwand"></g>
@@ -692,7 +692,7 @@ for(const [id,name,k,tu] of [
   ['rwand','Zur Pinnwand mit deinen Zetteln',[804,138,132,128],()=>hin('wand')],
   ['rtanne','Lichter am Weihnachtsbaum',[932,184,118,310],()=>$('szene').classList.toggle('baum')],
   ['rregal','Deine Urkunden',[1058,164,118,70],()=>kar.rang?urkunde(kar.rang):hin('karte')],
-  ['rhaus','Nacho in ihr Haus schicken',[396,448,102,116],()=>schicken('haus')],
+  ['rhaus','Nacho in ihr Haus schicken',[397,363,87,99],()=>schicken('haus')],
   ['rkorb','Nacho in ihr Körbchen schicken',[798,486,106,50],()=>schicken('korb')]]){
   const b=document.createElement('button');b.id=id;b.type='button';b.setAttribute('aria-label',name);b.onclick=tu;lege(b,k);$('glas').before(b)}
 lege($('glas'),[532,358,156,206]);lege($('leckerli'),[706,562,60,44]);lege($('ballspiel'),[561,592,50,48]);
@@ -1033,7 +1033,7 @@ $('f').addEventListener('close',()=>{URL.revokeObjectURL($('fbild').src);$('fbil
 // Nacho bleibt wach, bis der frisch gezogene Zettel wieder zu ist, oder solange sie gestreichelt wird
 let kraulUhr=0,herzNr=0,spielt=false,feuerAn=false,nochEins=null;
 // Nachos Plätze: x, y im Raum und Größe. Gemessen wird bei ihr in den alten Maßen, dort sitzt sie bei 61,466. boden = Spielfläche vor dem Tisch.
-const ORT={couch:[731,432,.8],haus:[447,562,.62],korb:[850,514,.74],boden:[450,619.2,.8]};
+const ORT={couch:[731,432,.8],haus:[440,460,.53],korb:[850,514,.74],boden:[450,619.2,.8]};
 let heim=Math.random()<.5?'couch':Math.random()<.5?'haus':'korb',geschickt=false; // wo sie heute liegt, wenn kein Zettel wartet
 const soll=()=>feuerAn||zieht||meldet||!geschickt&&naechster()>=0?'couch':heim;
 let ort='couch',ziel='couch',zug=Promise.resolve();
@@ -1042,7 +1042,7 @@ const beiIhr=(x,y)=>{const[a,b,s]=lage(ort);return[a+x*s,b+y*s]}; // Stelle an N
 const setzen=o=>{
   const[a,b,s]=lage(o),[x,y,m]=ORT[o];ort=o;$('szene').dataset.platz=o;
   $('nort').style.transform=`translate(${a}px,${b}px) scale(${s})`;
-  lege($('streicheln'),o==='haus'?[400,452,94,112]:[x-62*m,y-150*m,124*m,154*m]);
+  lege($('streicheln'),o==='haus'?[400,365,80,95]:[x-62*m,y-150*m,124*m,154*m]);
   wege.forEach((k,i)=>k.classList.toggle('da',i===(o==='korb'?2:1)));
 };
 const geh=o=>{ // springt mit einem Satz auf einen anderen Platz
