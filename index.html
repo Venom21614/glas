@@ -1457,14 +1457,17 @@ const melden=async(test=false)=>{
 const nochmal=async()=>{
   const i=alter();if(i<0)return nix();
   let p,von;
-  zieht=true;$('szene').classList.add('zieht');nacho();ton('deckel');
+  zieht=true;
+  if(spielt)sag('Moment, Nacho spielt noch kurz zu Ende.'); // erst danach geht der Deckel auf, sonst hängt der Zettel so lange in der Luft
+  while(meldet||spielt)await warte(50);
+  if(klauText){klauText='';mal()}
+  $('szene').classList.add('zieht');nacho();ton('deckel');
   try{
     if(!ruhig.matches&&$('flug').animate){
       $('flug').innerHTML=papier(farbe(i),'');p=$('flug').firstElementChild;
       const x=100+Math.random()*160;
       await lauf(p,[{transform:`translate(${x}px,342px) rotate(-12deg)`,opacity:0},{transform:`translate(${x}px,325px) rotate(-6deg)`,opacity:1,offset:.25},{transform:'translate(180px,190px) rotate(10deg)',opacity:1,offset:.6},{transform:'translate(180px,10px) rotate(0deg)',opacity:1}],{duration:950,delay:260,easing:'ease-in-out'});
     }
-    while(meldet||spielt)await warte(50); // erst zu Ende spielen, sonst rennt sie über dem Sofa weiter
     await geh('couch');
     await ansagen();
     if(p)von=p.getBoundingClientRect();
