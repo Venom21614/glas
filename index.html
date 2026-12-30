@@ -464,6 +464,51 @@ section :focus-visible{outline-color:#fff}
 <div id="urkunden"></div>
 </div>
 </section>
+<!-- Was kochen wir? -->
+<style>
+#kochen{padding-bottom:0}
+#kochkarte{position:relative;max-width:440px;margin-top:24px;padding:28px 20px 22px;background:var(--paper);color:var(--ink);transform:rotate(.5deg);box-shadow:0 3px 5px #0004}
+#kochkarte :focus-visible{outline-color:var(--ink)}
+#kochform{display:flex;gap:8px;margin-top:14px}
+#kochwort{flex:1;height:48px;padding:0 12px;border:1px solid #8a6a4a;border-radius:8px;background:#fff;color:var(--ink);font:400 17px Nunito,system-ui,sans-serif}
+#kochwort::placeholder{color:#75606e;opacity:1}
+#kochform button{flex:none;padding:0 16px;border:2px solid #a86a00;border-radius:99px;background:#fff0c2;font-size:16px}
+#kochliste{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+#kochliste:empty{display:none}
+#kochliste li{display:flex;align-items:center;max-width:100%;padding-left:14px;border-radius:4px;background:#ffe08a;font:600 23px/1.1 Caveat,"Segoe Print",cursive;overflow-wrap:anywhere}
+#kochliste button{flex:none;width:44px;border:0;background:none;font-size:20px}
+#kochalle{margin-top:6px;padding:0;border:0;background:none;font-size:16px;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
+#kochinfo{margin-top:12px;font-size:16px;line-height:1.4}
+#kochinfo:empty{display:none}
+#kochkarte .zu{width:100%;margin-top:14px}
+#kochkarte [hidden],#kochd [hidden]{display:none}
+#kochplan{margin-top:18px;padding-top:16px;border-top:2px dashed #a86a00}
+#kochplan .hand,#kochname{overflow-wrap:anywhere}
+#kochname{margin:4px 0 14px;font-size:38px}
+#kochd .blatt{text-align:center}
+#kochd :is(button,a){display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:12px;padding:8px 16px;border:0;border-radius:99px;background:var(--berry);color:#fff;font:700 17px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}
+#kochd #kochveto{border:2px solid #a86a00;background:#fff0c2;color:var(--ink)}
+#kochregel{margin-top:12px;font-size:16px;line-height:1.4}
+</style>
+<section id="kochen">
+<h2>Was kochen wir?</h2>
+<div id="kochkarte" class="klebt">
+<p>Schreib auf, worauf du Lust hast. Nacho zieht eins aus dem Napf.</p>
+<form id="kochform"><input id="kochwort" type="text" maxlength="50" autocomplete="off" enterkeyhint="done" aria-label="Worauf hast du Lust?" placeholder="Worauf hast du Lust?"><button>Rein damit</button></form>
+<ul id="kochliste" aria-label="Im Napf"></ul>
+<button id="kochalle" type="button" aria-controls="kochliste" hidden></button>
+<p id="kochinfo" aria-live="polite"></p>
+<button id="kochlos" class="zu" type="button">Nacho, such eins aus!</button>
+<div id="kochplan" hidden><p>Heute gibt es</p><p id="kochheute" class="hand"></p><button id="kochauf" class="zu" type="button">Bescheid sagen</button></div>
+</div>
+</section>
+<dialog id="kochd" aria-labelledby="kochkopf kochname"><div class="blatt">
+<p id="kochkopf">Nacho hat entschieden. Heute gibt es</p><p id="kochname" class="hand"></p>
+<button id="kochja" type="button" autofocus>Das kochen wir</button>
+<a id="kochsag" target="_blank" rel="noopener" href="https://wa.me/">Kevin Bescheid sagen</a>
+<button id="kochveto" type="button">Kevin legt sein Veto ein</button>
+<p id="kochregel"></p>
+</div></dialog>
 <section id="not">
 <h2>Für Notfälle</h2>
 <p>Diese Zettel darfst du jederzeit öffnen, so oft du willst. Öffnen, wenn …</p>
@@ -907,7 +952,7 @@ let kar=karLeer();
 if(!probe)try{kar={...kar,...JSON.parse(localStorage.getItem(KKEY))}}catch{}
 const karMerken=()=>{if(!probe)try{localStorage.setItem(KKEY,JSON.stringify(kar))}catch{}};
 const pfoten=()=>PROZETTEL*auf.length+kar.extra; // Zettel zählen über auf, so kommen sie beim Wiederaufhängen mit zurück
-const offen=()=>$('d').open||$('u').open||$('p').open||$('k').open||$('f').open;
+const offen=()=>$('d').open||$('u').open||$('p').open||$('k').open||$('f').open||$('kochd').open;
 const karriere=()=>{
   const r=RANG[kar.rang+1],p=pfoten(),satt=kar.tag===heute()&&Object.keys(GRENZE).every(a=>a==='alt'||(kar.heute[a]||0)>=GRENZE[a]);
   $('rang').textContent=RANG[kar.rang].name;
@@ -1353,6 +1398,70 @@ let kongiDran=false;
 const flockenUhr=t=>setTimeout(()=>{if(darf()){spiel(kongiDran||!winter()?holen:jagen);kongiDran=!kongiDran}flockenUhr(5e4+Math.random()*5e4)},t);
 flockenUhr(8000);
 
+// ----- Was kochen wir? Sie schreibt Gerichte auf, Nacho zieht am Tag eins aus dem Napf. Kevin hat ein Veto pro Woche (ab Montag). -----
+// Gespeichert wird nur bei ihr. Kevin erfährt es über WhatsApp, sein Veto tippt sie für ihn ein.
+const KOCHKEY='glas-kochen',kochLeer=()=>({napf:[],dran:'',tag:-1,veto:null}); // veto: Montag der Woche, in der es verbraucht wurde
+const KOCHKURZ=10; // so viele sind zu sehen, die neuesten zuerst, der Rest ist eingeklappt
+let koch=kochLeer(),kochSucht=false,kochGanz=false,kochNicht='';
+if(!probe)try{const k=JSON.parse(localStorage.getItem(KOCHKEY));if(k&&Array.isArray(k.napf))koch={...koch,...k}}catch{}
+const kochMerken=()=>{if(!probe)try{localStorage.setItem(KOCHKEY,JSON.stringify(koch))}catch{}};
+const montag=()=>heute()-(datum(heute()).getDay()+6)%7,vetoFrei=()=>koch.veto!==montag(),kochDran=()=>koch.tag===heute()&&!kochSucht?koch.dran:'';
+const kochZeigen=()=>{
+  const dran=kochDran(),n=koch.napf.length,alle=[...koch.napf].reverse();
+  $('kochalle').hidden=n<=KOCHKURZ;$('kochalle').textContent=kochGanz?'Weniger zeigen':`Alle ${n} Gerichte zeigen`;$('kochalle').setAttribute('aria-expanded',kochGanz);
+  $('kochliste').replaceChildren(...(kochGanz?alle:alle.slice(0,KOCHKURZ)).map(g=>{const l=document.createElement('li'),b=document.createElement('button');
+    b.type='button';b.textContent='×';b.setAttribute('aria-label',g+' wieder herausnehmen');b.disabled=kochSucht;
+    b.onclick=()=>{koch.napf=koch.napf.filter(x=>x!==g);kochMerken();kochZeigen();$('kochwort').focus({preventScroll:true})};l.append(g,b);return l}));
+  $('kochlos').hidden=!!dran||!koch.napf.length;$('kochlos').disabled=kochSucht;
+  $('kochplan').hidden=!dran;$('kochheute').textContent=dran;
+  $('kochauf').textContent=vetoFrei()&&koch.napf.length?'Bescheid sagen oder Veto':'Bescheid sagen';
+};
+$('kochform').onsubmit=e=>{
+  e.preventDefault();const g=$('kochwort').value.trim().replace(/\s+/g,' ');if(!g)return;
+  if(koch.napf.some(x=>x.toLowerCase()===g.toLowerCase()))return $('kochinfo').textContent='Liegt schon im Napf.';
+  koch.napf.push(g);kochMerken();$('kochwort').value='';$('kochinfo').textContent='';kochZeigen();
+};
+const kochFrage=()=>{
+  const g=koch.dran,frei=vetoFrei(),allein=!koch.napf.length;
+  $('kochname').textContent=g;$('kochveto').hidden=!frei||allein;
+  $('kochregel').textContent=!frei?'Kevins Veto für diese Woche ist weg. Das nächste gibt es am Montag.':allein?'Veto geht nicht: Sonst liegt nichts im Napf.':'Ein Veto pro Woche. Mehr gibt es nicht.';
+  $('kochsag').href='https://wa.me/?text='+encodeURIComponent(`Nacho hat entschieden: Heute gibt es ${g}.\n\n`+(!frei?'Dein Veto für diese Woche ist schon weg.':allein?'Sonst liegt nichts im Napf. Ein Veto hilft dir also auch nicht.':'Ein Veto hast du diese Woche noch. Überleg es dir gut.'));
+  $('kochd').showModal();
+};
+const kochWahl=()=>{ // nach einem Veto kommt dasselbe Gericht nicht gleich wieder
+  const l=koch.napf.filter(g=>g!==kochNicht),g=l[Math.random()*l.length|0];
+  koch.napf=koch.napf.filter(x=>x!==g);koch.dran=g;koch.tag=heute();kochNicht='';kochMerken();
+};
+const wuehlen=async m=>{ // zum Napf laufen, Kopf hinein, mit dem Zettel im Maul zurück
+  const n=$('nlauf'),h=$('nhopf'),hin='translate(339px,0)',an=[];
+  const lauft=async(von,bis,grad)=>{h.style.setProperty('--n',grad+'deg');m.classList.add('jagt');
+    const a=n.animate([{transform:von},{transform:bis}],{duration:2520,easing:'ease-in-out',fill:'both'});an.push(a);await a.finished;m.classList.remove('jagt')};
+  const kopf=y=>`translate(0,${y}px)`;
+  try{
+    if(kochNicht)await ansagen('<b>Veto!</b> Na gut, dann such ich eben nochmal.',2600);
+    await lauft('none',hin,5);m.classList.add('staunt');
+    const w=$('nkopf').animate([{transform:kopf(-98)},{transform:kopf(-34),offset:.2},{transform:kopf(-50),offset:.35},{transform:kopf(-34),offset:.5},{transform:kopf(-50),offset:.62},{transform:kopf(-34),offset:.75},{transform:kopf(-98)}],{duration:2000,easing:'ease-in-out'});
+    ton('papier',.4);await warte(1500);
+    $('beute').innerHTML=papier('#ffe08a','translate(0 34) rotate(-6) scale(.62)');await w.finished;m.classList.remove('staunt');
+    await lauft(hin,'none',-5);herz();await warte(700);
+  }finally{$('beute').innerHTML='';an.forEach(a=>a.cancel());kochFertig()}
+};
+const kochFertig=()=>{if(!kochSucht)return;kochWahl();kochSucht=false;kochZeigen();if(!offen()&&!zieht)kochFrage()};
+const kochLos=async()=>{
+  if(kochSucht||!koch.napf.length)return;
+  if(gibHer||zieht||meldet)return $('kochinfo').textContent='Nacho ist gerade beschäftigt. Versuch es gleich nochmal.';
+  $('kochinfo').textContent='';kochSucht=true;kochZeigen();
+  if(ruhig.matches||!$('nlauf').animate)return kochFertig();
+  umschauen(1);hin('rahmen');
+  await warte(600);while(spielt||meldet||zieht||offen())await warte(80); // erst zu Ende spielen lassen
+  spiel(wuehlen,true);
+};
+$('kochalle').onclick=()=>{kochGanz=!kochGanz;kochZeigen()};$('kochlos').onclick=kochLos;$('kochauf').onclick=kochFrage;
+$('kochja').onclick=()=>$('kochd').close();
+$('kochveto').onclick=()=>{koch.veto=montag();kochNicht=koch.dran;koch.napf.push(koch.dran);koch.dran='';koch.tag=-1;kochMerken();$('kochd').close();kochZeigen();kochLos()};
+$('kochd').onclick=e=>{if(e.target===$('kochd'))$('kochd').close()};
+$('kochd').addEventListener('close',()=>{nacho();setTimeout(befoerdern,700);frisch()});
+
 // ----- Silvesternacht: 31.12. ab 18 Uhr bis 3 Uhr einzelne Raketen, von Mitternacht bis halb eins dicht an dicht -----
 let feuerTest=0,feuerUhr=0,raketeNr=0;
 const feuerStufe=()=>{ // 0 = keins, 1 = einzelne Raketen, 2 = Mitternacht
@@ -1436,7 +1545,7 @@ const mal=()=>{
     return `<g transform="rotate(${SCHIEF[i%7]*2} ${x} ${y})"><rect x="${x-14}" y="${y-14}" width="28" height="32" fill="${farbe(i)}"/><path d="M${x-9} ${y}H${x+9}M${x-9} ${y+6}H${x+5}" stroke="#3b1230" stroke-opacity=".35" stroke-width="1.500"/><circle cx="${x}" cy="${y-12}" r="3" fill="#c93b5f"/></g>`}).join('');
   $('leer').hidden=auf.length>0;
   $('zurueck').hidden=!(leerGestartet&&frueher().length);
-  punkt('besuch');karriere();
+  punkt('besuch');karriere();kochZeigen();
   if(probe)$('tag').textContent=schoen(plus);
 };
 // ----- Hinweis: Seite auf den Homescreen legen. Nur am Handy im Browser und nur vor dem ersten Zettel. -----
@@ -1495,7 +1604,7 @@ const ansagen=async(text='<b>Ein alter Zettel!</b> Den kennst du schon. Stimmt a
   removeEventListener('click',fertig);redet=false;m.classList.remove('redet');b.textContent='';
 };
 // ----- Nacho meldet Neues, einmal nach dem Update. Nur wenn es wirklich etwas zu entdecken gibt: nr um 1 erhöhen und text ändern. Bei kleinen Korrekturen beides lassen. -----
-const NEUES={nr:5,text:'Du kannst jetzt Lieblingszettel aussuchen. Tipp oben am Zettel auf das Herz, dann hängt er an der Pinnwand ganz oben.'};
+const NEUES={nr:6,text:'Wir können jetzt zusammen aussuchen, was es zu essen gibt. Schreib weiter unten auf, worauf du Lust hast, ich ziehe eins aus meinem Napf.'};
 const NKEY='glas-neues';
 let meldet=false;
 const gemeldet=()=>{try{return +localStorage.getItem(NKEY)||0}catch{return NEUES.nr}};
@@ -1563,7 +1672,7 @@ $('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hi
 $('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
 $('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho();deckelDrauf();setTimeout(befoerdern,700);frisch()});
-if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];lieblinge=[];bewertet=false;wahlJahr=wahlZeit='';hinweisWeg=halloWeg=schritte=false;mal();hinweis()};
+if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];lieblinge=[];koch=kochLeer();bewertet=false;wahlJahr=wahlZeit='';hinweisWeg=halloWeg=schritte=false;mal();hinweis()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
 // ----- Neue Fassung: Beim Öffnen und aus dem Hintergrund geholt fragt die Seite nach, ob online eine neuere liegt, und lädt sich dann neu, an einem neuen Tag auf jeden Fall. -----
