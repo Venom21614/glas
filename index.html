@@ -412,11 +412,24 @@ h2{font-size:28px}
 #leer{max-width:290px;margin:auto;padding:20px 18px;background:var(--paper);color:var(--ink);text-align:center;transform:rotate(-1.5deg);position:relative;box-shadow:0 3px 5px #0004}
 #zurueck{max-width:290px;margin:26px auto 0;padding:16px 18px;background:var(--paper);color:var(--ink);text-align:center;transform:rotate(1deg);position:relative;box-shadow:0 3px 5px #0004}
 #zurueck button{margin-top:10px;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:10px 22px}
-#liste:not(:empty)+#zurueck{margin-top:34px}
-#liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(125px,100%),1fr));gap:28px 16px}
-#liste li{position:relative;transform:rotate(var(--w))}
-#liste button{width:100%;height:100%;min-height:112px;text-align:left;border:0;border-radius:2px;padding:22px 12px 14px;background:var(--f);color:var(--ink);font:600 25px/1.05 Caveat,"Segoe Print",cursive;overflow-wrap:break-word;box-shadow:0 3px 5px #0004}
-#liste small{display:block;font:400 14px/1.3 Nunito,system-ui,sans-serif;margin-bottom:6px}
+#wand:has(li) #zurueck{margin-top:34px}
+.liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(125px,100%),1fr));gap:28px 16px}
+.liste li{position:relative;transform:rotate(var(--w))}
+.liste button{width:100%;height:100%;min-height:112px;text-align:left;border:0;border-radius:2px;padding:22px 12px 14px;background:var(--f);color:var(--ink);font:600 25px/1.05 Caveat,"Segoe Print",cursive;overflow-wrap:break-word;box-shadow:0 3px 5px #0004}
+.liste small{display:block;font:400 14px/1.3 Nunito,system-ui,sans-serif;margin-bottom:6px}
+/* Lieblingszettel hängen ganz oben, ältere Monate sind eingeklappt */
+#wand{overflow-anchor:none} /* pinnwand() hält die Stelle selbst fest */
+#monate:not(:empty){margin-top:30px}
+#lieblinge:not([hidden])+.liste:not(:empty){margin-top:26px;padding-top:30px;border-top:2px dashed #8f5a3a}
+#lieblinge h3{display:flex;align-items:center;gap:8px;width:fit-content;margin:0 0 24px;padding:6px 16px;background:var(--paper);color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;transform:rotate(-1deg);box-shadow:0 3px 5px #0004}
+#lieblinge svg{width:20px;height:21px;fill:#e8436b}
+#monate{display:grid;gap:14px}
+#monate summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;list-style:none;background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 3px 5px #0004;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#monate summary::-webkit-details-marker{display:none}
+#monate summary::after{content:"";width:9px;height:9px;margin:-5px 3px 0 0;border:solid var(--berry);border-width:0 2.500px 2.500px 0;transform:rotate(45deg)}
+#monate [open] summary::after{margin-top:5px;transform:rotate(225deg)}
+#monate small{margin-left:auto;font-size:15px;font-weight:400}
+#monate .liste{padding:26px 0 14px}
 .nadel::before{content:"";position:absolute;z-index:1;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9db4 0 18%,#c93b5f 40%);box-shadow:2px 5px 3px #0005;pointer-events:none}
 .klebt::before{content:"";position:absolute;z-index:1;left:50%;top:-10px;width:66px;height:21px;margin-left:-33px;transform:rotate(-4deg);background:#fff8e0b8;box-shadow:0 1px 2px #0003;pointer-events:none}
 section :focus-visible{outline-color:#fff}
@@ -460,7 +473,9 @@ section :focus-visible{outline-color:#fff}
 <h2>Schon gezogen</h2>
 <div id="wand">
 <p id="leer" class="nadel">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
-<ul id="liste"></ul>
+<div id="lieblinge" hidden><h3><svg viewBox="0 0 28 29" aria-hidden="true"><path d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/></svg>Lieblingszettel</h3><ul id="liebliste" class="liste"></ul></div>
+<ul id="liste" class="liste"></ul>
+<div id="monate"></div>
 <div id="zurueck" class="klebt" hidden><p>Hingen hier schon mal Zettel? Dann häng alle bis gestern wieder auf.</p><button id="haengauf">Wieder aufhängen</button></div>
 </div>
 </section>
@@ -473,6 +488,12 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .blatt{background:var(--paper);padding:30px 26px 24px;border-radius:4px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background-image:linear-gradient(#0000 calc(33.33% - 1px),#3b12301c 33.33%,#0000 calc(33.33% + 1px),#0000 calc(66.66% - 1px),#3b12301c 66.66%,#0000 calc(66.66% + 1px))}
 .faltet>.blatt{opacity:0;pointer-events:none}
 .nd{font-size:15px}
+/* Herz oben am Zettel: Lieblingszettel */
+.lieb{float:right;width:48px;height:48px;margin:-14px -12px 0 8px;padding:10px;border:0;background:none;touch-action:manipulation}
+.lieb[hidden]{display:none}
+.lieb svg{display:block;width:28px;height:28px;overflow:visible;fill:#0000;stroke:#8a6a4a;stroke-width:2;stroke-linejoin:round;transition:transform .15s}
+.lieb:active svg{transform:scale(1.25)}
+.lieb[aria-pressed=true] svg{fill:#e8436b;stroke:#b5304f}
 .nd.alt{color:var(--berry);font-weight:700}
 .nt{font-size:27px;margin:4px 0 16px}
 .ntext{white-space:pre-line}
@@ -513,7 +534,7 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .aussen svg{display:block;width:100%;height:100%}
 </style>
 <dialog id="d" aria-labelledby="nt"><div class="blatt">
-<p id="nd" class="nd"></p><h2 id="nt" class="nt"></h2><p id="ntext" class="ntext hand"></p><div id="fahrt" class="fahrt" hidden><p id="fahrtfrage">Wie war dein Fahrgast?</p><div role="group" aria-labelledby="fahrtfrage"></div><p id="dank" class="dank" aria-live="polite"></p></div><div id="gut" class="gut" hidden><p id="gutwahl"></p><button id="gutauf" type="button">Gutschein einlösen</button><form id="gutform" tabindex="-1" aria-label="Gutschein einlösen" novalidate hidden><label>An welchem Tag?<input id="guttag" type="date"></label><label>Was gibt es zu essen?<input id="gutessen" type="text" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="Alles ist erlaubt"></label><a id="gutlink" target="_blank" rel="noopener" href="https://wa.me/">In WhatsApp öffnen</a></form><p id="gutinfo" aria-live="polite"></p></div><div class="fuss"><button id="zu" class="zu">Zettel behalten</button><a id="antwort" class="antwort" target="_blank" rel="noopener" href="https://wa.me/" aria-label="Schreib mir zu diesem Zettel in WhatsApp"><svg viewBox="0 0 28 29" aria-hidden="true"><path d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/></svg>Schreib mir</a></div>
+<button id="lieb" class="lieb" type="button" aria-label="Lieblingszettel" aria-pressed="false"><svg viewBox="0 0 28 29" aria-hidden="true"><path d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/></svg></button><p id="nd" class="nd"></p><h2 id="nt" class="nt"></h2><p id="ntext" class="ntext hand"></p><div id="fahrt" class="fahrt" hidden><p id="fahrtfrage">Wie war dein Fahrgast?</p><div role="group" aria-labelledby="fahrtfrage"></div><p id="dank" class="dank" aria-live="polite"></p></div><div id="gut" class="gut" hidden><p id="gutwahl"></p><button id="gutauf" type="button">Gutschein einlösen</button><form id="gutform" tabindex="-1" aria-label="Gutschein einlösen" novalidate hidden><label>An welchem Tag?<input id="guttag" type="date"></label><label>Was gibt es zu essen?<input id="gutessen" type="text" maxlength="120" autocomplete="off" enterkeyhint="done" placeholder="Alles ist erlaubt"></label><a id="gutlink" target="_blank" rel="noopener" href="https://wa.me/">In WhatsApp öffnen</a></form><p id="gutinfo" aria-live="polite"></p></div><div class="fuss"><button id="zu" class="zu" autofocus>Zettel behalten</button><a id="antwort" class="antwort" target="_blank" rel="noopener" href="https://wa.me/" aria-label="Schreib mir zu diesem Zettel in WhatsApp"><svg viewBox="0 0 28 29" aria-hidden="true"><path d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/></svg>Schreib mir</a></div>
 </div></dialog>
 
 <style>
@@ -825,9 +846,21 @@ $('gutlink').onclick=e=>{
 // ----- Antwort: Das Herz öffnet WhatsApp mit dem Titel des Zettels, den Rest schreibt sie dort selbst -----
 const antwort=z=>{$('antwort').href='https://wa.me/?text='+encodeURIComponent(`Zu deinem Zettel „${z.titel.replace(/^… /,'Öffnen, wenn ')}“ ❤️\n\n`)};
 
+// ----- Lieblingszettel: Das Herz oben am Zettel hängt ihn an der Pinnwand ganz nach oben. Notfallzettel haben keine id und deshalb kein Herz. -----
+const LKEY='glas-lieblinge';
+let lieblinge=[],offenerZettel=null;
+if(!probe)try{const l=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(l))lieblinge=l}catch{}
+const liebHerz=z=>{offenerZettel=z;$('lieb').hidden=!z.id;$('lieb').setAttribute('aria-pressed',lieblinge.includes(z.id))};
+$('lieb').onclick=()=>{
+  const id=offenerZettel.id;
+  lieblinge=lieblinge.includes(id)?lieblinge.filter(x=>x!==id):[...lieblinge,id];
+  if(!probe)try{localStorage.setItem(LKEY,JSON.stringify(lieblinge))}catch{}
+  liebHerz(offenerZettel);pinnwand(id);
+};
+
 const oeffne=async(oben,z,knopf,f,von,alt=false)=>{
   const d=$('d'),blatt=d.firstElementChild;
-  $('nd').textContent=oben;$('nd').classList.toggle('alt',alt);$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;fahrt(z);gutschein(z);antwort(z);
+  $('nd').textContent=oben;$('nd').classList.toggle('alt',alt);$('nt').textContent=z.titel;$('ntext').textContent=z.text;$('zu').textContent=knopf;fahrt(z);gutschein(z);antwort(z);liebHerz(z);
   if(ruhig.matches||!d.animate){d.showModal();blatt.scrollTop=0;return}
   d.classList.add('faltet');d.showModal();blatt.scrollTop=0;
   try{
@@ -1366,16 +1399,38 @@ const feuerwerk=()=>{
 // Wann kommt der nächste Zettel? Nach Zetteln mit festem Tag kann eine Pause liegen.
 const wann=(h,t)=>TAG.includes(h)?'Für heute gezogen. '+(t===h+1?'Morgen wartet der nächste.':`Der nächste wartet am ${schoen(t)}.`)
   :t===h+1?'Morgen wartet der nächste Zettel.':`Der nächste Zettel wartet am ${schoen(t)}.`;
+// Pinnwand: oben die Lieblinge, dann die neuesten Zettel. Ein vergangener Monat klappt ein, sobald mindestens NEUESTE jüngere Zettel hängen.
+const NEUESTE=6,aufgeklappt=new Set(); // aufgeklappte Monate, gilt nur bis zum Neuladen
+const pinnen=(z,i)=>{
+  const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');
+  l.dataset.id=z.id;l.className=i%2?'klebt':'nadel';l.style.setProperty('--w',SCHIEF[i%7]+'deg');b.style.setProperty('--f',farbe(i));
+  s.textContent=datum(TAG[i]).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l};
+const pinnwand=bewegt=>{ // bewegt: id des Zettels, der gerade ein Herz bekommen oder verloren hat
+  const suche=id=>[...$('wand').querySelectorAll('li')].find(l=>l.dataset.id===id);
+  // Was sie gerade sieht, soll nicht wegrutschen, wenn darüber etwas dazukommt
+  const anker=bewegt&&[...$('wand').querySelectorAll('li')].find(l=>l.dataset.id!==bewegt&&l.getBoundingClientRect().bottom>0&&l.offsetHeight),vorher=anker&&anker.getBoundingClientRect().top;
+  const da=ZETTEL.map((z,i)=>[z,i]).filter(([z,i])=>auf.includes(z.id)&&i!==geklaut).reverse(),lieb=[],neu=[],monate=new Map();
+  const monat=i=>datum(TAG[i]).toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+  da.forEach(([z,i])=>{
+    const m=monat(i),l=pinnen(z,i);
+    if(lieblinge.includes(z.id))return lieb.push(l);
+    if(m===monat(da[0][1])||da.findIndex(([,k])=>monat(k)===m)<NEUESTE)return neu.push(l);
+    if(!monate.has(m))monate.set(m,[]);monate.get(m).push(l)});
+  $('lieblinge').hidden=!lieb.length;$('liebliste').replaceChildren(...lieb);$('liste').replaceChildren(...neu);
+  $('monate').replaceChildren(...[...monate].map(([m,l])=>{
+    const d=document.createElement('details'),k=document.createElement('summary'),n=document.createElement('small'),u=document.createElement('ul');
+    n.textContent=l.length+' Zettel';k.append(m,n);u.className='liste';u.append(...l);d.append(k,u);d.open=aufgeklappt.has(m);
+    d.ontoggle=()=>{if(d.isConnected)aufgeklappt[d.open?'add':'delete'](m)};return d}));
+  const jetzt=anker&&suche(anker.dataset.id);
+  if(jetzt&&jetzt.offsetHeight)scrollBy({top:jetzt.getBoundingClientRect().top-vorher,behavior:'instant'});
+};
 const mal=()=>{
   himmel();nacho();
   const h=heute(),n=naechster(),rest=ZETTEL.map((z,i)=>i).filter(i=>!auf.includes(ZETTEL[i].id)).reverse();
   $('status').textContent=klauText?klauText:n>=0?'Tipp auf das Glas, ein Zettel wartet auf dich.':h<0?'Ab Heiligabend wartet hier jeden Tag ein Zettel.':rest.length?wann(h,TAG[rest[rest.length-1]]):'Alle Zettel gezogen. Zum Glück kann man nachfüllen.';
   $('szene').classList.toggle('voll',n>=0);
   $('zettel').innerHTML=rest.map((i,k)=>{const[x,y,w]=platz(k);return papier(farbe(i),`translate(${x} ${y}) rotate(${w})`)}).join('');
-  $('liste').replaceChildren(...ZETTEL.map((z,i)=>[z,i]).filter(([z,i])=>auf.includes(z.id)&&i!==geklaut).reverse().map(([z,i])=>{
-    const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');
-    l.className=i%2?'klebt':'nadel';l.style.setProperty('--w',SCHIEF[i%7]+'deg');b.style.setProperty('--f',farbe(i));
-    s.textContent=datum(TAG[i]).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l}));
+  pinnwand();
   // die letzten sechs hängen auch klein an der Pinnwand im Wohnzimmer
   $('kleinwand').innerHTML=ZETTEL.map((z,i)=>i).filter(i=>auf.includes(ZETTEL[i].id)&&i!==geklaut).slice(-6).map((i,k)=>{const x=830+k%3*39,y=174+(k/3|0)*50;
     return `<g transform="rotate(${SCHIEF[i%7]*2} ${x} ${y})"><rect x="${x-14}" y="${y-14}" width="28" height="32" fill="${farbe(i)}"/><path d="M${x-9} ${y}H${x+9}M${x-9} ${y+6}H${x+5}" stroke="#3b1230" stroke-opacity=".35" stroke-width="1.500"/><circle cx="${x}" cy="${y-12}" r="3" fill="#c93b5f"/></g>`}).join('');
@@ -1440,7 +1495,7 @@ const ansagen=async(text='<b>Ein alter Zettel!</b> Den kennst du schon. Stimmt a
   removeEventListener('click',fertig);redet=false;m.classList.remove('redet');b.textContent='';
 };
 // ----- Nacho meldet Neues, einmal nach dem Update. Nur wenn es wirklich etwas zu entdecken gibt: nr um 1 erhöhen und text ändern. Bei kleinen Korrekturen beides lassen. -----
-const NEUES={nr:4,text:'Das Glas steht jetzt in unserem Wohnzimmer. Wisch mal nach links und rechts! Umräumen darfst du auch: Möbel, Farben und Fußboden liegen in meinem Kleiderschrank.'};
+const NEUES={nr:5,text:'Du kannst jetzt Lieblingszettel aussuchen. Tipp oben am Zettel auf das Herz, dann hängt er an der Pinnwand ganz oben.'};
 const NKEY='glas-neues';
 let meldet=false;
 const gemeldet=()=>{try{return +localStorage.getItem(NKEY)||0}catch{return NEUES.nr}};
@@ -1503,12 +1558,12 @@ $('glas').onclick=async()=>{
   zeig(i,von);mal();hinweis(); // Hinweis erst jetzt ausblenden, sonst springt das Glas beim Ziehen
   setTimeout(()=>$('szene').classList.remove('zieht'),500);zieht=false;
 };
-$('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hinweis();const b=$('liste').querySelector('button');if(b)b.focus({preventScroll:true})};
+$('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hinweis();const b=$('wand').querySelector('li button');if(b)b.focus({preventScroll:true})};
 // Beim Schließen den Browser bitten, den Speicher nicht von sich aus zu leeren
 $('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
 $('d').onclick=e=>{if(e.target===$('d')&&!$('d').classList.contains('faltet'))$('d').close()};
 $('d').addEventListener('close',()=>{const f=$('falt');if(f)f.remove();$('d').classList.remove('faltet');nacho();deckelDrauf();setTimeout(befoerdern,700);frisch()});
-if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];bewertet=false;wahlJahr=wahlZeit='';hinweisWeg=halloWeg=schritte=false;mal();hinweis()};
+if(probe){$('weiter').onclick=()=>{plus++;mal()};$('neu').onclick=()=>{plus=0;auf=[];lieblinge=[];bewertet=false;wahlJahr=wahlZeit='';hinweisWeg=halloWeg=schritte=false;mal();hinweis()};
   const dreh=(l,a)=>l[(l.indexOf(a)+1)%4];
   $('pjahr').onclick=()=>{wahlJahr=dreh(JAHR,$('szene').dataset.jahr);himmel()};$('pzeit').onclick=()=>{wahlZeit=dreh(ZEIT,$('szene').dataset.zeit);himmel()}}
 // ----- Neue Fassung: Beim Öffnen und aus dem Hintergrund geholt fragt die Seite nach, ob online eine neuere liegt, und lädt sich dann neu, an einem neuen Tag auf jeden Fall. -----
