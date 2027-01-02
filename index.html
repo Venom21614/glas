@@ -5,6 +5,7 @@
 <title>Dein Glas voller Momente</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf1e2">
 <meta name="apple-mobile-web-app-title" content="Dein Glas">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -185,7 +186,7 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 </style>
 <main id="szene" data-jahr="winter" data-zeit="tag">
 <div id="kopf">
-<h1>Dein Glas voller Momente</h1>
+<div id="kopfzeile"><h1>Dein Glas <span>voller Momente</span></h1><div id="knoepfe"><button id="stand-oben" type="button"><svg viewBox="0 0 28 29" aria-hidden="true"></svg><span></span></button><button id="ton" aria-label="Ton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path class="wellen" d="M15.500 9Q18 12 15.500 15M18.500 6Q23 12 18.500 18"/><path class="stumm" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div></div>
 <p id="status" aria-live="polite"></p>
 <div id="heim" class="klebt" tabindex="-1" hidden><p><b>Leg mich vor dem ersten Zettel auf deinen Homescreen, dann findest du mich jeden Morgen wieder.</b></p><div id="heimweg"></div><button id="heimja" hidden>Hinzufügen</button><button id="heimwie" hidden>So geht’s</button><button id="heimnein">Später</button></div>
 <div id="hallo" class="klebt" hidden>
@@ -387,10 +388,67 @@ main:not([data-zeit=abend]):not([data-zeit=nacht]) .nachttier{display:none}
 <button id="leckerli" aria-label="Nacho ein Leckerli zuwerfen"></button>
 <button id="ballspiel" aria-label="Kongi werfen, Nachos roten Ball"></button>
 </div></div>
+<nav id="wege" aria-label="Im Wohnzimmer umschauen"><button type="button">Spiegel</button><button type="button">Glas</button><button type="button">Pinnwand</button></nav>
 <p id="blase" role="status"></p>
 </div>
-<div id="leiste"><nav id="wege" aria-label="Im Wohnzimmer umschauen"><button type="button">Spiegel</button><button type="button">Glas</button><button type="button">Pinnwand</button></nav><p id="leisterang"></p><p id="leistestand"></p><button id="wofuer" aria-haspopup="dialog">Wofür gibt es Pfoten?</button><button id="schrank" aria-haspopup="dialog">Nachos Kleiderschrank<b id="schrankneu" hidden>Neu</b></button><button id="ton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path class="wellen" d="M15.500 9Q18 12 15.500 15M18.500 6Q23 12 18.500 18"/><path class="stumm" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg>Ton</button></div>
+
+
+<nav id="brett" aria-label="Weiter unten"><div>
+<button type="button" data-z="not"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="3" y="7" width="30" height="23" rx="2.500" fill="#ffe08a"/><path d="M3.500 8 18 20 32.500 8Q32 7 30 7H6Q4 7 3.500 8Z" fill="#e5c066"/><circle cx="18" cy="20" r="5.500" fill="#c0395a"/><path d="M18 23C15.500 21.300 15 20.200 15 19.200A1.500 1.500 0 0 1 18 18.600 1.500 1.500 0 0 1 21 19.200C21 20.200 20.500 21.300 18 23Z" fill="#fffaf0"/></svg>Notfälle</button>
+<button type="button" data-z="karriere"><svg class="pf" viewBox="-1 -1 30 31" aria-hidden="true"></svg>Laufbahn</button>
+<button type="button" data-z="kochen"><svg viewBox="0 0 36 36" aria-hidden="true"><g stroke="#f3dfbf" stroke-width="3.500" stroke-linecap="round"><path d="M11 16 16 8M25 16 20 7"/></g><g fill="#f3dfbf"><circle cx="14.500" cy="7" r="2.200"/><circle cx="17.500" cy="8.800" r="2.200"/><circle cx="18.600" cy="7.200" r="2.200"/><circle cx="21.500" cy="5.600" r="2.200"/></g><path d="M5 17H31L28 30Q27.700 32 25.500 32H10.500Q8.300 32 8 30Z" fill="#58a6a6"/><rect x="2.500" y="14" width="31" height="5" rx="2.500" fill="#7cc4c2"/></svg>Kochen</button>
+<button type="button" data-z="gezogen"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="4" width="32" height="29" rx="6" fill="#f3e3c9"/><path d="M8 11H17V20H8Z" fill="#f29a8c"/><path d="M20 10H28V19H20Z" fill="#fffaf0"/><path d="M13 21H23V28H13Z" fill="#ffe08a"/><g fill="#c0395a"><circle cx="12.500" cy="11" r="1.700"/><circle cx="24" cy="10" r="1.700"/><circle cx="18" cy="21" r="1.700"/></g></svg>Pinnwand</button>
+</div></nav>
+<div id="blatt">
+<section id="not">
+<h2>Für Notfälle</h2>
+<p>Diese Zettel darfst du jederzeit öffnen, so oft du willst. Öffnen, wenn …</p>
+<ul id="notliste"></ul>
+</section>
+<section id="karriere">
+<h2>Deine Laufbahn bei Nacho</h2>
+<div id="karte">
+<p>Aktueller Rang</p>
+<p id="rang" class="hand"></p>
+<div id="balken" aria-hidden="true"><i></i></div>
+<p id="stand"></p>
+<p id="regel"></p>
+<div id="urkunden"></div>
+</div>
+<div id="kacheln">
+<button id="schrank" aria-haspopup="dialog"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="5" width="32" height="36" rx="3" fill="#a9744f"/><path d="M11 41V45M37 41V45" stroke="#5e3b2a" stroke-width="4"/><rect x="11.500" y="8.500" width="11.500" height="29" rx="1.500" fill="#c99468"/><rect x="25" y="8.500" width="11.500" height="29" rx="1.500" fill="#c99468"/><circle cx="21" cy="24" r="1.600" fill="#5e3b2a"/><circle cx="27" cy="24" r="1.600" fill="#5e3b2a"/></svg><span>Nachos Kleiderschrank</span><b id="schrankneu" hidden>Neu</b></button>
+<button id="wofuer" aria-haspopup="dialog"><svg viewBox="0 0 28 29" aria-hidden="true"></svg><span>Wofür gibt es Pfoten?</span></button>
+</div>
+</section>
+<section id="kochen">
+<h2>Was kochen wir?</h2>
+<div id="kochkarte">
+<svg id="napf" viewBox="0 0 120 62" aria-hidden="true"><g fill="#ffe08a" stroke="#d9a93a"><path d="M30 8 52 4 56 26 34 30Z"/><path d="M52 12 72 6 78 28 58 32Z" fill="#fffaf0"/><path d="M76 6 96 12 90 32 70 28Z" fill="#f7a89b"/></g><path d="M14 24H106L96 56Q95 60 90 60H30Q25 60 24 56Z" fill="#58a6a6"/><path d="M10 20H110Q114 20 114 24T110 28H10Q6 28 6 24T10 20Z" fill="#7cc4c2"/></svg>
+<p>Schreib auf, worauf du Lust hast. Nacho zieht eins aus dem Napf.</p>
+<form id="kochform"><input id="kochwort" type="text" maxlength="50" autocomplete="off" enterkeyhint="done" aria-label="Worauf hast du Lust?" placeholder="Worauf hast du Lust?"><button>Rein damit</button></form>
+<ul id="kochliste" aria-label="Im Napf"></ul>
+<button id="kochalle" type="button" aria-controls="kochliste" hidden></button>
+<p id="kochinfo" aria-live="polite"></p>
+<button id="kochlos" class="zu" type="button">Nacho, such eins aus!</button>
+<div id="kochplan" hidden><p>Heute gibt es</p><p id="kochheute" class="hand"></p><button id="kochauf" class="zu" type="button">Bescheid sagen</button></div>
+</div>
+</section>
+<section id="gezogen">
+<h2>Schon gezogen</h2>
+<div id="wand" class="kork">
+<p id="leer" class="nadel">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
+<div id="lieblinge" class="lieblinge" hidden><h3><svg viewBox="0 0 28 29" aria-hidden="true"><path d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/></svg>Lieblingszettel</h3><ul id="liebliste" class="liste"></ul></div>
+<h3 id="neueste">Zuletzt gezogen</h3>
+<ul id="liste" class="liste"></ul>
+<button id="mehr" type="button" aria-haspopup="dialog" hidden>Alle Zettel ansehen</button>
+<div id="zurueck" class="klebt" hidden><p>Hingen hier schon mal Zettel? Dann häng alle bis gestern wieder auf.</p><button id="haengauf">Wieder aufhängen</button></div>
+</div>
+</section>
+<p id="fassung"><button id="neues" type="button">Gibt es was Neues?</button><span id="neuesinfo" aria-live="polite"></span></p>
+</div>
+<button id="hoch" type="button" aria-label="Zurück zum Glas"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 25 19 23 20 31 10 32Z" fill="#ffc46b"/><path d="M18 24 27 25 26 32 17 31Z" fill="#e9b3cf"/><path d="M12 16 22 14 24 22 14 24Z" fill="#f29a8c"/><rect x="6" y="10" width="24" height="24" rx="6" fill="none" stroke="#a9c3c6" stroke-width="2"/><rect x="7" y="3" width="22" height="7" rx="2" fill="#c0395a"/></svg></button>
 </main>
+
 
 <style>
 section{color:#fff;padding:36px max(5vw,16px) 64px;max-width:1100px;margin:auto}
@@ -407,8 +465,9 @@ h2{font-size:28px}
 .siegel svg{width:30px;height:30px;fill:none;stroke:#fff3df;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .siegel .voll{fill:#fff3df;stroke:none}
 /* Pinnwand */
-#wand{margin-top:20px;padding:26px 16px 30px;border:10px solid #8f5a3a;border-radius:8px;background:#d8a473 radial-gradient(#b47d4d 1.2px,#0000 1.6px) 0 0/17px 19px;box-shadow:inset 0 3px 8px #0005,0 6px 0 #0003}
-#wand{background-image:radial-gradient(#b9844f 1.2px,#0000 1.7px),radial-gradient(#e9bf90 1.2px,#0000 1.7px);background-size:17px 19px,23px 29px}
+#wand{margin-top:20px;padding:26px 16px 30px;border:10px solid #8f5a3a;border-radius:8px;box-shadow:inset 0 3px 8px #0005,0 6px 0 #0003}
+.kork{background-color:#d8a473;overflow-anchor:none} /* pinnwand() hält die Stelle selbst fest */
+.kork{background-image:radial-gradient(#b9844f 1.2px,#0000 1.7px),radial-gradient(#e9bf90 1.2px,#0000 1.7px);background-size:17px 19px,23px 29px}
 #leer{max-width:290px;margin:auto;padding:20px 18px;background:var(--paper);color:var(--ink);text-align:center;transform:rotate(-1.5deg);position:relative;box-shadow:0 3px 5px #0004}
 #zurueck{max-width:290px;margin:26px auto 0;padding:16px 18px;background:var(--paper);color:var(--ink);text-align:center;transform:rotate(1deg);position:relative;box-shadow:0 3px 5px #0004}
 #zurueck button{margin-top:10px;background:var(--berry);color:#fff;border:0;border-radius:99px;padding:10px 22px}
@@ -418,22 +477,21 @@ h2{font-size:28px}
 .liste button{width:100%;height:100%;min-height:112px;text-align:left;border:0;border-radius:2px;padding:22px 12px 14px;background:var(--f);color:var(--ink);font:600 25px/1.05 Caveat,"Segoe Print",cursive;overflow-wrap:break-word;box-shadow:0 3px 5px #0004}
 .liste small{display:block;font:400 14px/1.3 Nunito,system-ui,sans-serif;margin-bottom:6px}
 /* Lieblingszettel hängen ganz oben, ältere Monate sind eingeklappt */
-#wand{overflow-anchor:none} /* pinnwand() hält die Stelle selbst fest */
-#monate:not(:empty){margin-top:30px}
-#lieblinge:not([hidden])+.liste:not(:empty){margin-top:26px;padding-top:30px;border-top:2px dashed #8f5a3a}
-#lieblinge h3{display:flex;align-items:center;gap:8px;width:fit-content;margin:0 0 24px;padding:6px 16px;background:var(--paper);color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;transform:rotate(-1deg);box-shadow:0 3px 5px #0004}
-#lieblinge svg{width:20px;height:21px;fill:#e8436b}
+.lieblinge:not([hidden])+#monate:not(:empty){margin-top:30px}
+.lieblinge:not([hidden])+.liste:not(:empty){margin-top:26px;padding-top:30px;border-top:2px dashed #8f5a3a}
+.lieblinge h3{display:flex;align-items:center;gap:8px;width:fit-content;margin:0 0 24px;padding:6px 16px;background:var(--paper);color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;transform:rotate(-1deg);box-shadow:0 3px 5px #0004}
+.lieblinge svg{width:20px;height:21px;fill:#e8436b}
 #monate{display:grid;gap:14px}
 #monate summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 16px;list-style:none;background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 3px 5px #0004;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #monate summary::-webkit-details-marker{display:none}
 #monate summary::after{content:"";width:9px;height:9px;margin:-5px 3px 0 0;border:solid var(--berry);border-width:0 2.500px 2.500px 0;transform:rotate(45deg)}
 #monate [open] summary::after{margin-top:5px;transform:rotate(225deg)}
-#monate small{margin-left:auto;font-size:15px;font-weight:400}
+#monate summary small{margin-left:auto;font-size:15px;font-weight:400}
 #monate .liste{padding:26px 0 14px}
 .nadel::before{content:"";position:absolute;z-index:1;left:50%;top:-8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9db4 0 18%,#c93b5f 40%);box-shadow:2px 5px 3px #0005;pointer-events:none}
 .klebt::before{content:"";position:absolute;z-index:1;left:50%;top:-10px;width:66px;height:21px;margin-left:-33px;transform:rotate(-4deg);background:#fff8e0b8;box-shadow:0 1px 2px #0003;pointer-events:none}
 section :focus-visible{outline-color:#fff}
-#wand :focus-visible{outline-color:var(--ink)}
+.kork :focus-visible{outline-color:var(--ink)}
 #fassung{padding:0 16px 28px;color:#f3d9e2;font-size:15px;text-align:center}
 #neues{padding:0 12px;border:0;background:none;font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:3px;touch-action:manipulation}
 #neues:focus-visible{outline-color:#fff}
@@ -453,17 +511,7 @@ section :focus-visible{outline-color:#fff}
 #karte :focus-visible{outline-color:var(--ink)}
 .pluspfote{font:800 19px Nunito,system-ui,sans-serif;fill:#7a1f45;stroke:#fffaf0;stroke-width:5;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
 </style>
-<section id="karriere">
-<h2>Deine Laufbahn bei Nacho</h2>
-<div id="karte" class="klebt">
-<p>Aktueller Rang</p>
-<p id="rang" class="hand"></p>
-<div id="balken" aria-hidden="true"><i></i></div>
-<p id="stand"></p>
-<p id="regel"></p>
-<div id="urkunden"></div>
-</div>
-</section>
+
 <!-- Was kochen wir? -->
 <style>
 #kochen{padding-bottom:0}
@@ -490,18 +538,7 @@ section :focus-visible{outline-color:#fff}
 #kochd #kochveto{border:2px solid #a86a00;background:#fff0c2;color:var(--ink)}
 #kochregel{margin-top:12px;font-size:16px;line-height:1.4}
 </style>
-<section id="kochen">
-<h2>Was kochen wir?</h2>
-<div id="kochkarte" class="klebt">
-<p>Schreib auf, worauf du Lust hast. Nacho zieht eins aus dem Napf.</p>
-<form id="kochform"><input id="kochwort" type="text" maxlength="50" autocomplete="off" enterkeyhint="done" aria-label="Worauf hast du Lust?" placeholder="Worauf hast du Lust?"><button>Rein damit</button></form>
-<ul id="kochliste" aria-label="Im Napf"></ul>
-<button id="kochalle" type="button" aria-controls="kochliste" hidden></button>
-<p id="kochinfo" aria-live="polite"></p>
-<button id="kochlos" class="zu" type="button">Nacho, such eins aus!</button>
-<div id="kochplan" hidden><p>Heute gibt es</p><p id="kochheute" class="hand"></p><button id="kochauf" class="zu" type="button">Bescheid sagen</button></div>
-</div>
-</section>
+
 <dialog id="kochd" aria-labelledby="kochkopf kochname"><div class="blatt">
 <p id="kochkopf">Nacho hat entschieden. Heute gibt es</p><p id="kochname" class="hand"></p>
 <button id="kochja" type="button" autofocus>Das kochen wir</button>
@@ -509,22 +546,9 @@ section :focus-visible{outline-color:#fff}
 <button id="kochveto" type="button">Kevin legt sein Veto ein</button>
 <p id="kochregel"></p>
 </div></dialog>
-<section id="not">
-<h2>Für Notfälle</h2>
-<p>Diese Zettel darfst du jederzeit öffnen, so oft du willst. Öffnen, wenn …</p>
-<ul id="notliste"></ul>
-</section>
-<section>
-<h2>Schon gezogen</h2>
-<div id="wand">
-<p id="leer" class="nadel">Hier sammeln sich deine Zettel, damit du sie immer wieder lesen kannst.</p>
-<div id="lieblinge" hidden><h3><svg viewBox="0 0 28 29" aria-hidden="true"><path d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/></svg>Lieblingszettel</h3><ul id="liebliste" class="liste"></ul></div>
-<ul id="liste" class="liste"></ul>
-<div id="monate"></div>
-<div id="zurueck" class="klebt" hidden><p>Hingen hier schon mal Zettel? Dann häng alle bis gestern wieder auf.</p><button id="haengauf">Wieder aufhängen</button></div>
-</div>
-</section>
-<p id="fassung"><button id="neues" type="button">Gibt es was Neues?</button><span id="neuesinfo" aria-live="polite"></span></p>
+
+
+
 
 <style>
 dialog{border:0;padding:0;background:none;width:min(440px,calc(100vw - 32px));max-height:none;color:var(--ink);overflow:visible}
@@ -605,6 +629,12 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 .preis li svg{width:19px;height:20px;margin-left:3px;vertical-align:-3px;fill:currentColor}
 .preis .zu{margin-top:20px}
 </style>
+<dialog id="alle" aria-labelledby="allekopf"><div class="tafel">
+<div class="leistchen"><h2 id="allekopf" tabindex="-1" autofocus>Alle Zettel</h2><button id="allezu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div>
+<div id="allekork" class="kork">
+<div id="allelieb" class="lieblinge" hidden><h3><svg viewBox="0 0 28 29" aria-hidden="true"><path d="M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z"/></svg>Lieblingszettel</h3><ul class="liste"></ul></div>
+<div id="monate"></div>
+</div></div></dialog>
 <dialog id="p" aria-labelledby="pkopf"><div class="preis">
 <h2 id="pkopf">Wofür gibt es Pfoten?</h2><ul id="pliste"></ul>
 <p>Deine Pfoten behältst du, und morgen gibt es neue. Bestechen lässt sich Nacho nicht.</p>
@@ -667,6 +697,148 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 <div class="stempel" aria-hidden="true"><svg id="upfote" viewBox="0 0 28 29"></svg></div><small>gezeichnet: Nacho</small><small id="udatum"></small>
 <button id="uzu" class="zu"></button>
 </div></div></dialog>
+
+<style>
+/* ===== Design 01/2027: alles auf einer Seite, Farben nach Tageszeit ===== */
+body{--bg1:#fbf3e4;--bg2:#d9eef3;--fg:#3b1230;--fl:#fffdf8;--flfg:#3b1230;--stark:#7a1f45;--akz:#2f8fb5;--rinne:#dcebef;--knopf:#7a1f45;--knopffg:#fff;--kante:#3b12301f;--holz:#80502f;--holzk:#b07c52;
+ background:var(--bg1);color:var(--fg);--unten:calc(66px + env(safe-area-inset-bottom))}
+body[data-zeit=morgen]{--bg1:#fff3df;--bg2:#ffd3c2;--akz:#ee7f63;--rinne:#ffe6d6}
+body[data-zeit=abend]{--bg1:#5d2850;--bg2:#a5483f;--fg:#fff3df;--fl:#fff3e4;--akz:#f08a3c;--rinne:#f3dac2;--holz:#6b402b;--holzk:#98643f}
+body[data-zeit=nacht]{--bg1:#141b47;--bg2:#27316b;--fg:#fff3df;--fl:#2c3674;--flfg:#fff3df;--stark:#ffd27a;--akz:#ffd27a;--rinne:#182050;--knopf:#ffd27a;--knopffg:#3b1230;--kante:#fff3df2e;--holz:#4a2f25;--holzk:#6e4a38}
+:root{--e:max(min(100vw,480px)/412,100vw/1180)}
+main{overflow:visible;overflow-x:clip;background:var(--decke)}
+/* Weiter unten: kleines Glas als Weg zurück nach oben, mit Punkt, wenn ein Zettel wartet */
+#hoch{position:fixed;z-index:4;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:58px;height:58px;padding:0;border:0;border-radius:50%;background:#fffaf0;box-shadow:0 3px 10px #0005;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s;touch-action:manipulation}
+#hoch.da{opacity:1;visibility:visible;transform:none}
+#hoch svg{width:36px;height:36px}
+main.voll #hoch::after{content:"";position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#ffd24d;border:2px solid #80502f}
+#blatt{position:relative;text-align:left;background:linear-gradient(var(--bg1),var(--bg2));transition:background .5s;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+/* Kopf = Zimmerdecke: läuft unten genau in die Farbe der Deckenleiste im Bild aus (#fffaf2, abgedunkelt mit --raum), oben in den Ton der Tageszeit (--oben) */
+main{--oben:#d3e9f1;--decke:#fffaf2;--glas:#fffdf8d9;--glasfg:#3b1230;--pf:#7a1f45}
+main[data-zeit=morgen]{--oben:#ffd2bd;--decke:#f6f1eb}
+main[data-zeit=abend]{--oben:#dba394;--decke:#9f99a7}
+main[data-zeit=nacht]{--oben:#1b2354;--decke:#68627d;--glas:#fff3df24;--glasfg:#fff3df;--pf:#ffd27a}
+main.lampe[data-zeit=abend]{--oben:#f0cba6;--decke:#e7ded6}
+main.lampe[data-zeit=nacht]{--oben:#e9c193;--decke:#c9bab1;--glas:#fffdf8d9;--glasfg:#3b1230;--pf:#7a1f45}
+#kopf{position:relative;isolation:isolate;overflow:hidden;padding:8px 0 7px;background:linear-gradient(var(--oben),var(--decke) calc(100% - 4px))}
+/* Der Schein der Deckenlampe geht an der Decke weiter: dieselbe Ellipse wie #lampenschein, --lx ist ihre Mitte und wandert beim Wischen mit */
+#kopf::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(calc(330*var(--e)) calc(190*var(--e)) at var(--lx,50%) calc(100% + 60*var(--e)),#fff0b0b3,#ffd27a62 45%,#ffb45e00);opacity:0;transition:opacity .5s}
+.lampe #kopf::before{opacity:1}
+#kopfzeile{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:640px;margin:auto;padding:0 14px 0 20px}
+h1{font-size:clamp(21px,6.7vw,29px);line-height:1.04;letter-spacing:-.01em;padding:0;text-align:left;white-space:nowrap}
+h1 span{display:block}
+#knoepfe{flex:none;display:flex;border-radius:99px;background:var(--glas);color:var(--glasfg);transition:background-color .5s}
+#knoepfe button{display:flex;align-items:center;border:0;background:none;color:inherit;touch-action:manipulation}
+#knoepfe button:active{opacity:.6}
+#knoepfe :focus-visible{outline-color:currentColor;outline-offset:-3px;border-radius:99px}
+#stand-oben{gap:6px;padding:0 9px 0 14px;font-size:15px;white-space:nowrap}
+#stand-oben svg{width:17px;height:18px;fill:var(--pf)}
+#kopfzeile #ton{position:relative;justify-content:center;width:46px;padding:0 4px 0 0}
+#ton::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:1px;background:currentColor;opacity:.25}
+#status{width:auto;max-width:640px;margin:7px auto 0;padding:0 8px 0 20px;min-height:22px;font-size:16px;line-height:22px;text-align:left;text-wrap:balance}
+@media (max-width:389px){#status{font-size:15.500px}}
+/* Ein Zettel wartet: derselbe gelbe Punkt wie am kleinen Glas und am Holzbrett */
+.voll:not(.gesehen) #status::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#ffd24d;border:2px solid #80502f}
+/* Meldungen: abgerundetes Schild, gleiche Höhe wie die Zeile, damit der Raum nicht springt */
+:is(.nix,.gesehen) #status{width:fit-content;max-width:calc(100% - 24px);margin-left:max(12px,50% - 312px);padding:0 8px;border-radius:12px}
+:is(.nix,.gesehen) #status,main[data-zeit=nacht]:is(.nix,.gesehen) #status{box-shadow:0 0 0 5px var(--schild);background:var(--schild)}
+main{--schild:#7a1f45}
+main[data-zeit=nacht]{--schild:#fff3df}
+/* Einleitung und Homescreen-Hinweis: Karte wie an der Pinnwand */
+#heim,#hallo{margin:28px auto 16px;border-radius:12px;transform:rotate(-.5deg);box-shadow:0 1px 2px #3b12301f,0 6px 16px #3b123029}
+/* Umschauen: kleine Schilder in den freien Ecken oben an der Wand */
+#wege{position:static;display:block;margin:0}
+#wege button{position:absolute;z-index:1;top:0;display:none;align-items:center;gap:5px;padding:0 10px;border:0;background:none;color:var(--text);font-size:15px}
+#wege button::before,#wege button::after{width:8px;height:8px;border:solid;border-width:2.500px 2.500px 0 0}
+#wege .links{display:flex;left:2px}
+#wege .links::before{content:"";transform:rotate(-135deg)}
+#wege .rechts{display:flex;right:2px}
+#wege .rechts::after{content:"";transform:rotate(45deg)}
+#wege svg{margin:0}
+/* Holzbrett */
+#brett{position:relative;z-index:0;background:var(--holz) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 66'><g fill='none' stroke='%23000' stroke-opacity='.13' stroke-width='1.500'><path d='M0 12Q60 6 120 12T240 12M0 28Q40 34 90 28T170 26 240 28M0 46Q70 40 130 47T240 46M0 58Q60 62 120 58T240 58'/><path d='M150 37Q166 30 182 37 166 44 150 37Z'/></g></svg>");background-size:240px 66px;border-top:5px solid var(--holzk);box-shadow:0 4px 8px #0003;z-index:1;transition:background-color .5s,border-color .5s}
+#brett div{display:flex;max-width:480px;margin:auto;padding:0 6px}
+#brett button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:61px;padding:0 0 5px;border:0;background:none;color:#fff6e6;font-size:14px;line-height:1.3;touch-action:manipulation}
+#brett svg{width:32px;height:32px;margin-bottom:1px;transition:transform .25s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 2px 1px #0004)}
+#brett .pf{fill:#fff6e6}
+#brett button:active svg{transform:scale(.9)}
+#brett :focus-visible{outline-color:#fff;outline-offset:-4px}
+/* Punkt: Im Kleiderschrank gibt es Neues */
+body:has(#schrankneu:not([hidden])) [data-z=karriere]::after{content:"";position:absolute;top:6px;left:calc(50% + 13px);width:12px;height:12px;border-radius:50%;background:#ffd24d;border:2px solid var(--holz)}
+/* Seiten */
+#blatt section{color:var(--fg);padding:34px 20px 0;max-width:640px}
+#blatt h2{font-size:28px}
+#not h2{padding-right:110px;background:var(--jahr) right center/88px 44px no-repeat}
+body[data-jahr=winter]{--jahr:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><g stroke='%238fb9d6' stroke-width='2.200' stroke-linecap='round' fill='none'><path d='M28 40L37.0 40.0'/><path d='M28 40L32.5 47.8'/><path d='M28 40L23.5 47.8'/><path d='M28 40L19.0 40.0'/><path d='M28 40L23.5 32.2'/><path d='M28 40L32.5 32.2'/><path d='M64 20L77.0 20.0'/><path d='M64 20L70.5 31.3'/><path d='M64 20L57.5 31.3'/><path d='M64 20L51.0 20.0'/><path d='M64 20L57.5 8.7'/><path d='M64 20L70.5 8.7'/><path d='M100 42L110.0 42.0'/><path d='M100 42L105.0 50.7'/><path d='M100 42L95.0 50.7'/><path d='M100 42L90.0 42.0'/><path d='M100 42L95.0 33.3'/><path d='M100 42L105.0 33.3'/></g></svg>")}body[data-jahr=fruehling]{--jahr:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><ellipse cx='30' cy='36' rx='4.2' ry='6' fill='%23f6b3cd' transform='rotate(0 30 42)'/><ellipse cx='30' cy='36' rx='4.2' ry='6' fill='%23f6b3cd' transform='rotate(72 30 42)'/><ellipse cx='30' cy='36' rx='4.2' ry='6' fill='%23f6b3cd' transform='rotate(144 30 42)'/><ellipse cx='30' cy='36' rx='4.2' ry='6' fill='%23f6b3cd' transform='rotate(216 30 42)'/><ellipse cx='30' cy='36' rx='4.2' ry='6' fill='%23f6b3cd' transform='rotate(288 30 42)'/><circle cx='30' cy='42' r='3.0' fill='%23ffe08a'/><ellipse cx='66' cy='14' rx='5.6' ry='8' fill='%23f6b3cd' transform='rotate(0 66 22)'/><ellipse cx='66' cy='14' rx='5.6' ry='8' fill='%23f6b3cd' transform='rotate(72 66 22)'/><ellipse cx='66' cy='14' rx='5.6' ry='8' fill='%23f6b3cd' transform='rotate(144 66 22)'/><ellipse cx='66' cy='14' rx='5.6' ry='8' fill='%23f6b3cd' transform='rotate(216 66 22)'/><ellipse cx='66' cy='14' rx='5.6' ry='8' fill='%23f6b3cd' transform='rotate(288 66 22)'/><circle cx='66' cy='22' r='4.0' fill='%23ffe08a'/><ellipse cx='100' cy='36' rx='4.2' ry='6' fill='%23fbd3e2' transform='rotate(0 100 42)'/><ellipse cx='100' cy='36' rx='4.2' ry='6' fill='%23fbd3e2' transform='rotate(72 100 42)'/><ellipse cx='100' cy='36' rx='4.2' ry='6' fill='%23fbd3e2' transform='rotate(144 100 42)'/><ellipse cx='100' cy='36' rx='4.2' ry='6' fill='%23fbd3e2' transform='rotate(216 100 42)'/><ellipse cx='100' cy='36' rx='4.2' ry='6' fill='%23fbd3e2' transform='rotate(288 100 42)'/><circle cx='100' cy='42' r='3.0' fill='%23ffe08a'/></svg>")}body[data-jahr=sommer]{--jahr:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><circle cx='76' cy='30' r='12' fill='%23ffc94d'/><g stroke='%23ffc94d' stroke-width='3.500' stroke-linecap='round'><path d='M76 11V6M76 49V54M57 30H52M95 30H100M62.500 16.500 59 13M89.500 16.500 93 13M62.500 43.500 59 47M89.500 43.500 93 47'/></g></svg>")}body[data-jahr=herbst]{--jahr:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'><path d='M-12 0Q0 -12 12 0Q0 12 -12 0Z' fill='%23e0702f' transform='translate(28 40) rotate(-30)'/><path d='M-12 0Q0 -12 12 0Q0 12 -12 0Z' fill='%23f0a83c' transform='translate(64 20) rotate(25)'/><path d='M-12 0Q0 -12 12 0Q0 12 -12 0Z' fill='%23b8482c' transform='translate(98 40) rotate(-60)'/></svg>")}
+#blatt section :focus-visible{outline-color:var(--fg)}
+/* Zettel: Umschläge zum Wischen, darunter die Pinnwand */
+#not p{margin-top:4px;font-size:16px;line-height:1.4}
+#notliste{display:flex;gap:14px;margin:4px -20px 0;padding:12px 20px 18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+#notliste::-webkit-scrollbar{display:none}
+#notliste li{flex:0 0 142px;scroll-snap-align:start}
+@media (min-width:700px){#notliste{flex-wrap:wrap}}
+/* Pinnwand: ruhige Fläche wie beim Kochen, farbige Karten mit kleiner Nadel, Lieblinge mit Herz */
+body{--pinnfarbe:#f3e3c9;--linie:#3b123026}
+body[data-zeit=morgen]{--pinnfarbe:#ffe3cf}
+body[data-zeit=abend]{--pinnfarbe:#f1d6bd}
+body[data-zeit=nacht]{--pinnfarbe:#2c3674;--linie:#fff3df33}
+.kork{background:var(--pinnfarbe);color:var(--flfg)}
+#wand{margin-top:14px;padding:22px 16px 24px;border:0;border-radius:18px;box-shadow:0 2px 0 var(--kante);transition:background-color .5s}
+.kork .liste{gap:20px 14px}
+.kork .liste li{transform:rotate(calc(var(--w)*.35))}
+.kork .liste button{display:flex;flex-direction:column;min-height:118px;padding:24px 13px 14px;text-wrap:balance;border-radius:12px;box-shadow:0 1px 2px #3b12301f,0 5px 12px #3b12301f;touch-action:manipulation;transition:transform .15s}
+.kork .liste button:active{transform:scale(.97)}
+.kork .liste small{margin-bottom:4px}
+.kork .liste li::before,#leer::before,#zurueck::before{content:"";position:absolute;z-index:1;left:50%;top:8px;width:11px;height:11px;margin-left:-5.500px;transform:none;border-radius:50%;background:#b5304f;box-shadow:0 2px 2px #3b123040;pointer-events:none}
+.kork .lieblinge li::before{top:-7px;width:24px;height:25px;margin-left:-12px;border-radius:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 29'><path d='M14 25C4 18 2 13.500 2 10A6 6 0 0 1 14 7.500 6 6 0 0 1 26 10C26 13.500 24 18 14 25Z' fill='%23e8436b' stroke='%23fffaf0' stroke-width='2'/></svg>") center/contain no-repeat;box-shadow:none}
+.kork .lieblinge h3,#neueste{display:block;width:auto;margin:0 0 16px;padding:0;background:none;color:inherit;font:700 17px/1.4 Nunito,system-ui,sans-serif;transform:none;box-shadow:none}
+.kork .lieblinge h3 svg{display:none}
+.kork .lieblinge:not([hidden])~.liste:not(:empty){margin:0;padding:0;border:0}
+#neueste{margin-top:26px}
+.lieblinge[hidden]+#neueste,#neueste[hidden]{display:none}
+.lieblinge:not([hidden])+#monate:not(:empty){margin-top:22px}
+#monate{gap:0}
+#monate details{border-top:1px solid var(--linie)}
+.lieblinge[hidden]+#monate details:first-child{border-top:0}
+#monate summary{min-height:54px;padding:8px 0;background:none;color:inherit;font-size:17px;box-shadow:none}
+#monate summary::after{border-color:currentColor}
+#monate .liste{padding:8px 0 24px}
+#leer,#zurueck{border-radius:12px;transform:none;box-shadow:0 1px 2px #3b12301f,0 5px 12px #3b12301f}
+.kork :focus-visible{outline-color:var(--flfg)}
+#mehr{display:block;width:100%;min-height:48px;margin:24px 0 0;padding:10px 24px;border:0;border-radius:99px;background:var(--knopf);color:var(--knopffg);touch-action:manipulation}
+#mehr[hidden]{display:none}
+/* Alle Zettel: große Pinnwand über der Seite */
+.tafel{display:flex;flex-direction:column;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:18px;background:var(--pinnfarbe);color:var(--flfg);overflow:hidden}
+.leistchen{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 8px 18px;border-bottom:1px solid var(--linie)}
+.leistchen h2{font-size:25px}
+.leistchen h2:focus{outline:0}
+#allezu{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;color:inherit;touch-action:manipulation}
+#allezu:focus-visible{outline-color:currentColor;outline-offset:-4px}
+#allezu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round}
+#allekork{min-height:0;padding:20px 16px 24px;overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:389px){#wand,#allekork{padding-left:12px;padding-right:12px}.kork .liste{column-gap:12px}.kork .liste button{padding-left:11px;padding-right:7px}} /* sonst bricht „Weihnachten“ mitten im Wort um */
+/* Nacho und Kochen: ruhige, gerade Flächen */
+#karte,#kochkarte{max-width:none;margin-top:14px;padding:20px;border-radius:18px;background:var(--fl);color:var(--flfg);transform:none;box-shadow:0 2px 0 var(--kante)}
+#karte :focus-visible,#kochkarte :focus-visible{outline-color:var(--flfg)}
+#karte>p:first-child{font-size:15px}
+#rang{margin-top:2px;color:var(--stark)}
+#balken{background:var(--rinne)}
+#balken i{background:var(--akz)}
+#urkunden button{color:var(--ink)}
+#kacheln{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+#kacheln button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px;border:0;border-radius:18px;background:var(--fl);color:var(--flfg);font-size:16px;line-height:1.25;text-wrap:balance;box-shadow:0 2px 0 var(--kante);touch-action:manipulation}
+#kacheln button:active{transform:scale(.97)}
+#kacheln svg{width:46px;height:46px}
+#wofuer svg{fill:var(--stark);padding:3px}
+#schrank b{position:absolute;right:10px;top:10px;margin:0}
+#fassung{margin-top:24px;padding:0 16px;color:var(--fg)}
+#napf{display:block;width:120px;margin:0 auto 12px}
+#kochkarte>p:first-of-type{text-align:center;text-wrap:balance}
+#kochliste{color:var(--ink)}
+#kochform button{color:var(--ink)}
+#kochkarte .zu{background:var(--knopf);color:var(--knopffg)}
+#kochplan{border-color:var(--akz)}
+</style>
 
 <script>
 {
@@ -737,9 +909,9 @@ const himmel=()=>{
   const n=new Date(),m=(probe?datum(plus):n).getMonth(),u=n.getHours()+n.getMinutes()/60,s=$('szene');
   const j=wahlJahr||JAHR[(m+1)%12/3|0],[a,b]=SONNE[j];
   s.dataset.zeit=wahlZeit||(u<a-.75||u>=b+1?'nacht':u<a+2.5?'morgen':u<b-1?'tag':'abend');
-  const t=(probe?datum(plus):n).getDate(),mo=m+1;s.classList.toggle('ohnebaum',!(j==='winter'&&(mo===12||mo===1&&t<=6)));$('rtanne').hidden=s.classList.contains('ohnebaum'); // Weihnachtsbaum vom 1.12. bis 6.1.
+  const t=(probe?datum(plus):n).getDate(),mo=m+1;document.body.dataset.zeit=s.dataset.zeit;s.classList.toggle('ohnebaum',!(j==='winter'&&(mo===12||mo===1&&t<=6)));$('rtanne').hidden=s.classList.contains('ohnebaum'); // Weihnachtsbaum vom 1.12. bis 6.1.
   if($('wetter').dataset.j===j)return;
-  s.dataset.jahr=j;$('wetter').dataset.j=j;
+  s.dataset.jahr=document.body.dataset.jahr=j;$('wetter').dataset.j=j;
   const form={winter:k=>`<circle r="${1.8+zufall(k,3)*2.2}" fill="#fff"/>`,fruehling:()=>'<ellipse rx="5" ry="3" fill="#fbc4d8"/>',herbst:k=>`<path d="M-7 0Q0 -7 7 0Q0 7 -7 0Z" fill="${['#e0702f','#f0a83c','#b8482c'][k%3]}"/>`}[j];
   $('wetter').innerHTML=form?Array.from({length:j==='winter'?20:8},(_,k)=>{const t=j==='winter'?8+zufall(k,1)*7:11+zufall(k,1)*8;
     return `<g transform="translate(${36+zufall(k,0)*188} 26)"><g class="faellt" style="--dx:${zufall(k,2)*50-25}px;animation-duration:${t}s;animation-delay:-${zufall(k,4)*t}s">${form(k)}</g></g>`}).join('')
@@ -775,20 +947,30 @@ const wege=[...$('wege').children],blickZu=i=>{const b=$('raum').offsetWidth,w=$
 wege.forEach(b=>b.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 28 29" role="img" aria-label="Hier ist Nacho">${BILD.pfote}</svg>`));
 let blick=1,raumBreit=0;
 const umschauen=i=>$('rahmen').scrollTo({left:blickZu(i),behavior:ruhig.matches?'auto':'smooth'});
-const blickZeigen=()=>{const d=[0,1,2].map(i=>Math.abs(blickZu(i)-$('rahmen').scrollLeft));blick=d[1]===Math.min(...d)?1:d.indexOf(Math.min(...d));wege.forEach((b,i)=>b.setAttribute('aria-current',i===blick))};
+const blickZeigen=()=>{$('kopf').style.setProperty('--lx',$('raum').offsetWidth*600/1180-$('rahmen').scrollLeft+'px');const d=[0,1,2].map(i=>Math.abs(blickZu(i)-$('rahmen').scrollLeft));blick=d[1]===Math.min(...d)?1:d.indexOf(Math.min(...d));wege.forEach((b,i)=>{b.setAttribute('aria-current',i===blick);b.classList.toggle('links',i===blick-1);b.classList.toggle('rechts',i===blick+1)})};
 wege.forEach((b,i)=>b.onclick=()=>umschauen(i));
 $('rahmen').addEventListener('scroll',blickZeigen,{passive:true});
 const ausrichten=()=>{const w=$('rahmen').clientWidth;if(w===raumBreit)return;raumBreit=w;$('rahmen').scrollLeft=blickZu(blick);blickZeigen()}; // nur bei neuer Breite, sonst springt es, wenn Safari seine Leiste einklappt
 addEventListener('resize',ausrichten);ausrichten();
+// ----- Alles auf einer Seite: Das Brett führt nach unten, das kleine Glas #hoch wieder hinauf -----
+let rastUhr;
+const ohneRasten=()=>{$('rahmen').style.scrollSnapType='none';clearTimeout(rastUhr);rastUhr=setTimeout(()=>$('rahmen').style.scrollSnapType='',1200)}; // das Einrasten des Raums hält in Chrome sonst das sanfte Scrollen der Seite an
+const hinauf=()=>{ohneRasten();$('rahmen').scrollLeft=blickZu(1);scrollTo({top:0,behavior:ruhig.matches?'auto':'smooth'})}; // der Raum steht sofort wieder beim Glas, sie sieht ihn da meist noch nicht
+const hochZeigen=()=>$('hoch').classList.toggle('da',$('brett').getBoundingClientRect().bottom<40);
+addEventListener('scroll',hochZeigen,{passive:true});$('hoch').onclick=hinauf;
+const gehZu=b=>{ohneRasten();hin(b,'start')};
+document.querySelectorAll('#brett [data-z]').forEach(k=>k.onclick=()=>gehZu(k.dataset.z));
+document.querySelectorAll('#brett .pf,#stand-oben svg,#wofuer svg').forEach(s=>s.innerHTML=BILD.pfote);
+$('stand-oben').onclick=()=>gehZu('karriere');
 const hin=(e,block='center')=>$(e).scrollIntoView({block,behavior:ruhig.matches?'auto':'smooth'});
 for(const [id,name,k,tu] of [
   ['rtv','Fernseher an oder aus',[10,184,168,104],()=>$('szene').classList.toggle('tv')],
   ['rspiegel','Spiegel: Nachos Kleiderschrank',[284,162,100,300],()=>$('schrank').click()],
   ['rlampe','Deckenlampe an oder aus',[540,0,104,70],()=>$('szene').classList.toggle('lampe')],
   ['rbild','New York beleuchten',[556,96,220,142],()=>$('szene').classList.toggle('ny')],
-  ['rwand','Zur Pinnwand mit deinen Zetteln',[804,138,132,128],()=>hin('wand','start')],
+  ['rwand','Zur Pinnwand mit deinen Zetteln',[804,138,132,128],()=>gehZu('gezogen')],
   ['rtanne','Lichter am Weihnachtsbaum',[932,184,118,310],()=>$('szene').classList.toggle('baum')],
-  ['rregal','Deine Urkunden',[1058,164,118,70],()=>kar.rang?urkunde(kar.rang):hin('karte')],
+  ['rregal','Deine Urkunden',[1058,164,118,70],()=>kar.rang?urkunde(kar.rang):gehZu('karriere')],
   ['rhaus','Nacho in ihr Haus schicken',[397,363,87,99],()=>schicken('haus')],
   ['rkorb','Nacho in ihr Körbchen schicken',[798,486,106,50],()=>schicken('korb')]]){
   const b=document.createElement('button');b.id=id;b.type='button';b.setAttribute('aria-label',name);b.onclick=tu;lege(b,k);$('glas').before(b)}
@@ -952,13 +1134,13 @@ let kar=karLeer();
 if(!probe)try{kar={...kar,...JSON.parse(localStorage.getItem(KKEY))}}catch{}
 const karMerken=()=>{if(!probe)try{localStorage.setItem(KKEY,JSON.stringify(kar))}catch{}};
 const pfoten=()=>PROZETTEL*auf.length+kar.extra; // Zettel zählen über auf, so kommen sie beim Wiederaufhängen mit zurück
-const offen=()=>$('d').open||$('u').open||$('p').open||$('k').open||$('f').open||$('kochd').open;
+const offen=()=>$('d').open||$('u').open||$('p').open||$('k').open||$('f').open||$('kochd').open||$('alle').open;
 const karriere=()=>{
   const r=RANG[kar.rang+1],p=pfoten(),satt=kar.tag===heute()&&Object.keys(GRENZE).every(a=>a==='alt'||(kar.heute[a]||0)>=GRENZE[a]);
   $('rang').textContent=RANG[kar.rang].name;
   $('balken').firstElementChild.style.width=(r?Math.min(100,p/r.ab*100):100)+'%';
   const st=r?`${p}/${r.ab} Pfoten bis zum nächsten Rang`:`${p} Pfoten. Höher geht es nicht.`;
-  $('stand').textContent=st;$('leisterang').textContent=RANG[kar.rang].name;$('leistestand').textContent=st;
+  $('stand').textContent=st;$('stand-oben').lastElementChild.textContent=r?`${p}/${r.ab}`:p;$('stand-oben').setAttribute('aria-label',`${RANG[kar.rang].name}, ${st}`);
   $('regel').hidden=!r;$('regel').textContent=satt?'Für heute hat Nacho genug gesehen. Morgen zählt sie weiter.':'Pfoten gibt es für Streicheln, Leckerli, Kongi und jeden Zettel. Jeden Tag nur ein paar, Nacho ist nicht bestechlich.';
   $('urkunden').replaceChildren(...RANG.slice(1,kar.rang+1).map((z,k)=>{const b=document.createElement('button');b.textContent='Urkunde '+z.name;b.onclick=()=>urkunde(k+1);return b}));
   [1,2].forEach(k=>{const [x,y]=k===1?[1080,186]:[1157,210]; // je Urkunde ein Rahmen, vorher ist nur eine Pfote drin
@@ -1452,7 +1634,7 @@ const kochLos=async()=>{
   if(gibHer||zieht||meldet)return $('kochinfo').textContent='Nacho ist gerade beschäftigt. Versuch es gleich nochmal.';
   $('kochinfo').textContent='';kochSucht=true;kochZeigen();
   if(ruhig.matches||!$('nlauf').animate)return kochFertig();
-  umschauen(1);hin('rahmen');
+  hinauf();
   await warte(600);while(spielt||meldet||zieht||offen())await warte(80); // erst zu Ende spielen lassen
   spiel(wuehlen,true);
 };
@@ -1508,30 +1690,36 @@ const feuerwerk=()=>{
 // Wann kommt der nächste Zettel? Nach Zetteln mit festem Tag kann eine Pause liegen.
 const wann=(h,t)=>TAG.includes(h)?'Für heute gezogen. '+(t===h+1?'Morgen wartet der nächste.':`Der nächste wartet am ${schoen(t)}.`)
   :t===h+1?'Morgen wartet der nächste Zettel.':`Der nächste Zettel wartet am ${schoen(t)}.`;
-// Pinnwand: oben die Lieblinge, dann die neuesten Zettel. Ein vergangener Monat klappt ein, sobald mindestens NEUESTE jüngere Zettel hängen.
-const NEUESTE=6,aufgeklappt=new Set(); // aufgeklappte Monate, gilt nur bis zum Neuladen
+// Auf der Seite hängen nur bis zu zwei Lieblinge (zuletzt mit Herz versehen) und die vier neuesten. Alles andere hängt in #alle:
+// oben alle Lieblinge, darunter die Monate. Ein vergangener Monat ist zugeklappt, sobald mindestens NEUESTE jüngere Zettel hängen.
+const NEUESTE=6,geklappt=new Map(); // Monate, die sie selbst auf- oder zugeklappt hat, gilt nur bis zum Neuladen
 const pinnen=(z,i)=>{
   const l=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small');
   l.dataset.id=z.id;l.className=i%2?'klebt':'nadel';l.style.setProperty('--w',SCHIEF[i%7]+'deg');b.style.setProperty('--f',farbe(i));
   s.textContent=datum(TAG[i]).toLocaleDateString('de-DE',{day:'numeric',month:'long'});b.append(s,z.titel);b.onclick=()=>zeig(i);l.append(b);return l};
 const pinnwand=bewegt=>{ // bewegt: id des Zettels, der gerade ein Herz bekommen oder verloren hat
-  const suche=id=>[...$('wand').querySelectorAll('li')].find(l=>l.dataset.id===id);
+  const gross=$('alle').open,wo=$(gross?'allekork':'wand'),rand=gross?wo.getBoundingClientRect().top:0;
+  const zettel=()=>[...wo.querySelectorAll('li')].filter(l=>!l.closest('details:not([open])'));
   // Was sie gerade sieht, soll nicht wegrutschen, wenn darüber etwas dazukommt
-  const anker=bewegt&&[...$('wand').querySelectorAll('li')].find(l=>l.dataset.id!==bewegt&&l.getBoundingClientRect().bottom>0&&l.offsetHeight),vorher=anker&&anker.getBoundingClientRect().top;
-  const da=ZETTEL.map((z,i)=>[z,i]).filter(([z,i])=>auf.includes(z.id)&&i!==geklaut).reverse(),lieb=[],neu=[],monate=new Map();
-  const monat=i=>datum(TAG[i]).toLocaleDateString('de-DE',{month:'long',year:'numeric'});
-  da.forEach(([z,i])=>{
-    const m=monat(i),l=pinnen(z,i);
-    if(lieblinge.includes(z.id))return lieb.push(l);
-    if(m===monat(da[0][1])||da.findIndex(([,k])=>monat(k)===m)<NEUESTE)return neu.push(l);
-    if(!monate.has(m))monate.set(m,[]);monate.get(m).push(l)});
-  $('lieblinge').hidden=!lieb.length;$('liebliste').replaceChildren(...lieb);$('liste').replaceChildren(...neu);
+  const sichtbar=bewegt?zettel().filter(l=>l.dataset.id!==bewegt&&l.getBoundingClientRect().bottom>rand).map(l=>[l.dataset.id,l.parentNode.id,l.getBoundingClientRect().top]):[];
+  const da=ZETTEL.map((z,i)=>[z,i]).filter(([z,i])=>auf.includes(z.id)&&i!==geklaut).reverse(),monate=new Map();
+  const monat=i=>datum(TAG[i]).toLocaleDateString('de-DE',{month:'long',year:'numeric'}),haengen=l=>l.map(([z,i])=>pinnen(z,i));
+  // kleine Pinnwand auf der Seite
+  const oben=lieblinge.map(id=>da.find(([z])=>z.id===id)).filter(Boolean).slice(-2).reverse(),neu=da.filter(x=>!oben.includes(x)).slice(0,4);
+  $('lieblinge').hidden=!oben.length;$('liebliste').replaceChildren(...haengen(oben));$('liste').replaceChildren(...haengen(neu));
+  $('mehr').hidden=da.length<=oben.length+neu.length;$('neueste').hidden=!neu.length;
+  // große Pinnwand
+  const lieb=da.filter(([z])=>lieblinge.includes(z.id));
+  $('allelieb').hidden=!lieb.length;$('allelieb').lastElementChild.replaceChildren(...haengen(lieb));
+  da.filter(x=>!lieb.includes(x)).forEach(x=>{const m=monat(x[1]);if(!monate.has(m))monate.set(m,[]);monate.get(m).push(x)});
   $('monate').replaceChildren(...[...monate].map(([m,l])=>{
     const d=document.createElement('details'),k=document.createElement('summary'),n=document.createElement('small'),u=document.createElement('ul');
-    n.textContent=l.length+' Zettel';k.append(m,n);u.className='liste';u.append(...l);d.append(k,u);d.open=aufgeklappt.has(m);
-    d.ontoggle=()=>{if(d.isConnected)aufgeklappt[d.open?'add':'delete'](m)};return d}));
-  const jetzt=anker&&suche(anker.dataset.id);
-  if(jetzt&&jetzt.offsetHeight)scrollBy({top:jetzt.getBoundingClientRect().top-vorher,behavior:'instant'});
+    n.textContent=l.length+' Zettel';k.append(m,n);u.className='liste';u.append(...haengen(l));d.append(k,u);
+    d.open=geklappt.has(m)?geklappt.get(m):m===monat(da[0][1])||da.findIndex(([,i])=>monat(i)===m)<NEUESTE;
+    k.onclick=()=>geklappt.set(m,!d.open);return d}));
+  const jetzt=zettel();
+  for(const [id,platz,vorher] of sichtbar){const l=jetzt.find(l=>l.dataset.id===id&&l.parentNode.id===platz);
+    if(l){(gross?wo:window).scrollBy({top:l.getBoundingClientRect().top-vorher,behavior:'instant'});break}}
 };
 const mal=()=>{
   himmel();nacho();
@@ -1604,7 +1792,7 @@ const ansagen=async(text='<b>Ein alter Zettel!</b> Den kennst du schon. Stimmt a
   removeEventListener('click',fertig);redet=false;m.classList.remove('redet');b.textContent='';
 };
 // ----- Nacho meldet Neues, einmal nach dem Update. Nur wenn es wirklich etwas zu entdecken gibt: nr um 1 erhöhen und text ändern. Bei kleinen Korrekturen beides lassen. -----
-const NEUES={nr:6,text:'Wir können jetzt zusammen aussuchen, was es zu essen gibt. Schreib weiter unten auf, worauf du Lust hast, ich ziehe eins aus meinem Napf.'};
+const NEUES={nr:7,text:'Kevin hat renoviert, ich habe beaufsichtigt. Tipp mal auf das Holzbrett unter dem Teppich!'};
 const NKEY='glas-neues';
 let meldet=false;
 const gemeldet=()=>{try{return +localStorage.getItem(NKEY)||0}catch{return NEUES.nr}};
@@ -1667,6 +1855,10 @@ $('glas').onclick=async()=>{
   zeig(i,von);mal();hinweis(); // Hinweis erst jetzt ausblenden, sonst springt das Glas beim Ziehen
   setTimeout(()=>$('szene').classList.remove('zieht'),500);zieht=false;
 };
+$('mehr').onclick=()=>{$('alle').showModal();$('allekork').scrollTop=0;nacho()};
+$('allezu').onclick=()=>$('alle').close();
+$('alle').onclick=e=>{if(e.target===$('alle'))$('alle').close()};
+$('alle').addEventListener('close',()=>{nacho();setTimeout(befoerdern,600);frisch()});
 $('haengauf').onclick=()=>{auf.push(...frueher().map(z=>z.id));merken();mal();hinweis();const b=$('wand').querySelector('li button');if(b)b.focus({preventScroll:true})};
 // Beim Schließen den Browser bitten, den Speicher nicht von sich aus zu leeren
 $('zu').onclick=()=>{$('d').close();if(!probe&&auf.length&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})};
