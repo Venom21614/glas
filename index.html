@@ -79,19 +79,11 @@ main.ohnebaum .weihnacht{display:none}
 main[data-platz=haus] :is(#nsitz,#nlieg,#nschatten,#nhals .haengt){opacity:0}
 main[data-platz=haus] #nkopf{transform:translate(0,-40px)}
 #wege{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
-#leiste #wege button{flex:1;max-width:150px;margin:0;padding:6px 4px}
-#leiste #wege [aria-current=true]{background:#fff;color:var(--berry)}
 #wege svg{width:17px;height:18px;margin-left:5px;vertical-align:-3px;fill:currentColor}
 #wege button:not(.da) svg{display:none}
 main[data-zeit=nacht] #raum :focus-visible{outline-color:#fff3df}
-/* Unter dem Raum: Umschauen, Rang und was bis zum nächsten fehlt */
-#leiste{position:relative;padding:8px 16px 14px;background:#942c4e;color:#fff;line-height:1.35;text-wrap:balance}
-#leisterang{font-weight:700}
-#leiste button{margin:6px 4px 0;padding:8px 20px;border:2px solid #fff;border-radius:99px;background:none;font-size:16px;touch-action:manipulation}
-#leiste button:focus-visible{outline-color:#fff}
 #schrank b{margin-left:7px;padding:2px 9px;border-radius:99px;background:#ffe08a;color:var(--ink);font-size:14px}
 #schrank b[hidden]{display:none}
-#leiste #ton{display:inline-flex;align-items:center;gap:8px}
 #ton svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #ton .stumm,#ton[aria-pressed=false] .wellen{display:none}
 #ton[aria-pressed=false] .stumm{display:inline}
@@ -701,7 +693,7 @@ dialog::backdrop{background:#3b1230cc;animation:dunkler .5s}
 <style>
 /* ===== Design 01/2027: alles auf einer Seite, Farben nach Tageszeit ===== */
 body{--bg1:#fbf3e4;--bg2:#d9eef3;--fg:#3b1230;--fl:#fffdf8;--flfg:#3b1230;--stark:#7a1f45;--akz:#2f8fb5;--rinne:#dcebef;--knopf:#7a1f45;--knopffg:#fff;--kante:#3b12301f;--holz:#80502f;--holzk:#b07c52;
- background:var(--bg1);color:var(--fg);--unten:calc(66px + env(safe-area-inset-bottom))}
+ background:var(--bg1);color:var(--fg)}
 body[data-zeit=morgen]{--bg1:#fff3df;--bg2:#ffd3c2;--akz:#ee7f63;--rinne:#ffe6d6}
 body[data-zeit=abend]{--bg1:#5d2850;--bg2:#a5483f;--fg:#fff3df;--fl:#fff3e4;--akz:#f08a3c;--rinne:#f3dac2;--holz:#6b402b;--holzk:#98643f}
 body[data-zeit=nacht]{--bg1:#141b47;--bg2:#27316b;--fg:#fff3df;--fl:#2c3674;--flfg:#fff3df;--stark:#ffd27a;--akz:#ffd27a;--rinne:#182050;--knopf:#ffd27a;--knopffg:#3b1230;--kante:#fff3df2e;--holz:#4a2f25;--holzk:#6e4a38}
